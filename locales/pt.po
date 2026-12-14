@@ -9226,3 +9226,9 @@ msgid "{n} setting found"
 msgid_plural "{n} settings found"
 msgstr[0] "{n} configuração encontrada"
 msgstr[1] "{n} configurações encontradas"
+
+msgid "This game shipped without a printed manual; its controls and guide are inside the game."
+msgstr "Este jogo foi lançado sem manual impresso; os controles e o guia estão dentro do jogo."
+
+msgid "Read the booklet"
+msgstr "Ler o livreto"

@@ -150,3 +150,71 @@ test('compileCatalog compiles both pilot catalogs and the runtime picks the righ
     }
   }
 });
+
+const BOOKLET_AND_DIALOG_MSGIDS = [
+  'INSTRUCTION BOOKLET',
+  'About this game',
+  'No description yet. Download box art and info in Settings to fill this page.',
+  'Details',
+  'Developer',
+  'Publisher',
+  'Released',
+  'Genre',
+  'Players',
+  'Rating',
+  'Community score',
+  'Region',
+  'System',
+  'Read manual',
+  'Read booklet',
+  'Read the booklet',
+  'Read the manual',
+  'Booklet made by (T)rustyShelf \u00b7 not an original manual',
+  '(T)rustyShelf edition \u00b7 not an original manual',
+  'This game shipped without a printed manual; its controls and guide are inside the game.',
+  'Choose a folder for your box art and manuals',
+  'Back up (T)rustyShelf settings',
+  'Art library folder',
+  'Back up settings',
+];
+
+test('booklet canvas, manual controls and native dialog titles are translated in pt.po and ru.po', () => {
+  const exact = {
+    ru: {
+      'About this game': 'Об этой игре',
+      'Details': 'Подробности',
+      'Read manual': 'Читать руководство',
+      'Choose a folder for your box art and manuals': 'Выберите папку для обложек и руководств',
+      'Back up (T)rustyShelf settings': 'Резервная копия настроек (T)rustyShelf',
+    },
+    pt: {
+      'About this game': 'Sobre este jogo',
+      'Details': 'Detalhes',
+      'Read manual': 'Ler o manual',
+      'Choose a folder for your box art and manuals': 'Escolha uma pasta para as suas capas e manuais',
+      'Back up (T)rustyShelf settings': 'Fazer backup das configurações do (T)rustyShelf',
+    },
+  };
+  for (const lang of ['pt', 'ru']) {
+    const po = parse(lang);
+    let catalog;
+    assert.doesNotThrow(() => { catalog = compileCatalog(readPo(lang), lang); });
+    for (const msgid of BOOKLET_AND_DIALOG_MSGIDS) {
+      const entry = entryFor(po, '', msgid);
+      assert.ok(entry, lang + ': missing msgid ' + JSON.stringify(msgid));
+      const forms = formsOf(entry);
+      assert.ok(
+        typeof forms[0] === 'string' && forms[0].trim().length > 0,
+        lang + ': empty translation for ' + JSON.stringify(msgid),
+      );
+      assert.ok(
+        typeof catalog.d[msgid] === 'string' && catalog.d[msgid].trim().length > 0,
+        lang + ': compiled catalog missing exact entry ' + JSON.stringify(msgid),
+      );
+    }
+    const i18n = createI18n(catalog, lang);
+    for (const [msgid, text] of Object.entries(exact[lang])) {
+      assert.equal(i18n.t(msgid), text, lang + ': ' + msgid);
+    }
+  }
+});

@@ -1967,6 +1967,7 @@ function makeBooklet(g){
   if(bookletCache.has(g.id))return pagesTouch(bookletCache,g.id);
   const p=(async()=>{
     const sh=shelfFor(g)||cur(),st=STYLE[sh&&sh.id]||STYLE.media,i=g.info||{},W=900,H=1200,urls=[];
+    const tx=s=>window.__bsI18n&&typeof window.__bsI18n.t==="function"?window.__bsI18n.t(s):s;
     const load=u=>new Promise(r=>{if(!u||typeof u!=="string")return r(null);const im=new Image();im.crossOrigin="anonymous";const t=setTimeout(()=>r(null),4000);im.onload=()=>{clearTimeout(t);r(im)};im.onerror=()=>{clearTimeout(t);r(null)};im.src=u});
     const page=async(draw,cover)=>{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#f4efe4";x.fillRect(0,0,W,H);await draw(x);
       if(!cover){x.fillStyle="rgba(60,50,30,.55)";x.font="500 20px Lexend, sans-serif";x.textAlign="center";x.fillText("Booklet made by (T)rustyShelf · not an original manual",W/2,H-34);x.textAlign="left"}
@@ -1992,11 +1993,11 @@ function makeBooklet(g){
         x.font="600 14px Lexend, sans-serif";x.textAlign="right";x.fillText("(T)RUSTYSHELF",bx-12,by+38)}
       x.textAlign="left"},true);
     await page(async x=>{band(x);x.fillStyle="#1d1810";x.font="700 40px Lexend, sans-serif";x.fillText("About this game",60,170);x.font="400 27px Lexend, sans-serif";x.fillStyle="#2b2418";
-      wrap(x,i.overview||"No description yet. Download box art and info in Settings to fill this page.",60,230,W-120,40,22)});
+      wrap(x,i.overview||tx("No description yet. Download box art and info in Settings to fill this page."),60,230,W-120,40,22)});
     await page(async x=>{band(x);x.fillStyle="#1d1810";x.font="700 40px Lexend, sans-serif";x.fillText("Details",60,170);let y=240;
       const rows=[["Developer",i.dev],["Publisher",i.pub],["Released",i.release],["Genre",i.genres&&String(i.genres).replace(/;/g,", ")],["Players",i.players],["Rating",i.esrb],["Community score",i.rating?(+i.rating).toFixed(1)+" / 5":""],["Region",g.region],["System",sh&&sh.name]].filter(r=>r[1]);
       rows.forEach(([k,v])=>{x.font="600 22px Lexend, sans-serif";x.fillStyle="#8a7650";x.fillText(k.toUpperCase(),60,y);x.font="500 30px Lexend, sans-serif";x.fillStyle="#1d1810";y=wrap(x,v,60,y+40,W-120,38,2)+22});
-      if(NO_PRINTED.has(sh&&sh.id)){x.font="italic 400 24px Lexend, sans-serif";x.fillStyle="#6a5a3a";wrap(x,"This game shipped without a printed manual; its controls and guide are inside the game.",60,Math.max(y+20,H-240),W-120,34,3)}});
+      if(NO_PRINTED.has(sh&&sh.id)){x.font="italic 400 24px Lexend, sans-serif";x.fillStyle="#6a5a3a";wrap(x,tx("This game shipped without a printed manual; its controls and guide are inside the game."),60,Math.max(y+20,H-240),W-120,34,3)}});
     if(back)await page(async x=>{const k=Math.min((W-80)/back.width,(H-160)/back.height),w=back.width*k,h=back.height*k;x.drawImage(back,(W-w)/2,(H-60-h)/2,w,h)});
     return urls})();
   bookletCache.set(g.id,p);p.catch(()=>{if(bookletCache.get(g.id)===p)bookletCache.delete(g.id)});pagesTrim(bookletCache);return p}

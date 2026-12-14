@@ -211,7 +211,7 @@ msgid "PDF manuals"
 msgstr ""
 
 msgid "Back up (T)rustyShelf settings"
-msgstr ""
+msgstr "Резервная копия настроек (T)rustyShelf"
 
 msgid "(T)rustyShelf settings"
 msgstr ""
@@ -645,13 +645,13 @@ msgid "Something is already running. Close it first."
 msgstr ""
 
 msgid "Developer"
-msgstr ""
+msgstr "Разработчик"
 
 msgid "Publisher"
-msgstr ""
+msgstr "Издатель"
 
 msgid "Region"
-msgstr ""
+msgstr "Регион"
 
 msgid "Genres"
 msgstr ""
@@ -1179,10 +1179,10 @@ msgid "Most played"
 msgstr ""
 
 msgid "Rating"
-msgstr ""
+msgstr "Рейтинг"
 
 msgid "Genre"
-msgstr ""
+msgstr "Жанр"
 
 msgid "All games"
 msgstr ""
@@ -1344,7 +1344,7 @@ msgid "When you close the app"
 msgstr ""
 
 msgid "Released"
-msgstr ""
+msgstr "Дата выхода"
 
 msgid "Install size"
 msgstr ""
@@ -1353,13 +1353,13 @@ msgid "Steam ID"
 msgstr ""
 
 msgid "Players"
-msgstr ""
+msgstr "Игроки"
 
 msgid "(co-op)"
 msgstr ""
 
 msgid "Community score"
-msgstr ""
+msgstr "Оценка сообщества"
 
 msgid "Unknown"
 msgstr ""
@@ -1434,10 +1434,10 @@ msgid "Open"
 msgstr ""
 
 msgid "Read manual"
-msgstr ""
+msgstr "Читать руководство"
 
 msgid "Read booklet"
-msgstr ""
+msgstr "Читать буклет"
 
 msgid "Choose manual…"
 msgstr ""
@@ -1661,26 +1661,26 @@ msgid "Inspect"
 msgstr ""
 
 msgid "Booklet made by (T)rustyShelf · not an original manual"
-msgstr ""
+msgstr "Буклет создан (T)rustyShelf · не оригинальное руководство"
 
 msgid "INSTRUCTION BOOKLET"
-msgstr ""
+msgstr "КНИЖКА-ИНСТРУКЦИЯ"
 
 msgid "(T)rustyShelf edition · not an original manual"
-msgstr ""
+msgstr "Издание (T)rustyShelf · не оригинальное руководство"
 
 msgid "About this game"
-msgstr ""
+msgstr "Об этой игре"
 
 msgid ""
 "No description yet. Download box art and info in Settings to fill this page."
-msgstr ""
+msgstr "Описания пока нет. Загрузите обложки и информацию в настройках, чтобы заполнить эту страницу."
 
 msgid "Details"
-msgstr ""
+msgstr "Подробности"
 
 msgid "System"
-msgstr ""
+msgstr "Система"
 
 msgid "TV series"
 msgstr ""
@@ -3462,7 +3462,7 @@ msgid "Close (B / Esc)"
 msgstr "Закрыть (B / Esc)"
 
 msgid "Read the manual"
-msgstr ""
+msgstr "Читать руководство"
 
 msgid "Hold the case: open it, read the booklet"
 msgstr ""
@@ -4490,7 +4490,7 @@ msgid "Pick a console, then any game to see every manual found for it."
 msgstr ""
 
 msgid "Art library folder"
-msgstr ""
+msgstr "Папка библиотеки обложек"
 
 msgid ""
 "One folder for all box art and manuals, so a fresh setup finds them instead "
@@ -4502,7 +4502,7 @@ msgid "Beside each console's games (a covers folder)"
 msgstr ""
 
 msgid "Choose a folder for your box art and manuals"
-msgstr ""
+msgstr "Выберите папку для обложек и руководств"
 
 msgid "Hidden games"
 msgstr ""
@@ -4719,7 +4719,7 @@ msgid "Backup & help"
 msgstr ""
 
 msgid "Back up settings"
-msgstr ""
+msgstr "Резервная копия настроек"
 
 msgid "Save"
 msgstr ""
@@ -8414,3 +8414,9 @@ msgid_plural "{n} settings found"
 msgstr[0] "Найдена {n} настройка"
 msgstr[1] "Найдено {n} настройки"
 msgstr[2] "Найдено {n} настроек"
+
+msgid "This game shipped without a printed manual; its controls and guide are inside the game."
+msgstr "Игра вышла без печатного руководства; управление и справка находятся внутри игры."
+
+msgid "Read the booklet"
+msgstr "Читать буклет"
