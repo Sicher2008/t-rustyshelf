@@ -63,8 +63,23 @@ function pluralFormCount(language) {
   return Math.max(...indices) + 1;
 }
 
+function legacyTemplatesFor(legacy, lang) {
+  if (legacy === undefined || legacy === null) return [];
+  const templates = Array.isArray(legacy) ? legacy : legacy.t;
+  if (templates === undefined || templates === null) return [];
+  if (!Array.isArray(templates)) {
+    throw new Error("i18n build: legacy templates must be an array");
+  }
+  if (templates.length > 0 && lang !== "pt") {
+    throw new Error(
+      'i18n build: legacy templates are only supported for language "pt", not "' + lang + '"',
+    );
+  }
+  return templates.slice();
+}
+
 /** Compile PO source text for one language into a catalog object. */
-export function compileCatalog(poText, lang) {
+export function compileCatalog(poText, lang, options = {}) {
   if (typeof lang !== "string" || !hasOwn(LANGUAGES, lang)) {
     throw new Error('i18n build: unsupported language ' + JSON.stringify(String(lang)));
   }
@@ -146,6 +161,7 @@ export function compileCatalog(poText, lang) {
     pluralMap: { ...language.pluralMap },
     messages,
     d,
+    t: legacyTemplatesFor(options && options.legacy, lang),
   };
 }
 
@@ -176,6 +192,24 @@ function writeFileAtomic(filePath, content) {
       // Ignore cleanup errors; keep the original failure.
     }
     throw err;
+  }
+}
+
+function readLegacyData(rootDir) {
+  const legacyPath = path.join(rootDir, "shared", "i18n-pt.json");
+  let raw;
+  try {
+    raw = fs.readFileSync(legacyPath, "utf8");
+  } catch (err) {
+    if (err && err.code === "ENOENT") return undefined;
+    throw err;
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    throw new Error(
+      "i18n build: shared/i18n-pt.json: invalid JSON: " + (err && err.message ? err.message : String(err)),
+    );
   }
 }
 
@@ -213,9 +247,11 @@ export function buildCatalogs(options = {}) {
     const poPath = path.join(localesDir, fileName);
     const relPath = path.relative(rootDir, poPath).split(path.sep).join("/");
     const poText = fs.readFileSync(poPath, "utf8");
+    // Transitional: pt catalogs carry the old renderer/i18n.js templates (t) until M3.
+    const legacy = lang === "pt" ? readLegacyData(rootDir) : undefined;
     let catalog;
     try {
-      catalog = compileCatalog(poText, lang);
+      catalog = compileCatalog(poText, lang, { legacy });
     } catch (err) {
       const detail = err && err.message ? err.message.replace(/^i18n build:\s*/, "") : String(err);
       throw new Error("i18n build: " + relPath + ": " + detail);

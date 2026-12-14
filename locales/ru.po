@@ -1,0 +1,8387 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Home"
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
+msgid "Media"
+msgstr ""
+
+msgid "Shelf"
+msgstr ""
+
+msgid "Choose a cover"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "The emulator"
+msgstr ""
+
+msgid "Images"
+msgstr ""
+
+msgid "Hidden"
+msgstr ""
+
+msgid "its emulator"
+msgstr ""
+
+msgid "Not set up"
+msgstr ""
+
+msgid "Not found"
+msgstr ""
+
+msgid "Custom games"
+msgstr ""
+
+msgid "Custom themes"
+msgstr ""
+
+msgid "Pictures"
+msgstr ""
+
+msgid "Not checked yet"
+msgstr ""
+
+msgid "not found"
+msgstr ""
+
+msgid "Programs"
+msgstr ""
+
+msgid "Play history cleared"
+msgstr ""
+
+msgid "scan"
+msgstr ""
+
+msgid "Working"
+msgstr ""
+
+msgid "API key"
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Key works"
+msgstr ""
+
+msgid "not accepted"
+msgstr ""
+
+msgid "$1 a phone paired"
+msgstr ""
+
+msgid "$1 a phone $3"
+msgstr ""
+
+msgid "the shelf"
+msgstr ""
+
+msgid "a helper page"
+msgstr ""
+
+msgid "unknown page"
+msgstr ""
+
+msgid "(no answer)"
+msgstr ""
+
+msgid "back on the shelf"
+msgstr ""
+
+msgid "(had to be forced)"
+msgstr ""
+
+msgid "nothing made"
+msgstr ""
+
+msgid "Choose an emulator…"
+msgstr ""
+
+msgid "(not set up)"
+msgstr ""
+
+msgid "Pick a different build just for this game, e.g. a fork tuned for it."
+msgstr ""
+
+msgid "Emulator for this game"
+msgstr ""
+
+msgid "Which emulator should this game use?"
+msgstr ""
+
+msgid "All files"
+msgstr ""
+
+msgid "shelf default"
+msgstr ""
+
+msgid "This game's"
+msgstr ""
+
+msgid "Added"
+msgstr ""
+
+msgid "(newest update)"
+msgstr ""
+
+msgid "the game did not start"
+msgstr ""
+
+msgid "an emulator in its own window"
+msgstr ""
+
+msgid "an app in a window"
+msgstr ""
+
+msgid "the app did not start"
+msgstr ""
+
+msgid "Check it in Quiver Launcher."
+msgstr ""
+
+msgid "Check it in GOG Galaxy."
+msgstr ""
+
+msgid "Remove it in Settings → Custom games and add it again."
+msgstr ""
+
+msgid "to a name of its own"
+msgstr ""
+
+msgid "back to its file name"
+msgstr ""
+
+msgid "unexpected answer"
+msgstr ""
+
+msgid "Couldn't get that logo"
+msgstr ""
+
+msgid "Finishing the background cover download first…"
+msgstr ""
+
+msgid "Finishing the background manual download first…"
+msgstr ""
+
+msgid "Bypass"
+msgstr ""
+
+msgid "Windows only for now"
+msgstr ""
+
+msgid "not one (T)rustyShelf can set up yet"
+msgstr ""
+
+msgid "Turning PDF manuals into pages…"
+msgstr ""
+
+msgid "the PDF could not be turned into pages"
+msgstr ""
+
+msgid "swapped for the clean scan from"
+msgstr ""
+
+msgid "Checking manuals ·"
+msgstr ""
+
+msgid "Looking up the set-aside games…"
+msgstr ""
+
+msgid "no reason given"
+msgstr ""
+
+msgid "Choose box art"
+msgstr ""
+
+msgid "PDF manuals"
+msgstr ""
+
+msgid "Back up (T)rustyShelf settings"
+msgstr ""
+
+msgid "(T)rustyShelf settings"
+msgstr ""
+
+msgid "That isn't a (T)rustyShelf settings backup."
+msgstr ""
+
+msgid "That backup has no (T)rustyShelf version."
+msgstr ""
+
+msgid "That backup has no settings in it."
+msgstr ""
+
+msgid "The play history in that backup is damaged."
+msgstr ""
+
+msgid "Restore (T)rustyShelf settings"
+msgstr ""
+
+msgid "That file is too big to be a settings backup."
+msgstr ""
+
+msgid "That file couldn't be read as a settings backup."
+msgstr ""
+
+msgid "(a game is running)"
+msgstr ""
+
+msgid "(T)rustyShelf could not start"
+msgstr ""
+
+msgid "emulator found"
+msgstr ""
+
+msgid "no emulator"
+msgstr ""
+
+msgid "games folder(s)"
+msgstr ""
+
+msgid "archive.org answered"
+msgstr ""
+
+msgid "Emulator"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Game"
+msgstr ""
+
+msgid "That folder isn't there"
+msgstr ""
+
+msgid "Playnite's library couldn't be copied ("
+msgstr ""
+
+msgid "pages"
+msgstr ""
+
+msgid "Cancelled."
+msgstr ""
+
+msgid "archive.org is busy right now. Try again in a minute."
+msgstr ""
+
+msgid "(words only)"
+msgstr ""
+
+msgid "The file couldn't be saved (is the disk full?)."
+msgstr ""
+
+msgid ""
+"The Internet Archive won't let this file be downloaded (it may be "
+"restricted)."
+msgstr ""
+
+msgid "That file is missing on the Internet Archive."
+msgstr ""
+
+msgid "The download stalled. Try again in a minute."
+msgstr ""
+
+msgid "The download didn't finish. Check your connection and try again."
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+msgid "(already there)"
+msgstr ""
+
+msgid "files,"
+msgstr ""
+
+msgid "files:"
+msgstr ""
+
+msgid "That file is over 2 GB."
+msgstr ""
+
+msgid "archive.org is busy"
+msgstr ""
+
+msgid "no usable files"
+msgstr ""
+
+msgid "Earlier"
+msgstr ""
+
+msgid "Nothing to undo"
+msgstr ""
+
+msgid "Europe"
+msgstr ""
+
+msgid "Japan"
+msgstr ""
+
+msgid "region:"
+msgstr ""
+
+msgid "Nothing needed changing"
+msgstr ""
+
+msgid "Current"
+msgstr ""
+
+msgid "Cartridge made from the cover"
+msgstr ""
+
+msgid "Back made by (T)rustyShelf"
+msgstr ""
+
+msgid "Spine made by (T)rustyShelf"
+msgstr ""
+
+msgid "· complete"
+msgstr ""
+
+msgid ""
+"Couldn't reach the art sites. Check the internet connection and try again."
+msgstr ""
+
+msgid "Nothing to change"
+msgstr ""
+
+msgid "Nothing changed"
+msgstr ""
+
+msgid "Back to the shelf style"
+msgstr ""
+
+msgid "Couldn't fetch new pictures: the ones there stay"
+msgstr ""
+
+msgid "back cover"
+msgstr ""
+
+msgid "(spine cut from a full box)"
+msgstr ""
+
+msgid "Pair this phone first."
+msgstr ""
+
+msgid "the game"
+msgstr ""
+
+msgid "Phone"
+msgstr ""
+
+msgid "Android phone"
+msgstr ""
+
+msgid "Slow down a little."
+msgstr ""
+
+msgid "Use the address shown in (T)rustyShelf."
+msgstr ""
+
+msgid "Wrong origin."
+msgstr ""
+
+msgid "Not found."
+msgstr ""
+
+msgid "That game is gone. Pull to refresh."
+msgstr ""
+
+msgid "Not allowed."
+msgstr ""
+
+msgid "Unknown button."
+msgstr ""
+
+msgid "Unknown key."
+msgstr ""
+
+msgid "Nothing to type."
+msgstr ""
+
+msgid "Something went wrong."
+msgstr ""
+
+msgid "(T)rustyShelf is busy. Try again in a moment."
+msgstr ""
+
+msgid "Too big."
+msgstr ""
+
+msgid "Too many wrong PINs. Try again in a few minutes."
+msgstr ""
+
+msgid "No home network found. Connect this PC to your router (Wi-Fi or cable)."
+msgstr ""
+
+msgid "switched on"
+msgstr ""
+
+msgid "switched off"
+msgstr ""
+
+msgid "Collection"
+msgstr ""
+
+msgid "Cartridge"
+msgstr ""
+
+msgid "Disc"
+msgstr ""
+
+msgid "Spine"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Cover"
+msgstr ""
+
+msgid "World"
+msgstr ""
+
+msgid "Finishing…"
+msgstr ""
+
+msgid "North America"
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
+msgid "United Kingdom"
+msgstr ""
+
+msgid "Downloading the LaunchBox game database (one time, about a minute)…"
+msgstr ""
+
+msgid "Unpacking the game database…"
+msgstr ""
+
+msgid "Reading the game database… 0%"
+msgstr ""
+
+msgid "Sorting the game database by console…"
+msgstr ""
+
+msgid "Waiting for the build already running…"
+msgstr ""
+
+msgid "Downloading the LaunchBox game database…"
+msgstr ""
+
+msgid "Australia"
+msgstr ""
+
+msgid "Cut from full box"
+msgstr ""
+
+msgid "Fan art"
+msgstr ""
+
+msgid "Clean rebuild"
+msgstr ""
+
+msgid "Box scan"
+msgstr ""
+
+msgid "Clean cover"
+msgstr ""
+
+msgid "HD cover"
+msgstr ""
+
+msgid "From GameTDB's full cover"
+msgstr ""
+
+msgid "Cut from full cover"
+msgstr ""
+
+msgid "My theme"
+msgstr ""
+
+msgid "Sunset Hills"
+msgstr ""
+
+msgid "Deep Space"
+msgstr ""
+
+msgid "Ocean Dusk"
+msgstr ""
+
+msgid ""
+"For one console only, add a picture named after its shelf: gc, wii, wiiu, "
+"sw, sw2, ps2, ps3, ps4, ps5, psp, x360, n3ds, pc."
+msgstr ""
+
+msgid ""
+"shade: how much darker the picture is made (0 to 0.9), so the shelf stays "
+"easy to read."
+msgstr ""
+
+msgid ""
+"blur: true softens the picture. glow: how bright the light under the shelf "
+"is (0 to 1)."
+msgstr ""
+
+msgid ""
+"Then in (T)rustyShelf: Settings > Display > Find themes again. Themes are "
+"only pictures and settings, never programs."
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Config"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Controller"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Folders"
+msgstr ""
+
+msgid "Home menu hotkeys"
+msgstr ""
+
+msgid "BIOS folder"
+msgstr ""
+
+msgid "Graphics"
+msgstr ""
+
+msgid "No quit questions"
+msgstr ""
+
+msgid "Resume where you left off"
+msgstr ""
+
+msgid "its system folder already has BIOS files"
+msgstr ""
+
+msgid "open Dolphin once first"
+msgstr ""
+
+msgid "a controller is already mapped"
+msgstr ""
+
+msgid "open DuckStation once first"
+msgstr ""
+
+msgid "its BIOS folder already has files"
+msgstr ""
+
+msgid "open PCSX2 once first"
+msgstr ""
+
+msgid "no PS2 BIOS in the BIOS folder yet"
+msgstr ""
+
+msgid "open PPSSPP once first"
+msgstr ""
+
+msgid "the emulator isn't there any more"
+msgstr ""
+
+msgid "nothing to change"
+msgstr ""
+
+msgid "download failed"
+msgstr ""
+
+msgid "only"
+msgstr ""
+
+msgid "games read"
+msgstr ""
+
+msgid "(T)rustyShelf Home"
+msgstr ""
+
+msgid "(could not pause)"
+msgstr ""
+
+msgid "State loaded"
+msgstr ""
+
+msgid "take the screenshot"
+msgstr ""
+
+msgid "save the state"
+msgstr ""
+
+msgid "load the state"
+msgstr ""
+
+msgid "Couldn't unpause the game"
+msgstr ""
+
+msgid "the program"
+msgstr ""
+
+msgid "Something is already running. Close it first."
+msgstr ""
+
+msgid "Developer"
+msgstr ""
+
+msgid "Publisher"
+msgstr ""
+
+msgid "Region"
+msgstr ""
+
+msgid "Genres"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
+msgid "Magazines"
+msgstr ""
+
+msgid "Guides"
+msgstr ""
+
+msgid ""
+"Couldn't reach Wikimedia Commons. Check the internet connection and try "
+"again."
+msgstr ""
+
+msgid "GameCube wordmark"
+msgstr ""
+
+msgid "Public domain"
+msgstr ""
+
+msgid "GameCube cube symbol"
+msgstr ""
+
+msgid "Wii logo"
+msgstr ""
+
+msgid "Wii U logo"
+msgstr ""
+
+msgid "Switch logo, wide"
+msgstr ""
+
+msgid "Switch logo, stacked"
+msgstr ""
+
+msgid "Switch logo, red"
+msgstr ""
+
+msgid "New 3DS logo"
+msgstr ""
+
+msgid "PS2 logo"
+msgstr ""
+
+msgid "PlayStation 2 wordmark"
+msgstr ""
+
+msgid "PS3 logo"
+msgstr ""
+
+msgid "PS3 logo, wide"
+msgstr ""
+
+msgid "PlayStation 3 launch wordmark"
+msgstr ""
+
+msgid "PS4 logo with symbol"
+msgstr ""
+
+msgid "PS4 logo"
+msgstr ""
+
+msgid "PSP logo"
+msgstr ""
+
+msgid "Xbox 360 logo"
+msgstr ""
+
+msgid "Xbox 360 logo with TM"
+msgstr ""
+
+msgid "Xbox 360 logo, alternate"
+msgstr ""
+
+msgid "Wikimedia Commons answered"
+msgstr ""
+
+msgid "took too long"
+msgstr ""
+
+msgid "no pages"
+msgstr ""
+
+msgid "little detail"
+msgstr ""
+
+msgid "not much sharper"
+msgstr ""
+
+msgid "blank"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+msgid "French"
+msgstr ""
+
+msgid "German"
+msgstr ""
+
+msgid "Spanish"
+msgstr ""
+
+msgid "Italian"
+msgstr ""
+
+msgid "Japanese"
+msgstr ""
+
+msgid "Couldn't move the manual aside ("
+msgstr ""
+
+msgid "). Is a page open in another program?"
+msgstr ""
+
+msgid "(unknown source)"
+msgstr ""
+
+msgid "no pages to repair"
+msgstr ""
+
+msgid "two-page scans cut into single pages"
+msgstr ""
+
+msgid "the box front added as its cover"
+msgstr ""
+
+msgid "Downloading…"
+msgstr ""
+
+msgid "Complete"
+msgstr ""
+
+msgid "Stopped ·"
+msgstr ""
+
+msgid "Best English manual"
+msgstr ""
+
+msgid "The sharpest complete English manual (how (T)rustyShelf always chose)"
+msgstr ""
+
+msgid "English · Europe"
+msgstr ""
+
+msgid "PAL booklets in English"
+msgstr ""
+
+msgid "Japanese booklets"
+msgstr ""
+
+msgid "Manuals in French"
+msgstr ""
+
+msgid "Manuals in German"
+msgstr ""
+
+msgid "Manuals in Spanish"
+msgstr ""
+
+msgid "Manuals in Italian"
+msgstr ""
+
+msgid "Collection ·"
+msgstr ""
+
+msgid "Built-in e-manual"
+msgstr ""
+
+msgid "The manual on disk"
+msgstr ""
+
+msgid "Official digital manual ·"
+msgstr ""
+
+msgid "Collection scan ·"
+msgstr ""
+
+msgid "Incomplete (says the upload)"
+msgstr ""
+
+msgid "Language unknown"
+msgstr ""
+
+msgid "Turning the PDF into pages…"
+msgstr ""
+
+msgid "Couldn't put the manual in place ("
+msgstr ""
+
+msgid "). Is a page open in another program? The old one was kept."
+msgstr ""
+
+msgid "Manual from before"
+msgstr ""
+
+msgid "Your manual from before"
+msgstr ""
+
+msgid "(cut at"
+msgstr ""
+
+msgid "pages)"
+msgstr ""
+
+msgid "(old one kept in"
+msgstr ""
+
+msgid "Manual in place"
+msgstr ""
+
+msgid "Couldn't undo ("
+msgstr ""
+
+msgid "). Nothing was changed."
+msgstr ""
+
+msgid "Turning your PDF into pages…"
+msgstr ""
+
+msgid "Your PDF ·"
+msgstr ""
+
+msgid "Your manual is in place"
+msgstr ""
+
+msgid "manuals ·"
+msgstr ""
+
+msgid "Looking at the games…"
+msgstr ""
+
+msgid "changed"
+msgstr ""
+
+msgid ""
+"This .cia is encrypted, so Azahar can't use it. Use a decrypted copy of the "
+"game."
+msgstr ""
+
+msgid "(not cached, will compile per launch)"
+msgstr ""
+
+msgid "(Windows refused)"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "ps4 games"
+msgstr ""
+
+msgid "Your choice now"
+msgstr ""
+
+msgid "Chosen before"
+msgstr ""
+
+msgid "Steam's cover"
+msgstr ""
+
+msgid "From your Steam library"
+msgstr ""
+
+msgid "From Steam's store"
+msgstr ""
+
+msgid "Steam's store"
+msgstr ""
+
+msgid "bad reply"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Recordings"
+msgstr ""
+
+msgid ""
+"RetroAchievements didn't accept your web API key. Check it in Settings → "
+"Accounts."
+msgstr ""
+
+msgid "a list"
+msgstr ""
+
+msgid "RetroAchievements sent an unexpected answer. Try again in a moment."
+msgstr ""
+
+msgid "(game"
+msgstr ""
+
+msgid ") failed:"
+msgstr ""
+
+msgid "the download server said"
+msgstr ""
+
+msgid "USA & Europe"
+msgstr ""
+
+msgid "only CD games need it"
+msgstr ""
+
+msgid "games run without it"
+msgstr ""
+
+msgid "Flycast runs most games without it"
+msgstr ""
+
+msgid "in the games folder or the BIOS folder"
+msgstr ""
+
+msgid "Dolphin settings not found (run Dolphin once)"
+msgstr ""
+
+msgid "Hardcore mode on"
+msgstr ""
+
+msgid "Achievements are turned off in Dolphin"
+msgstr ""
+
+msgid "Not signed in to RetroAchievements in Dolphin"
+msgstr ""
+
+msgid "PPSSPP settings not found (run PPSSPP once)"
+msgstr ""
+
+msgid "Achievements are turned off in PPSSPP"
+msgstr ""
+
+msgid "Not signed in to RetroAchievements in PPSSPP"
+msgstr ""
+
+msgid "PCSX2 settings not found (run PCSX2 once)"
+msgstr ""
+
+msgid "Achievements are turned off in PCSX2"
+msgstr ""
+
+msgid "Not signed in to RetroAchievements in PCSX2"
+msgstr ""
+
+msgid "Few Wii games have achievement sets yet"
+msgstr ""
+
+msgid "RetroAchievements does not cover this console"
+msgstr ""
+
+msgid "unknown error"
+msgstr ""
+
+msgid "Not installed"
+msgstr ""
+
+msgid "Asia"
+msgstr ""
+
+msgid "Korea"
+msgstr ""
+
+msgid "Xbox 360 game"
+msgstr ""
+
+msgid "Wii U game"
+msgstr ""
+
+msgid "The ScreenScraper developer login was not accepted"
+msgstr ""
+
+msgid "ScreenScraper is down for now"
+msgstr ""
+
+msgid "ScreenScraper: too many unknown games today"
+msgstr ""
+
+msgid "ScreenScraper answered"
+msgstr ""
+
+msgid "No ScreenScraper account"
+msgstr ""
+
+msgid "ScreenScraper took too long to answer"
+msgstr ""
+
+msgid "Couldn't reach ScreenScraper"
+msgstr ""
+
+msgid "ScreenScraper sent something unexpected"
+msgstr ""
+
+msgid "Box front"
+msgstr ""
+
+msgid "Box back"
+msgstr ""
+
+msgid "Cut from full wrap"
+msgstr ""
+
+msgid "no account"
+msgstr ""
+
+msgid "no developer login"
+msgstr ""
+
+msgid "developer login not accepted"
+msgstr ""
+
+msgid "Songs"
+msgstr ""
+
+msgid "Playtime"
+msgstr ""
+
+msgid "updated in"
+msgstr ""
+
+msgid "added to"
+msgstr ""
+
+msgid "No SteamGridDB key"
+msgstr ""
+
+msgid "SteamGridDB asked us to slow down"
+msgstr ""
+
+msgid "SteamGridDB took too long to answer"
+msgstr ""
+
+msgid "Couldn't reach SteamGridDB"
+msgstr ""
+
+msgid "The SteamGridDB key was not accepted"
+msgstr ""
+
+msgid "SteamGridDB answered"
+msgstr ""
+
+msgid "SteamGridDB sent something unexpected"
+msgstr ""
+
+msgid "no key"
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+msgid "storage not found (is Stremio 5 installed and opened once?)"
+msgstr ""
+
+msgid "Use a .glb (or .gltf) model."
+msgstr ""
+
+msgid "Use a PNG, SVG, WebP or JPG image."
+msgstr ""
+
+msgid "Use an MP4, WebM or MOV video."
+msgstr ""
+
+msgid "(newer)"
+msgstr ""
+
+msgid "no releases yet"
+msgstr ""
+
+msgid "RUMBLE"
+msgstr ""
+
+msgid "Continue & favorites"
+msgstr ""
+
+msgid "Home console"
+msgstr ""
+
+msgid "Motion console"
+msgstr ""
+
+msgid "Hybrid console"
+msgstr ""
+
+msgid "Handheld"
+msgstr ""
+
+msgid "Steam, Epic & more"
+msgstr ""
+
+msgid "PC ports & recomps"
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Yesterday"
+msgstr ""
+
+msgid "days ago"
+msgstr ""
+
+msgid "Add games"
+msgstr ""
+
+msgid "Surprise me"
+msgstr ""
+
+msgid "Release year"
+msgstr ""
+
+msgid "Last played"
+msgstr ""
+
+msgid "Most played"
+msgstr ""
+
+msgid "Rating"
+msgstr ""
+
+msgid "Genre"
+msgstr ""
+
+msgid "All games"
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Played"
+msgstr ""
+
+msgid "Not played yet"
+msgstr ""
+
+msgid "by year"
+msgstr ""
+
+msgid "by last played"
+msgstr ""
+
+msgid "by play time"
+msgstr ""
+
+msgid "by rating"
+msgstr ""
+
+msgid "by genre"
+msgstr ""
+
+msgid "Undated"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "This week"
+msgstr ""
+
+msgid "This month"
+msgstr ""
+
+msgid "This year"
+msgstr ""
+
+msgid "Under 1 h"
+msgstr ""
+
+msgid "Unrated"
+msgstr ""
+
+msgid "Home keeps its own order."
+msgstr ""
+
+msgid "Z / C jump between sections"
+msgstr ""
+
+msgid "· applies to every shelf and the museum"
+msgstr ""
+
+msgid "Your collection"
+msgstr ""
+
+msgid "played"
+msgstr ""
+
+msgid "♥ Favorite"
+msgstr ""
+
+msgid "Open settings"
+msgstr ""
+
+msgid "Surprise pick"
+msgstr ""
+
+msgid "Shuffle"
+msgstr ""
+
+msgid "Lands on a random game"
+msgstr ""
+
+msgid "Streaming app"
+msgstr ""
+
+msgid "★ Mastered"
+msgstr ""
+
+msgid "No games match this filter"
+msgstr ""
+
+msgid "No games here yet"
+msgstr ""
+
+msgid "Hold"
+msgstr ""
+
+msgid "Press G"
+msgstr ""
+
+msgid "Surprise pick ·"
+msgstr ""
+
+msgid "Spectrum"
+msgstr ""
+
+msgid "Spectrum Classic"
+msgstr ""
+
+msgid "Midnight"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
+msgid "Artwork"
+msgstr ""
+
+msgid "Blur"
+msgstr ""
+
+msgid "Program"
+msgstr ""
+
+msgid "Not set"
+msgstr ""
+
+msgid "Games found"
+msgstr ""
+
+msgid "None yet"
+msgstr ""
+
+msgid "Fix it in"
+msgstr ""
+
+msgid "Settings →"
+msgstr ""
+
+msgid "Picked"
+msgstr ""
+
+msgid "Picks from"
+msgstr ""
+
+msgid "Every shelf"
+msgstr ""
+
+msgid "This shelf"
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Settings → Shelf"
+msgstr ""
+
+msgid "Returns"
+msgstr ""
+
+msgid "When you close the app"
+msgstr ""
+
+msgid "Released"
+msgstr ""
+
+msgid "Install size"
+msgstr ""
+
+msgid "Steam ID"
+msgstr ""
+
+msgid "Players"
+msgstr ""
+
+msgid "(co-op)"
+msgstr ""
+
+msgid "Community score"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "discs"
+msgstr ""
+
+msgid "(press the left stick)"
+msgstr ""
+
+msgid ""
+"Puts more games on the Custom shelf: several programs at once, a whole "
+"folder of games, or your Playnite library."
+msgstr ""
+
+msgid ""
+"Starts through Steam, so updates, cloud saves and the Steam overlay work as "
+"usual."
+msgstr ""
+
+msgid "· via"
+msgstr ""
+
+msgid "Read more"
+msgstr ""
+
+msgid "Not yet"
+msgstr ""
+
+msgid "Launches"
+msgstr ""
+
+msgid "Format"
+msgstr ""
+
+msgid "Front cover"
+msgstr ""
+
+msgid "Back cover"
+msgstr ""
+
+msgid "none found online"
+msgstr ""
+
+msgid "Complete: full box, disc and manual"
+msgstr ""
+
+msgid "Full box art"
+msgstr ""
+
+msgid "· no disc art"
+msgstr ""
+
+msgid "· no manual found online"
+msgstr ""
+
+msgid "· no manual"
+msgstr ""
+
+msgid ""
+"Missing pictures can be fetched in Settings → Box art & manuals → Download "
+"missing art now"
+msgstr ""
+
+msgid "after the boot"
+msgstr ""
+
+msgid "Play"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Read manual"
+msgstr ""
+
+msgid "Read booklet"
+msgstr ""
+
+msgid "Choose manual…"
+msgstr ""
+
+msgid "Find a manual…"
+msgstr ""
+
+msgid "Details:"
+msgstr ""
+
+msgid "Video:"
+msgstr ""
+
+msgid "Steam trailer"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Shelf video:"
+msgstr ""
+
+msgid "New: video previews. Turn them on in Settings → Video previews."
+msgstr ""
+
+msgid "Video previews"
+msgstr ""
+
+msgid "Console games can play their trailers too"
+msgstr ""
+
+msgid ""
+"(T)rustyShelf needs a free helper (yt-dlp, about 25 MB) to save a short clip "
+"of each console game's trailer, so it plays on the shelf and in Details like "
+"Steam games do. It's fetched once."
+msgstr ""
+
+msgid "Get the helper"
+msgstr ""
+
+msgid "Getting the trailer helper…"
+msgstr ""
+
+msgid "Console trailers are ready: rest on a console game to see its trailer"
+msgstr ""
+
+msgid ""
+"Couldn't get the trailer helper. Try again in Settings → Video previews."
+msgstr ""
+
+msgid "Not now"
+msgstr ""
+
+msgid "You can get it any time in Settings → Video previews."
+msgstr ""
+
+msgid "Adding (T)rustyShelf to Steam (Steam closes and opens again)…"
+msgstr ""
+
+msgid "Steam hasn't been set up on this Deck yet"
+msgstr ""
+
+msgid "(T)rustyShelf isn't running from its AppImage"
+msgstr ""
+
+msgid "Steam didn't close: close it and try again in Settings → System"
+msgstr ""
+
+msgid "it's already in Steam"
+msgstr ""
+
+msgid ""
+"(T)rustyShelf's Steam entry is up to date. Start it from Steam (Game Mode)"
+msgstr ""
+
+msgid ""
+"(T)rustyShelf is in Steam now: start it from your Library in Game Mode (Non-"
+"Steam)"
+msgstr ""
+
+msgid "Couldn't add (T)rustyShelf to Steam"
+msgstr ""
+
+msgid ""
+"Switch to Game Mode and start (T)rustyShelf from your Library (Non-Steam)"
+msgstr ""
+
+msgid "To leave a game, hold Select + Start for a moment"
+msgstr ""
+
+msgid "Add (T)rustyShelf to Steam (the button below does it for you)"
+msgstr ""
+
+msgid "Switch to Game Mode and start it from your Library (Non-Steam)"
+msgstr ""
+
+msgid "Start (T)rustyShelf from Steam for your games' controls"
+msgstr ""
+
+msgid ""
+"Started outside Steam, the Deck's controller works as a keyboard and mouse "
+"here, so B is the Esc key and most emulators quit their game on it. Started "
+"from Steam, B is just B."
+msgstr ""
+
+msgid "Got it"
+msgstr ""
+
+msgid "Add (T)rustyShelf to Steam"
+msgstr ""
+
+msgid "You can add it any time in Settings → System."
+msgstr ""
+
+msgid "wide"
+msgstr ""
+
+msgid "primary"
+msgstr ""
+
+msgid "A new version is ready to download."
+msgstr ""
+
+msgid "See what's new"
+msgstr ""
+
+msgid "Later"
+msgstr ""
+
+msgid "All the notes"
+msgstr ""
+
+msgid ""
+"None of your Switch 2 builds can open .nup games. Add a newer Eglantine "
+"build."
+msgstr ""
+
+msgid "Start in which build?"
+msgstr ""
+
+msgid "can't open .nup games"
+msgstr ""
+
+msgid "Looking for covers…"
+msgstr ""
+
+msgid "Skip this game"
+msgstr ""
+
+msgid "On to the next"
+msgstr ""
+
+msgid "The last one"
+msgstr ""
+
+msgid "Search by name…"
+msgstr ""
+
+msgid "Another name to look up"
+msgstr ""
+
+msgid "A picture of yours"
+msgstr ""
+
+msgid "JPG, PNG or WebP"
+msgstr ""
+
+msgid "Automatic cover"
+msgstr ""
+
+msgid "Go back to it"
+msgstr ""
+
+msgid "Add SteamGridDB"
+msgstr ""
+
+msgid "Dozens more covers · free key"
+msgstr ""
+
+msgid ", and Steam's own"
+msgstr ""
+
+msgid "SteamGridDB has none."
+msgstr ""
+
+msgid "Steam's own cover. SteamGridDB has none for this game."
+msgstr ""
+
+msgid ""
+"SteamGridDB has no covers for this game. Search by name, or use a picture of "
+"yours."
+msgstr ""
+
+msgid "Steam's own cover. For dozens more, add a free SteamGridDB key."
+msgstr ""
+
+msgid ""
+"No cover under this name on Steam. Search by name, use a picture of yours, "
+"or add a free SteamGridDB key for dozens more."
+msgstr ""
+
+msgid "Downloading the cover…"
+msgstr ""
+
+msgid "Every custom game has a cover already"
+msgstr ""
+
+msgid "No covers changed"
+msgstr ""
+
+msgid "Add a free SteamGridDB key first: Settings → Accounts & services"
+msgstr ""
+
+msgid "SteamGridDB had no covers for these games"
+msgstr ""
+
+msgid "Play:"
+msgstr ""
+
+msgid "Inspect"
+msgstr ""
+
+msgid "Booklet made by (T)rustyShelf · not an original manual"
+msgstr ""
+
+msgid "INSTRUCTION BOOKLET"
+msgstr ""
+
+msgid "(T)rustyShelf edition · not an original manual"
+msgstr ""
+
+msgid "About this game"
+msgstr ""
+
+msgid ""
+"No description yet. Download box art and info in Settings to fill this page."
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
+msgid "TV series"
+msgstr ""
+
+msgid "Feature film"
+msgstr ""
+
+msgid "Details for this title aren't available yet."
+msgstr ""
+
+msgid "DIRECTED BY"
+msgstr ""
+
+msgid "FROM YOUR STREMIO LIBRARY"
+msgstr ""
+
+msgid "BLU-RAY DISC"
+msgstr ""
+
+msgid "Insert made by (T)rustyShelf from the title's catalogue details"
+msgstr ""
+
+msgid "COLLECTOR'S INSERT · SERIES"
+msgstr ""
+
+msgid "COLLECTOR'S INSERT"
+msgstr ""
+
+msgid "The story"
+msgstr ""
+
+msgid "No description is available for this title yet."
+msgstr ""
+
+msgid "Runtime"
+msgstr ""
+
+msgid "IMDb rating"
+msgstr ""
+
+msgid "Country"
+msgstr ""
+
+msgid "Awards"
+msgstr ""
+
+msgid "Cast & crew"
+msgstr ""
+
+msgid "Directed by"
+msgstr ""
+
+msgid "Written by"
+msgstr ""
+
+msgid "Starring"
+msgstr ""
+
+msgid "Episode guide"
+msgstr ""
+
+msgid "Season"
+msgstr ""
+
+msgid "episodes"
+msgstr ""
+
+msgid "Episode"
+msgstr ""
+
+msgid "…and"
+msgstr ""
+
+msgid "more"
+msgstr ""
+
+msgid "Making a booklet for this game…"
+msgstr ""
+
+msgid "Couldn't make a booklet for this game"
+msgstr ""
+
+msgid "Waiting for the background manual download to pause…"
+msgstr ""
+
+msgid "Repairing the manual…"
+msgstr ""
+
+msgid "Repaired. Getting the pages…"
+msgstr ""
+
+msgid ""
+"Nothing to repair in this manual. If it's another game's, use Wrong game"
+msgstr ""
+
+msgid "Couldn't repair the manual:"
+msgstr ""
+
+msgid "Setting that manual aside…"
+msgstr ""
+
+msgid "Found it. Getting the pages…"
+msgstr ""
+
+msgid "Couldn't replace the manual:"
+msgstr ""
+
+msgid "Closed"
+msgstr ""
+
+msgid "Disc out"
+msgstr ""
+
+msgid "Open case"
+msgstr ""
+
+msgid "Take out cartridge"
+msgstr ""
+
+msgid "Take out disc"
+msgstr ""
+
+msgid "Hold to play"
+msgstr ""
+
+msgid "Turn page"
+msgstr ""
+
+msgid "Space"
+msgstr ""
+
+msgid "Next page"
+msgstr ""
+
+msgid "Put manual back"
+msgstr ""
+
+msgid "Wrong game: find the right one"
+msgstr ""
+
+msgid "Repair it (cover, pages)"
+msgstr ""
+
+msgid "Fix manual…"
+msgstr ""
+
+msgid "Spin"
+msgstr ""
+
+msgid "Next side"
+msgstr ""
+
+msgid "Turn over"
+msgstr ""
+
+msgid "Put back"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid ", hidden"
+msgstr ""
+
+msgid "Add a game to this shelf first, then test"
+msgstr ""
+
+msgid "Loading your 3D model…"
+msgstr ""
+
+msgid ", during the smoothness test"
+msgstr ""
+
+msgid "Starting through"
+msgstr ""
+
+msgid "Running through the"
+msgstr ""
+
+msgid "to return to the shelf."
+msgstr ""
+
+msgid "Starting from Quiver"
+msgstr ""
+
+msgid "Starting from GOG"
+msgstr ""
+
+msgid "Starting"
+msgstr ""
+
+msgid "Starting through Steam"
+msgstr ""
+
+msgid "Running through Steam. Press"
+msgstr ""
+
+msgid "Opening app"
+msgstr ""
+
+msgid "Emulator settings"
+msgstr ""
+
+msgid "Playing · close the game to come back here"
+msgstr ""
+
+msgid "Press"
+msgstr ""
+
+msgid "to go back."
+msgstr ""
+
+msgid "Back from the game"
+msgstr ""
+
+msgid "Close the game or app to come back"
+msgstr ""
+
+msgid "Achievements"
+msgstr ""
+
+msgid "Loading from RetroAchievements…"
+msgstr ""
+
+msgid "Achievements didn't load"
+msgstr ""
+
+msgid "RetroAchievements didn't answer."
+msgstr ""
+
+msgid "Try again"
+msgstr ""
+
+msgid ""
+"RetroAchievements has no set for this game (or its name didn't match one)."
+msgstr ""
+
+msgid "See all"
+msgstr ""
+
+msgid "Mastered"
+msgstr ""
+
+msgid "Completed"
+msgstr ""
+
+msgid "Unlocked"
+msgstr ""
+
+msgid "Locked"
+msgstr ""
+
+msgid "Loading achievements…"
+msgstr ""
+
+msgid "RetroAchievements didn't answer"
+msgstr ""
+
+msgid "No achievement set for this game"
+msgstr ""
+
+msgid "All · Unlocked · Locked"
+msgstr ""
+
+msgid "Browse"
+msgstr ""
+
+msgid "Nothing unlocked yet. Every achievement is under Locked."
+msgstr ""
+
+msgid "All unlocked. Nothing left to earn here."
+msgstr ""
+
+msgid "locked"
+msgstr ""
+
+msgid "Achievement unlocked ·"
+msgstr ""
+
+msgid "· it's"
+msgstr ""
+
+msgid "· they're"
+msgstr ""
+
+msgid "waiting for you in the museum mail"
+msgstr ""
+
+msgid "disabled"
+msgstr ""
+
+msgid "dark"
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Official logos from Wikimedia Commons, free to use."
+msgstr ""
+
+msgid "Couldn't look for logos"
+msgstr ""
+
+msgid "Couldn't use that logo"
+msgstr ""
+
+msgid "Your image"
+msgstr ""
+
+msgid "Built-in wordmark"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "Add image"
+msgstr ""
+
+msgid "Find a logo"
+msgstr ""
+
+msgid "Restore previous"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Find a logo: official logos from Wikimedia Commons, free to use"
+msgstr ""
+
+msgid "Your 3D model"
+msgstr ""
+
+msgid "Add model"
+msgstr ""
+
+msgid "Find a model"
+msgstr ""
+
+msgid "Fit on shelf"
+msgstr ""
+
+msgid "Test"
+msgstr ""
+
+msgid "Shown in the start-up animation and on its museum shelf"
+msgstr ""
+
+msgid "Stands on its museum shelf (Fit on shelf takes you there)"
+msgstr ""
+
+msgid "Console picture"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "A flat picture, used when there's no 3D model"
+msgstr ""
+
+msgid ""
+"Not shown anywhere at the moment (it was for the old start-up animation)"
+msgstr ""
+
+msgid "None added"
+msgstr ""
+
+msgid "Boot video"
+msgstr ""
+
+msgid "Your video"
+msgstr ""
+
+msgid "Built-in intro"
+msgstr ""
+
+msgid "Add video"
+msgstr ""
+
+msgid "Plays on launch"
+msgstr ""
+
+msgid "Off on launch"
+msgstr ""
+
+msgid ""
+"No video added: with the boot screen on (Settings → this console) games "
+"start on that instead of the built-in intro"
+msgstr ""
+
+msgid "Built-in gaming PC"
+msgstr ""
+
+msgid "Files"
+msgstr ""
+
+msgid "Open folder"
+msgstr ""
+
+msgid "Couldn't start"
+msgstr ""
+
+msgid "Classic"
+msgstr ""
+
+msgid "Melody"
+msgstr ""
+
+msgid "Music box"
+msgstr ""
+
+msgid "Drift"
+msgstr ""
+
+msgid "Night"
+msgstr ""
+
+msgid "Glow"
+msgstr ""
+
+msgid "Quiet"
+msgstr ""
+
+msgid "Soft"
+msgstr ""
+
+msgid "Full"
+msgstr ""
+
+msgid "Soft blur"
+msgstr ""
+
+msgid "Game artwork"
+msgstr ""
+
+msgid "Chime"
+msgstr ""
+
+msgid "Crystal"
+msgstr ""
+
+msgid "Pulse"
+msgstr ""
+
+msgid "Horizon"
+msgstr ""
+
+msgid "Ripple"
+msgstr ""
+
+msgid "Fade"
+msgstr ""
+
+msgid "Logos, 3D consoles & boot videos"
+msgstr ""
+
+msgid "Own 3D"
+msgstr ""
+
+msgid "Built-in 3D"
+msgstr ""
+
+msgid "No 3D"
+msgstr ""
+
+msgid "Own logo"
+msgstr ""
+
+msgid "Wordmark"
+msgstr ""
+
+msgid "Quick menu"
+msgstr ""
+
+msgid "Art Studio"
+msgstr ""
+
+msgid "This console"
+msgstr ""
+
+msgid "· every game"
+msgstr ""
+
+msgid "Customize"
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "Sounds"
+msgstr ""
+
+msgid "Song"
+msgstr ""
+
+msgid "This song"
+msgstr ""
+
+msgid "Menu music"
+msgstr ""
+
+msgid "Music volume"
+msgstr ""
+
+msgid "Boot sound"
+msgstr ""
+
+msgid "Sort & filter"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Trophies"
+msgstr ""
+
+msgid "Not connected"
+msgstr ""
+
+msgid "Sign in once and (T)rustyShelf tracks every unlock."
+msgstr ""
+
+msgid "Connect RetroAchievements ›"
+msgstr ""
+
+msgid "See this game's achievements ›"
+msgstr ""
+
+msgid "Museum"
+msgstr ""
+
+msgid "Walk your collection"
+msgstr ""
+
+msgid "Box art download"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Updates"
+msgstr ""
+
+msgid "Power"
+msgstr ""
+
+msgid "Exit (T)rustyShelf"
+msgstr ""
+
+msgid "Sleep"
+msgstr ""
+
+msgid "Restart PC"
+msgstr ""
+
+msgid "Shut down"
+msgstr ""
+
+msgid "· Music:"
+msgstr ""
+
+msgid "Assets"
+msgstr ""
+
+msgid "last played"
+msgstr ""
+
+msgid "Favorited"
+msgstr ""
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Box art"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "faved"
+msgstr ""
+
+msgid "Muted"
+msgstr ""
+
+msgid "★ Mastered ·"
+msgstr ""
+
+msgid "No trophies for this game yet"
+msgstr ""
+
+msgid "Your trophies"
+msgstr ""
+
+msgid "Signed in"
+msgstr ""
+
+msgid "· current"
+msgstr ""
+
+msgid "Keep"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Checking…"
+msgstr ""
+
+msgid "Couldn't check · try again"
+msgstr ""
+
+msgid "Check for a newer beta"
+msgstr ""
+
+msgid "(T)rustyShelf will start without the logo"
+msgstr ""
+
+msgid "Shows the next time (T)rustyShelf starts"
+msgstr ""
+
+msgid "Shutting down…"
+msgstr ""
+
+msgid "Restarting…"
+msgstr ""
+
+msgid "switch system."
+msgstr ""
+
+msgid "Couldn't read that file"
+msgstr ""
+
+msgid "Use an image (PNG, SVG, WebP) or a video (MP4, WebM)"
+msgstr ""
+
+msgid "Boot animations are for console shelves"
+msgstr ""
+
+msgid ""
+"Added by you in Settings → Custom games. (T)rustyShelf starts it from its "
+"own folder."
+msgstr ""
+
+msgid ""
+"Starts through the EA app, so its sign-in and cloud saves work as usual."
+msgstr ""
+
+msgid "EA app"
+msgstr ""
+
+msgid "Nothing to shuffle on this shelf"
+msgstr ""
+
+msgid "Couldn't start the game from the phone: (T)rustyShelf was busy"
+msgstr ""
+
+msgid "That game"
+msgstr ""
+
+msgid "Daylight"
+msgstr ""
+
+msgid "Evening"
+msgstr ""
+
+msgid "Neon night"
+msgstr ""
+
+msgid "Spotlit gallery"
+msgstr ""
+
+msgid "Lights out"
+msgstr ""
+
+msgid "Lighting"
+msgstr ""
+
+msgid "Scene"
+msgstr ""
+
+msgid ""
+"Classic is the original look. Lights out leaves only the TV and the shelves' "
+"own glow."
+msgstr ""
+
+msgid "Follow the time of day"
+msgstr ""
+
+msgid "Daylight in the morning, Classic in the afternoon, Evening at night"
+msgstr ""
+
+msgid "Lights come on as you walk in"
+msgstr ""
+
+msgid "Off: the room opens with the lamps already on"
+msgstr ""
+
+msgid "Brightness, warmth, the spotlight and the dust, on top of the scene"
+msgstr ""
+
+msgid "Brightness"
+msgstr ""
+
+msgid "Warmth"
+msgstr ""
+
+msgid "Neutral"
+msgstr ""
+
+msgid "Spotlight on the case"
+msgstr ""
+
+msgid "Dust in the light"
+msgstr ""
+
+msgid "Retro TV"
+msgstr ""
+
+msgid ""
+"A CRT that plays vintage commercials, your games' trailers or what you "
+"played lately"
+msgstr ""
+
+msgid "What's on TV…"
+msgstr ""
+
+msgid ""
+"Walks you over to the TV and opens its guide (switching it on if it's off)"
+msgstr ""
+
+msgid "Stand"
+msgstr ""
+
+msgid "Wooden TV cart"
+msgstr ""
+
+msgid "Low cabinet"
+msgstr ""
+
+msgid "Floor-standing set"
+msgstr ""
+
+msgid "Wall mount"
+msgstr ""
+
+msgid "The low cabinet has a couple of consoles inside"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Small"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "Large"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Centre"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid ""
+"Centre: between the shelves and the reading corner, which moves along to "
+"make room"
+msgstr ""
+
+msgid "Channel"
+msgstr ""
+
+msgid "Vintage commercials"
+msgstr ""
+
+msgid "Game trailers"
+msgstr ""
+
+msgid "Recently played"
+msgstr ""
+
+msgid "Shuffle all"
+msgstr ""
+
+msgid ""
+"At the TV, up and down change the channel too. Shuffle all mixes the other "
+"three"
+msgstr ""
+
+msgid "On top of (T)rustyShelf's own volume"
+msgstr ""
+
+msgid "Mute"
+msgstr ""
+
+msgid "Sound only when I'm looking at it"
+msgstr ""
+
+msgid "Fades in as you face the TV or walk up to it, and away as you leave"
+msgstr ""
+
+msgid "CRT effect"
+msgstr ""
+
+msgid "Scanlines, curved glass and glow"
+msgstr ""
+
+msgid "Power on and off animation"
+msgstr ""
+
+msgid "Room"
+msgstr ""
+
+msgid "Walls"
+msgstr ""
+
+msgid "Dark plaster"
+msgstr ""
+
+msgid "Wood panels"
+msgstr ""
+
+msgid "Brick"
+msgstr ""
+
+msgid "Wallpaper"
+msgstr ""
+
+msgid "Green"
+msgstr ""
+
+msgid "Burgundy"
+msgstr ""
+
+msgid "Navy"
+msgstr ""
+
+msgid "Floor"
+msgstr ""
+
+msgid "Stone"
+msgstr ""
+
+msgid "Wood boards"
+msgstr ""
+
+msgid "Carpet"
+msgstr ""
+
+msgid "Checkerboard"
+msgstr ""
+
+msgid "Shelves"
+msgstr ""
+
+msgid "Walnut"
+msgstr ""
+
+msgid "Black"
+msgstr ""
+
+msgid "White"
+msgstr ""
+
+msgid "Gallery pieces"
+msgstr ""
+
+msgid "Display plinths"
+msgstr ""
+
+msgid "Velvet ropes"
+msgstr ""
+
+msgid "Museum bench"
+msgstr ""
+
+msgid "Posters of your favourites"
+msgstr ""
+
+msgid "New games arrive by mail"
+msgstr ""
+
+msgid "From your next visit"
+msgstr ""
+
+msgid "On the shelves"
+msgstr ""
+
+msgid "Fit this shelf's console…"
+msgstr ""
+
+msgid "Find magazines & guides…"
+msgstr ""
+
+msgid "Reseal everything you've opened"
+msgstr ""
+
+msgid "fine"
+msgstr ""
+
+msgid "Hide ‹"
+msgstr ""
+
+msgid "Open ›"
+msgstr ""
+
+msgid "Nothing opened"
+msgstr ""
+
+msgid "Press again to reseal"
+msgstr ""
+
+msgid "No 3D model here"
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Add a 3D model for this console in Settings → Customize"
+msgstr ""
+
+msgid "Fit console"
+msgstr ""
+
+msgid "Loading the model…"
+msgstr ""
+
+msgid "Facing"
+msgstr ""
+
+msgid "· automatic"
+msgstr ""
+
+msgid "Controller angle"
+msgstr ""
+
+msgid "Shown"
+msgstr ""
+
+msgid "Back to automatic"
+msgstr ""
+
+msgid "(from the model)"
+msgstr ""
+
+msgid "Your controller.glb"
+msgstr ""
+
+msgid "↑↓ choose · ←→ change · Esc: done"
+msgstr ""
+
+msgid "Couldn't save:"
+msgstr ""
+
+msgid "Back to the automatic fit"
+msgstr ""
+
+msgid "No 3D model on that shelf yet"
+msgstr ""
+
+msgid "· Insert"
+msgstr ""
+
+msgid "Opening…"
+msgstr ""
+
+msgid "Couldn't open this one:"
+msgstr ""
+
+msgid "This page didn't load"
+msgstr ""
+
+msgid "they turn"
+msgstr ""
+
+msgid "it turns"
+msgstr ""
+
+msgid "The museum needs WebGL, which isn't available here"
+msgstr ""
+
+msgid "Nothing on the shelves yet"
+msgstr ""
+
+msgid "Couldn't start the museum (WebGL)"
+msgstr ""
+
+msgid "turn it on"
+msgstr ""
+
+msgid "Reading corner"
+msgstr ""
+
+msgid "Guide box"
+msgstr ""
+
+msgid "Magazine box"
+msgstr ""
+
+msgid "TV show"
+msgstr ""
+
+msgid "Movie"
+msgstr ""
+
+msgid "Strategy guide"
+msgstr ""
+
+msgid "Magazine"
+msgstr ""
+
+msgid "Retro TV ·"
+msgstr ""
+
+msgid "No trailers yet"
+msgstr ""
+
+msgid "Nothing played yet"
+msgstr ""
+
+msgid "Trailers come with your games' LaunchBox details"
+msgstr ""
+
+msgid "The games you play turn up here"
+msgstr ""
+
+msgid "Nothing on yet"
+msgstr ""
+
+msgid "Tuning in…"
+msgstr ""
+
+msgid "from the Internet Archive"
+msgstr ""
+
+msgid ""
+"No ads found yet: (T)rustyShelf is still looking in the background (the "
+"first time takes a while)"
+msgstr ""
+
+msgid "New arrivals"
+msgstr ""
+
+msgid "New arrival"
+msgstr ""
+
+msgid "Mail call"
+msgstr ""
+
+msgid "Something has arrived for the collection…"
+msgstr ""
+
+msgid "Unpacking…"
+msgstr ""
+
+msgid "new games"
+msgstr ""
+
+msgid "A new game"
+msgstr ""
+
+msgid "A crate has arrived"
+msgstr ""
+
+msgid "A package has arrived"
+msgstr ""
+
+msgid "· most played:"
+msgstr ""
+
+msgid "New acquisition"
+msgstr ""
+
+msgid "Item #"
+msgstr ""
+
+msgid "Still sealed"
+msgstr ""
+
+msgid "not played yet"
+msgstr ""
+
+msgid "♥ favorite"
+msgstr ""
+
+msgid "Move page"
+msgstr ""
+
+msgid "Done reading"
+msgstr ""
+
+msgid "Turn"
+msgstr ""
+
+msgid "Put disc back"
+msgstr ""
+
+msgid "Take disc out"
+msgstr ""
+
+msgid "Close case"
+msgstr ""
+
+msgid "Hold to unwrap"
+msgstr ""
+
+msgid "Watch TV ad"
+msgstr ""
+
+msgid "Next ad"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Watch trailer"
+msgstr ""
+
+msgid "Play this game"
+msgstr ""
+
+msgid "TV guide"
+msgstr ""
+
+msgid "Turn off"
+msgstr ""
+
+msgid "Skip"
+msgstr ""
+
+msgid "Hold to open"
+msgstr ""
+
+msgid "Scroll"
+msgstr ""
+
+msgid "Section"
+msgstr ""
+
+msgid "Hide keyboard"
+msgstr ""
+
+msgid "Choose a section"
+msgstr ""
+
+msgid "Find some"
+msgstr ""
+
+msgid "Zoom in"
+msgstr ""
+
+msgid "Find more"
+msgstr ""
+
+msgid "Back to shelf"
+msgstr ""
+
+msgid "Flip"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "Skip 10"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Watch in Stremio"
+msgstr ""
+
+msgid "Take out the disc"
+msgstr ""
+
+msgid "Read insert"
+msgstr ""
+
+msgid "Put the disc back"
+msgstr ""
+
+msgid "Put down"
+msgstr ""
+
+msgid "Case"
+msgstr ""
+
+msgid "Flip through"
+msgstr ""
+
+msgid "Pick up"
+msgstr ""
+
+msgid "Trailer opened in your browser"
+msgstr ""
+
+msgid "That's a console ad: no game to start"
+msgstr ""
+
+msgid "That game isn't on your shelves"
+msgstr ""
+
+msgid "Add movies and shows in Stremio: they turn up here"
+msgstr ""
+
+msgid "No manual for this game yet"
+msgstr ""
+
+msgid "TV: couldn't fetch"
+msgstr ""
+
+msgid "TV: couldn't play"
+msgstr ""
+
+msgid "to watch"
+msgstr ""
+
+msgid "sessions"
+msgstr ""
+
+msgid "Commercials"
+msgstr ""
+
+msgid "Console ad"
+msgstr ""
+
+msgid "Commercial"
+msgstr ""
+
+msgid "Shuffle everything"
+msgstr ""
+
+msgid "Commercials, trailers and what you played lately, mixed"
+msgstr ""
+
+msgid "★ Favourites"
+msgstr ""
+
+msgid ""
+"No commercials found yet. (T)rustyShelf is still looking for them in the "
+"background (the first time takes a while)."
+msgstr ""
+
+msgid "Looking for commercials…"
+msgstr ""
+
+msgid "No trailers yet. They come with your games' LaunchBox details."
+msgstr ""
+
+msgid "Nothing played yet. The games you play turn up here."
+msgstr ""
+
+msgid "Put it on"
+msgstr ""
+
+msgid "Watch"
+msgstr ""
+
+msgid "Favourite"
+msgstr ""
+
+msgid "Turn the Retro TV on in the Room menu first"
+msgstr ""
+
+msgid "Unwrapping…"
+msgstr ""
+
+msgid "Starting…"
+msgstr ""
+
+msgid "Turn on Stremio under Settings → Stremio & Nuvio to watch from here"
+msgstr ""
+
+msgid "worker error"
+msgstr ""
+
+msgid "Letter"
+msgstr ""
+
+msgid "♥ hold"
+msgstr ""
+
+msgid "Museum hold"
+msgstr ""
+
+msgid "Sort hold"
+msgstr ""
+
+msgid "Tabs"
+msgstr ""
+
+msgid "Sort"
+msgstr ""
+
+msgid "Circle"
+msgstr ""
+
+msgid "Cross"
+msgstr ""
+
+msgid "the Xbox button"
+msgstr ""
+
+msgid "the PS button"
+msgstr ""
+
+msgid "rolls again"
+msgstr ""
+
+msgid "Set up"
+msgstr ""
+
+msgid "Pick a game"
+msgstr ""
+
+msgid "DualShock 4 (wireless adapter)"
+msgstr ""
+
+msgid "Access controller"
+msgstr ""
+
+msgid "PlayStation controller"
+msgstr ""
+
+msgid "Switch Pro Controller"
+msgstr ""
+
+msgid "Switch 2 Pro Controller"
+msgstr ""
+
+msgid "Joy-Con pair"
+msgstr ""
+
+msgid "SNES controller"
+msgstr ""
+
+msgid "GameCube controller"
+msgstr ""
+
+msgid "GameCube adapter"
+msgstr ""
+
+msgid "Wii remote"
+msgstr ""
+
+msgid "Nintendo controller"
+msgstr ""
+
+msgid "Xbox controller"
+msgstr ""
+
+msgid "Xbox-style controller (XInput)"
+msgstr ""
+
+msgid "(through Steam / DS4Windows)"
+msgstr ""
+
+msgid "No controller"
+msgstr ""
+
+msgid "no mapping"
+msgstr ""
+
+msgid "Controller disconnected"
+msgstr ""
+
+msgid "Home menu opened (from"
+msgstr ""
+
+msgid "Play something or ♥ a game to fill your Home shelf"
+msgstr ""
+
+msgid "effects on"
+msgstr ""
+
+msgid "effects off"
+msgstr ""
+
+msgid ", already running"
+msgstr ""
+
+msgid "full screen, standing still"
+msgstr ""
+
+msgid "full screen, scrolling"
+msgstr ""
+
+msgid "full screen, flat cases"
+msgstr ""
+
+msgid "maximized window, standing still"
+msgstr ""
+
+msgid "maximized window, scrolling"
+msgstr ""
+
+msgid "half-size window, standing still"
+msgstr ""
+
+msgid "half-size window, scrolling"
+msgstr ""
+
+msgid "full screen again, standing still"
+msgstr ""
+
+msgid "full screen again, scrolling"
+msgstr ""
+
+msgid "Smoothness test: measuring the screen… (any button stops it)"
+msgstr ""
+
+msgid "Smoothness test stopped"
+msgstr ""
+
+msgid "Smoothness test done: the results are in the log"
+msgstr ""
+
+msgid "Stopping…"
+msgstr ""
+
+msgid "· paused"
+msgstr ""
+
+msgid "Getting ready…"
+msgstr ""
+
+msgid "Menu: pause or cancel"
+msgstr ""
+
+msgid "Couldn't reach the art sites. Try again from Settings → Box art"
+msgstr ""
+
+msgid "No new box art found"
+msgstr ""
+
+msgid "under a minute"
+msgstr ""
+
+msgid "Show less"
+msgstr ""
+
+msgid "Audio output"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "Run this game in a different emulator build than the rest of its shelf"
+msgstr ""
+
+msgid "Choose this game's box art: front, back, spine and disc"
+msgstr ""
+
+msgid "Choose this game's cover"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Give this game the name you want on your shelf"
+msgstr ""
+
+msgid ""
+"Every manual found for this game, side by side: pick another language, "
+"region or scan, or add your own PDF"
+msgstr ""
+
+msgid "Hide from shelf"
+msgstr ""
+
+msgid "Hide this game from every shelf (undo it in Settings → Hidden games)"
+msgstr ""
+
+msgid "Collections"
+msgstr ""
+
+msgid "Put this game on shelves of your own"
+msgstr ""
+
+msgid "Test Game"
+msgstr ""
+
+msgid "games"
+msgstr ""
+
+msgid "Opening the app…"
+msgstr ""
+
+msgid "Couldn't open that app"
+msgstr ""
+
+msgid "Library"
+msgstr ""
+
+msgid "The PIN has 6 digits."
+msgstr ""
+
+msgid ""
+"No games yet. Set up your consoles in (T)rustyShelf's Settings on the TV."
+msgstr ""
+
+msgid "Age rating"
+msgstr ""
+
+msgid "Open on TV"
+msgstr ""
+
+msgid "Play on TV"
+msgstr ""
+
+msgid "The running game didn't close. Try Quit again."
+msgstr ""
+
+msgid "A game"
+msgstr ""
+
+msgid "A game is running"
+msgstr ""
+
+msgid "Unsaved progress is lost."
+msgstr ""
+
+msgid "Quit"
+msgstr ""
+
+msgid "Quit and play"
+msgstr ""
+
+msgid "Closing the game…"
+msgstr ""
+
+msgid "faces"
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Remote"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Keyboard"
+msgstr ""
+
+msgid "Pair with (T)rustyShelf"
+msgstr ""
+
+msgid "Enter the 6-digit PIN shown on the TV in"
+msgstr ""
+
+msgid "Settings → Phone companion"
+msgstr ""
+
+msgid "Pair"
+msgstr ""
+
+msgid "Works on the shelf, Details, Settings, the museum and the Home menu."
+msgstr ""
+
+msgid ""
+"Type here and it goes into the search box on the TV (Settings search, the "
+"museum finder, the archive finder)."
+msgstr ""
+
+msgid "⌫ Delete"
+msgstr ""
+
+msgid "This game's manual is a PDF: open it on the TV (Inspect → Manual)."
+msgstr ""
+
+msgid "Name this phone (optional)"
+msgstr ""
+
+msgid "Phone name"
+msgstr ""
+
+msgid "Search your games"
+msgstr ""
+
+msgid "D-pad"
+msgstr ""
+
+msgid "Down"
+msgstr ""
+
+msgid "Face buttons"
+msgstr ""
+
+msgid "Type…"
+msgstr ""
+
+msgid "Text for the TV"
+msgstr ""
+
+msgid "Sections"
+msgstr ""
+
+msgid "(T)rustyShelf phone remote"
+msgstr ""
+
+msgid ""
+"Open a search box on the TV to type into it (Settings search, the museum "
+"finder)"
+msgstr ""
+
+msgid "Memory card"
+msgstr ""
+
+msgid "Cable"
+msgstr ""
+
+msgid "Extra part"
+msgstr ""
+
+msgid "OPEN SETTINGS"
+msgstr ""
+
+msgid "Home menu"
+msgstr ""
+
+msgid "Game paused"
+msgstr ""
+
+msgid "Save state"
+msgstr ""
+
+msgid "Load state"
+msgstr ""
+
+msgid "Screenshot"
+msgstr ""
+
+msgid "Quit to shelf"
+msgstr ""
+
+msgid "Home shelf"
+msgstr ""
+
+msgid "Restart"
+msgstr ""
+
+msgid "Quit (T)rustyShelf"
+msgstr ""
+
+msgid "saves, then sleeps"
+msgstr ""
+
+msgid "game stays paused"
+msgstr ""
+
+msgid "game keeps running"
+msgstr ""
+
+msgid "game is still running"
+msgstr ""
+
+msgid "Guide"
+msgstr ""
+
+msgid "Now playing"
+msgstr ""
+
+msgid "Image tools"
+msgstr ""
+
+msgid "no cartridge made"
+msgstr ""
+
+msgid "no back made"
+msgstr ""
+
+msgid "no spine made"
+msgstr ""
+
+msgid "no back found"
+msgstr ""
+
+msgid "no spine found"
+msgstr ""
+
+msgid "More"
+msgstr ""
+
+msgid "Open emulator"
+msgstr ""
+
+msgid "Systems"
+msgstr ""
+
+msgid "Nothing on the shelf yet"
+msgstr ""
+
+msgid "Connect your emulators and game folders"
+msgstr ""
+
+msgid "Setup finds what it can and lets you browse for the rest."
+msgstr ""
+
+msgid "Run setup"
+msgstr ""
+
+msgid "Arrange your shelves"
+msgstr ""
+
+msgid "Your copy"
+msgstr ""
+
+msgid "Game info"
+msgstr ""
+
+msgid "Launch command"
+msgstr ""
+
+msgid "Watch the trailer full screen"
+msgstr ""
+
+msgid "No preview, trailer or screenshots for this game yet."
+msgstr ""
+
+msgid "Your consoles' look"
+msgstr ""
+
+msgid "Logos, 3D consoles and boot videos, one system at a time."
+msgstr ""
+
+msgid "Q / E switch system."
+msgstr ""
+
+msgid ""
+"You can also drag a file onto the shelf: an image becomes that shelf's logo, "
+"a video its boot animation."
+msgstr ""
+
+msgid "Press Enter, Esc, Cross or Circle to skip"
+msgstr ""
+
+msgid "Any button skips"
+msgstr ""
+
+msgid "Keep holding to quit (T)rustyShelf"
+msgstr ""
+
+msgid "Mute or unmute"
+msgstr ""
+
+msgid "Sort and filter"
+msgstr ""
+
+msgid "Controls"
+msgstr ""
+
+msgid "Close (B / Esc)"
+msgstr ""
+
+msgid "Read the manual"
+msgstr ""
+
+msgid "Hold the case: open it, read the booklet"
+msgstr ""
+
+msgid "More: box art, rename, collections, emulator…"
+msgstr ""
+
+msgid "Inspect controls"
+msgstr ""
+
+msgid "Museum controls"
+msgstr ""
+
+msgid "MEMORY CARD"
+msgstr ""
+
+msgid "WebGL is not available"
+msgstr ""
+
+msgid "pick it up to open it"
+msgstr ""
+
+msgid "community"
+msgstr ""
+
+msgid "In your collection since"
+msgstr ""
+
+msgid "No manual"
+msgstr ""
+
+msgid "✓ Full box art"
+msgstr ""
+
+msgid "Box art incomplete"
+msgstr ""
+
+msgid "✓ Disc art"
+msgstr ""
+
+msgid "No disc art"
+msgstr ""
+
+msgid "(ready ahead of time)"
+msgstr ""
+
+msgid "(read now)"
+msgstr ""
+
+msgid "COLLECTOR'S CRATE"
+msgstr ""
+
+msgid "↑ THIS SIDE UP ↑"
+msgstr ""
+
+msgid "PACKING LIST"
+msgstr ""
+
+msgid "DELIVERED TO"
+msgstr ""
+
+msgid "The Collection"
+msgstr ""
+
+msgid "Factory sealed"
+msgstr ""
+
+msgid "Arrived"
+msgstr ""
+
+msgid "COLLECTOR'S DELIVERY"
+msgstr ""
+
+msgid "HANDLE WITH CARE"
+msgstr ""
+
+msgid "Nothing yet"
+msgstr ""
+
+msgid "TV SHOW"
+msgstr ""
+
+msgid "TV SHOWS"
+msgstr ""
+
+msgid "TV shows"
+msgstr ""
+
+msgid "Movies"
+msgstr ""
+
+msgid "NOW SHOWING"
+msgstr ""
+
+msgid "RECENTLY PLAYED"
+msgstr ""
+
+msgid "STRATEGY GUIDES"
+msgstr ""
+
+msgid "No guides"
+msgstr ""
+
+msgid "No magazines"
+msgstr ""
+
+msgid "Select this rack to"
+msgstr ""
+
+msgid "find some on the"
+msgstr ""
+
+msgid "Strategy guides"
+msgstr ""
+
+msgid "(timed out)"
+msgstr ""
+
+msgid "Manual pages"
+msgstr ""
+
+msgid "no WebGL"
+msgstr ""
+
+msgid "software rendering"
+msgstr ""
+
+msgid "Android handheld"
+msgstr ""
+
+msgid "Steam Deck graphics"
+msgstr ""
+
+msgid "Intel HD/UHD graphics"
+msgstr ""
+
+msgid "integrated graphics"
+msgstr ""
+
+msgid "cores"
+msgstr ""
+
+msgid "GB memory"
+msgstr ""
+
+msgid "dedicated graphics"
+msgstr ""
+
+msgid "Shelf hidden"
+msgstr ""
+
+msgid "Add a games folder"
+msgstr ""
+
+msgid "Found"
+msgstr ""
+
+msgid "Folder found"
+msgstr ""
+
+msgid "Can't find it"
+msgstr ""
+
+msgid "Opened in your browser"
+msgstr ""
+
+msgid "Opening links needs a newer (T)rustyShelf"
+msgstr ""
+
+msgid "Press again to confirm"
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Balanced"
+msgstr ""
+
+msgid "Automatic picks for this PC"
+msgstr ""
+
+msgid "Launched from the Media shelf."
+msgstr ""
+
+msgid ""
+"Puts Stremio on the Media shelf, and your Stremio library on the museum's "
+"movie shelves."
+msgstr ""
+
+msgid "Go fullscreen after start"
+msgstr ""
+
+msgid "Presses the app's fullscreen key once its window is up."
+msgstr ""
+
+msgid "Controller as mouse"
+msgstr ""
+
+msgid ""
+"The left stick moves a pointer and A clicks, for apps with no controller "
+"support. Leave it off when the app has its own (Stremio: Settings → Enable "
+"gamepad support)."
+msgstr ""
+
+msgid "Open site"
+msgstr ""
+
+msgid ""
+"Every console (T)rustyShelf can run. Pick one to set its emulator, games "
+"folders and how it starts."
+msgstr ""
+
+msgid "For every console"
+msgstr ""
+
+msgid "Find emulators again"
+msgstr ""
+
+msgid "Searching…"
+msgstr ""
+
+msgid ""
+"Looks in the usual install places and your (T)rustyShelf folder for "
+"emulators and games folders you haven't set up yet, and fills in any console "
+"that has nothing set."
+msgstr ""
+
+msgid "PC games"
+msgstr ""
+
+msgid "Your installed Steam games, on a shelf of their own."
+msgstr ""
+
+msgid "Show installed Steam games"
+msgstr ""
+
+msgid ""
+"Adds a PC shelf with every game Steam has installed. Uninstalled games are "
+"left out."
+msgstr ""
+
+msgid "Hide Steam tools"
+msgstr ""
+
+msgid ""
+"Leaves Proton, Steamworks Common Redistributables and other tools off the "
+"shelf."
+msgstr ""
+
+msgid "Steam folder"
+msgstr ""
+
+msgid "Choose your Steam folder"
+msgstr ""
+
+msgid "Get Steam"
+msgstr ""
+
+msgid "Opens Steam's download page in your browser."
+msgstr ""
+
+msgid "Show installed Epic Games"
+msgstr ""
+
+msgid ""
+"Adds the games the Epic Games Launcher has installed to the PC shelf. They "
+"start through the Epic launcher, so its sign-in and cloud saves work as "
+"usual."
+msgstr ""
+
+msgid "Show installed GOG games"
+msgstr ""
+
+msgid ""
+"Adds the games GOG Galaxy has installed to the PC shelf. GOG games have no "
+"copy protection, so (T)rustyShelf starts them itself, with the Home menu and "
+"quit combo like any game."
+msgstr ""
+
+msgid "Show installed Ubisoft games"
+msgstr ""
+
+msgid ""
+"Adds the games Ubisoft Connect has installed to the PC shelf. They start "
+"through Ubisoft Connect, so its sign-in and cloud saves work as usual."
+msgstr ""
+
+msgid "Show installed EA games"
+msgstr ""
+
+msgid ""
+"Adds the games the EA app has installed to the PC shelf. They start through "
+"the EA app, so its sign-in and cloud saves work as usual."
+msgstr ""
+
+msgid "Show installed Xbox games"
+msgstr ""
+
+msgid ""
+"Adds the games the Xbox app has installed (Game Pass included) to the PC "
+"shelf. They start like any Xbox app game, signed in with your Microsoft "
+"account."
+msgstr ""
+
+msgid ""
+"Recomps, PC ports and any other program, on a Custom shelf of their own."
+msgstr ""
+
+msgid "Stremio and Nuvio, launched from the Media shelf."
+msgstr ""
+
+msgid "Display"
+msgstr ""
+
+msgid "How the shelf looks from the couch."
+msgstr ""
+
+msgid "Interface size"
+msgstr ""
+
+msgid "Standard"
+msgstr ""
+
+msgid "Extra large"
+msgstr ""
+
+msgid "Bigger text and buttons for a TV across the room."
+msgstr ""
+
+msgid ""
+"Large suits most 55\" and bigger TVs at 2–3 m. Extra large for very far "
+"seating."
+msgstr ""
+
+msgid "Make a theme from any picture, or open the folder your themes live in."
+msgstr ""
+
+msgid "A picture becomes a theme behind your shelves."
+msgstr ""
+
+msgid "Make a theme from a picture"
+msgstr ""
+
+msgid "Choose a picture for your theme"
+msgstr ""
+
+msgid "your picture"
+msgstr ""
+
+msgid "Theme made. Find themes again to see it"
+msgstr ""
+
+msgid "Open custom themes folder"
+msgstr ""
+
+msgid "Find themes again"
+msgstr ""
+
+msgid "Find"
+msgstr ""
+
+msgid ""
+"Looks in the custom themes folder again after you add, change or remove a "
+"theme."
+msgstr ""
+
+msgid "No custom themes yet"
+msgstr ""
+
+msgid "Clock"
+msgstr ""
+
+msgid "Day, date and time"
+msgstr ""
+
+msgid "Time only"
+msgstr ""
+
+msgid "What shows in the top corner of the shelf."
+msgstr ""
+
+msgid "Shows 18:30 instead of 6:30 PM."
+msgstr ""
+
+msgid "Bottom screen"
+msgstr ""
+
+msgid ""
+"The small screen under the shelf shows the game you're on: its case to turn "
+"and open with a finger, its details, trophies and big touch buttons. While a "
+"game is playing the bottom screen is always handed to the game, so DS and "
+"3DS emulators and bottom-screen mods get all of it."
+msgstr ""
+
+msgid "not a Thor"
+msgstr ""
+
+msgid "Starting up"
+msgstr ""
+
+msgid "Startup animation"
+msgstr ""
+
+msgid "Logo + ripple"
+msgstr ""
+
+msgid "Logo + fade"
+msgstr ""
+
+msgid ""
+"The (T)rustyShelf logo shows while your shelf loads, then the games come in: "
+"the one you were on first, rippling out to each side, or the whole shelf "
+"fading up together. Off starts straight on the shelf."
+msgstr ""
+
+msgid "Open into"
+msgstr ""
+
+msgid "Last shelf"
+msgstr ""
+
+msgid ""
+"Where (T)rustyShelf goes when it starts: the console shelf you were on last "
+"time, Home (continue playing and favourites), or straight into the museum."
+msgstr ""
+
+msgid ""
+"Museum: after the (T)rustyShelf logo the lights come up in the museum "
+"overview (a little slower to start than the shelf). B still takes you to the "
+"shelf any time."
+msgstr ""
+
+msgid "Screen & motion"
+msgstr ""
+
+msgid ""
+"Which screen, fullscreen, fitting the picture to your TV and reduce motion."
+msgstr ""
+
+msgid "Set these once for your TV."
+msgstr ""
+
+msgid "Start in fullscreen"
+msgstr ""
+
+msgid "Opens (T)rustyShelf fullscreen. Press F11 any time to switch."
+msgstr ""
+
+msgid "Hide the taskbar during games"
+msgstr ""
+
+msgid ""
+"Nothing but (T)rustyShelf and your game on screen: the Windows taskbar is "
+"hidden while a game starts, runs and closes, and comes back on the shelf."
+msgstr ""
+
+msgid "Screen"
+msgstr ""
+
+msgid ""
+"Which screen (T)rustyShelf opens on, for a PC with both a monitor and a TV. "
+"Games open on the same screen."
+msgstr ""
+
+msgid "Fit to TV"
+msgstr ""
+
+msgid ""
+"Shrinks everything slightly if your TV cuts off the edges of the picture "
+"(overscan). Watch the corners of the screen while you change it."
+msgstr ""
+
+msgid "Reduce motion"
+msgstr ""
+
+msgid ""
+"Tones down the startup ripple, the museum walk-in and the moving theme "
+"backgrounds."
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "One setting for how much (T)rustyShelf asks of your graphics card."
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid ", and lets the museum render a touch softer whenever frames run slow."
+msgstr ""
+
+msgid ""
+"High: everything on (reflections, glow, shadows, full resolution). Balanced: "
+"lighter shadows, background at 30 fps. Low: still background, no blur or "
+"shadows, museum at 0.8×. Handheld (Android): no reflections or glow pulse, "
+"no museum shadows, background at 30 fps. Visual effects and museum shadows "
+"follow this level."
+msgstr ""
+
+msgid "Sound"
+msgstr ""
+
+msgid "Interface sounds, menu music, songs and the museum's room tone."
+msgstr ""
+
+msgid "Interface sounds"
+msgstr ""
+
+msgid "Ticks, whooshes and chimes as you move around."
+msgstr ""
+
+msgid ""
+"How loud (T)rustyShelf's own sounds are. Games and apps aren't affected."
+msgstr ""
+
+msgid "Voice"
+msgstr ""
+
+msgid ""
+"Quiet ambient music under the shelf, like a console's home screen. Drift: "
+"airy and warm. Night: darker and slower. Glow: a slow music-box lullaby. It "
+"fades out when a game starts."
+msgstr ""
+
+msgid "How loud the menu music plays, under (T)rustyShelf's other sounds."
+msgstr ""
+
+msgid "The sting that plays with a console's boot animation."
+msgstr ""
+
+msgid "Boot screen length"
+msgstr ""
+
+msgid "Short"
+msgstr ""
+
+msgid "Long"
+msgstr ""
+
+msgid "Output device"
+msgstr ""
+
+msgid ""
+"Where (T)rustyShelf's sounds play. Games use their own emulator's audio "
+"setting."
+msgstr ""
+
+msgid "Next song"
+msgstr ""
+
+msgid "Moves on to the next song."
+msgstr ""
+
+msgid "Now playing:"
+msgstr ""
+
+msgid "Room tone & songs"
+msgstr ""
+
+msgid "The museum's room tone, and (with Melody) your own songs."
+msgstr ""
+
+msgid "The quiet room sound in the museum, and the songs Melody plays."
+msgstr ""
+
+msgid "Room tone in the museum"
+msgstr ""
+
+msgid "A quiet room sound while you walk the museum."
+msgstr ""
+
+msgid "Include the built-in songs"
+msgstr ""
+
+msgid ""
+"With Melody, (T)rustyShelf's own songs play along with any MIDI files in "
+"your Songs folder."
+msgstr ""
+
+msgid "Songs folder"
+msgstr ""
+
+msgid ""
+"Drop .mid files here (piano versions of game themes work great), then press "
+"Reload."
+msgstr ""
+
+msgid "Reload songs"
+msgstr ""
+
+msgid "Reload"
+msgstr ""
+
+msgid "Reads your Songs folder again."
+msgstr ""
+
+msgid "How the shelf behaves: console order, shuffle and the idle show."
+msgstr ""
+
+msgid "Console order"
+msgstr ""
+
+msgid "Reorder"
+msgstr ""
+
+msgid "The order of the consoles along the top. Home always comes first."
+msgstr ""
+
+msgid ""
+"Shelves of your own, mixing games from any console (Details → Collections "
+"adds a game). Rename or delete them here."
+msgstr ""
+
+msgid "Each one is a shelf beside Home."
+msgstr ""
+
+msgid "Shuffle from every shelf"
+msgstr ""
+
+msgid ""
+"Surprise me picks from all consoles instead of just the shelf you're on."
+msgstr ""
+
+msgid "Attract mode"
+msgstr ""
+
+msgid ""
+"After a few idle minutes the shelf drifts through your boxes on its own, "
+"with the HUD faded, like a store display."
+msgstr ""
+
+msgid "Attract mode starts after"
+msgstr ""
+
+msgid "How long without input before the tour begins."
+msgstr ""
+
+msgid "Dim the screen after"
+msgstr ""
+
+msgid ""
+"Fades the screen to black after a long idle spell, to protect OLED TVs. Any "
+"button wakes it."
+msgstr ""
+
+msgid "Daylight in the morning, Classic in the afternoon, Evening at night."
+msgstr ""
+
+msgid "Fine-tune the light"
+msgstr ""
+
+msgid ""
+"Brightness, warmth, the spotlight on the case and the dust in the light."
+msgstr ""
+
+msgid "On top of the scene you picked."
+msgstr ""
+
+msgid "Overall brightness of the room, on top of the scene."
+msgstr ""
+
+msgid "Cooler or warmer light."
+msgstr ""
+
+msgid "How strongly the selected case is lit."
+msgstr ""
+
+msgid ""
+"Specks drifting in the lamp light. (The Low performance level turns them "
+"off.)"
+msgstr ""
+
+msgid ""
+"A CRT in the room that plays vintage commercials for your games, their "
+"trailers, or what you played lately."
+msgstr ""
+
+msgid "Choose what's on"
+msgstr ""
+
+msgid "Open guide"
+msgstr ""
+
+msgid ""
+"Opens the museum at the TV with its guide: commercials, trailers, recently "
+"played, or all three shuffled. Switches the TV on if it's off."
+msgstr ""
+
+msgid "The museum opens from the shelf"
+msgstr ""
+
+msgid "TV set & sound"
+msgstr ""
+
+msgid "The TV's stand, size, place in the room, channel, sound and CRT look."
+msgstr ""
+
+msgid "How the retro TV looks and sounds."
+msgstr ""
+
+msgid ""
+"A wooden cart with a VCR, a low cabinet with a couple of consoles inside, a "
+"floor-standing tube set, or a bracket on the wall."
+msgstr ""
+
+msgid "Small, medium or large."
+msgstr ""
+
+msgid ""
+"Left or right of the room, or in the middle between the shelves and the "
+"reading corner (which moves along to make room)."
+msgstr ""
+
+msgid "TV volume"
+msgstr ""
+
+msgid "On top of (T)rustyShelf's own volume."
+msgstr ""
+
+msgid "Mute the TV"
+msgstr ""
+
+msgid "Pictures only."
+msgstr ""
+
+msgid ""
+"The sound fades in as you face the TV or walk up to it, and away as you "
+"leave."
+msgstr ""
+
+msgid "Scanlines, curved glass and glow on the TV's picture."
+msgstr ""
+
+msgid ""
+"The picture opens out of a bright line when it switches on, and folds back "
+"to a dot when it goes off."
+msgstr ""
+
+msgid "Walls, gallery & visits"
+msgstr ""
+
+msgid ""
+"Walls, floor and shelves, the gallery pieces, how a visit starts, and "
+"resetting the room."
+msgstr ""
+
+msgid "The room itself, the pieces in it and how a visit starts."
+msgstr ""
+
+msgid "The walls of the room."
+msgstr ""
+
+msgid "What the floor is made of."
+msgstr ""
+
+msgid "The wood (or paint) of the shelves."
+msgstr ""
+
+msgid "Your favourite (or most played) games on lit plinths."
+msgstr ""
+
+msgid "Brass posts and a velvet rope."
+msgstr ""
+
+msgid "A bench in front of the shelves."
+msgstr ""
+
+msgid "Framed box-art posters on the walls."
+msgstr ""
+
+msgid "Visits"
+msgstr ""
+
+msgid "Deliveries for new games"
+msgstr ""
+
+msgid ""
+"New games arrive in a parcel you unpack, instead of already being on the "
+"shelf. From your next visit."
+msgstr ""
+
+msgid "Walk-in when you enter"
+msgstr ""
+
+msgid "The lights come on shelf by shelf. Off goes straight to the overview."
+msgstr ""
+
+msgid "Reset the room"
+msgstr ""
+
+msgid "Press again"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Puts every museum setting back to how it started."
+msgstr ""
+
+msgid "The room is back to how it started"
+msgstr ""
+
+msgid "Press again to reset the room"
+msgstr ""
+
+msgid "Pads, button prompts and the in-game Home menu."
+msgstr ""
+
+msgid "No controller in use yet"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid ""
+"The controller (T)rustyShelf last saw you press, and the buttons it shows "
+"for it. Press a button on another one to switch."
+msgstr ""
+
+msgid "Press a button on a controller and (T)rustyShelf shows what it is here."
+msgstr ""
+
+msgid "Button prompts"
+msgstr ""
+
+msgid "Match my controller"
+msgstr ""
+
+msgid "PlayStation (shapes)"
+msgstr ""
+
+msgid "Changes the button pictures on screen."
+msgstr ""
+
+msgid "Confirm button"
+msgstr ""
+
+msgid "Scroll speed"
+msgstr ""
+
+msgid "Relaxed"
+msgstr ""
+
+msgid "Fast"
+msgstr ""
+
+msgid "How quickly the shelf moves when you hold the stick or d-pad."
+msgstr ""
+
+msgid "Controller rumble"
+msgstr ""
+
+msgid ""
+"Short pulses as you play: launching a game, the shuffle landing, favouriting "
+"or hiding a game, changing shelf, and picking things up in the museum."
+msgstr ""
+
+msgid ""
+"A Wii remote on a Mayflash DolphinBar: point to move the hand, A to click. "
+"Turn it on or off, and how you hold it."
+msgstr ""
+
+msgid "A Wii remote on a Mayflash DolphinBar, as a pointer and a controller."
+msgstr ""
+
+msgid ""
+"A Wii remote on a Mayflash DolphinBar, left in its Dolphin mode (4): point "
+"at the screen to move the hand, press A to click, hold A and move to drag "
+"the shelf. The D-pad and buttons work like a controller, and Home opens the "
+"Home menu. Dolphin gets the remote for its games."
+msgstr ""
+
+msgid "Hold the remote"
+msgstr ""
+
+msgid "Upright (pointing)"
+msgstr ""
+
+msgid "Sideways"
+msgstr ""
+
+msgid ""
+"Upright: A selects, B goes back. Sideways, like a classic pad: the D-pad "
+"turned, 2 selects, 1 goes back."
+msgstr ""
+
+msgid "Pointer speed"
+msgstr ""
+
+msgid ""
+"How far the hand moves for a turn of the remote: higher covers the screen "
+"with a smaller turn."
+msgstr ""
+
+msgid ""
+"In a game: press Guide (or hold View / Back for a second) to pause, save, "
+"load, take a screenshot or quit. On the shelf: the same button opens Home "
+"shelf, Museum, Settings and Power. Keyboard: Home or P."
+msgstr ""
+
+msgid ""
+"If Guide opens the Xbox Game Bar instead, turn off 'Open Game Bar using this "
+"button on a controller' in Windows Settings → Gaming."
+msgstr ""
+
+msgid "Home menu layout"
+msgstr ""
+
+msgid "Side guide"
+msgstr ""
+
+msgid "Centred card"
+msgstr ""
+
+msgid "Where the Home menu appears."
+msgstr ""
+
+msgid "Quit combo"
+msgstr ""
+
+msgid "Buttons to hold"
+msgstr ""
+
+msgid ""
+"The buttons for the quit combo. They're the same buttons by position on "
+"every pad."
+msgstr ""
+
+msgid "Box art & manuals"
+msgstr ""
+
+msgid "How your box art looks, what's still missing, and your manuals."
+msgstr ""
+
+msgid ""
+"Each console's shelf style (authentic scans, sharpest HD, one region or "
+"special editions), then any game's own mix."
+msgstr ""
+
+msgid ""
+"Pick a console to choose how its box art looks, then fine-tune any game."
+msgstr ""
+
+msgid "Box art per console and per game"
+msgstr ""
+
+msgid "Refresh art database"
+msgstr ""
+
+msgid "Choose how each console's box art looks, and fix any game"
+msgstr ""
+
+msgid "Fetch box art for new games"
+msgstr ""
+
+msgid "Make missing backs and spines"
+msgstr ""
+
+msgid ""
+"A game with a cover but no scanned back or spine anywhere (most Switch 2 "
+"games, for now) gets them made: the back from its artwork, screenshots, "
+"description and rating, the spine in its console's style with the game's "
+"logo. A real scan replaces either as soon as one is found."
+msgstr ""
+
+msgid "Download box art now"
+msgstr ""
+
+msgid "Download missing art now"
+msgstr ""
+
+msgid ""
+"Pick the consoles and what to get (covers, backs, spines, discs), then "
+"download with progress and Cancel."
+msgstr ""
+
+msgid ""
+"Pick the consoles and what to get. Pictures you already have are kept, and "
+"each console follows its Art Studio style."
+msgstr ""
+
+msgid "Manuals"
+msgstr ""
+
+msgid "Fetch manuals for new games"
+msgstr ""
+
+msgid ""
+"Finds the game's manual (archive.org and GamesDatabase.org) and turns it "
+"into pages you can read in Inspect."
+msgstr ""
+
+msgid "Only sure English manuals"
+msgstr ""
+
+msgid ""
+"Skips manuals (T)rustyShelf isn't sure about when you download them below. "
+"Off takes the best match for every game."
+msgstr ""
+
+msgid "Download manuals now"
+msgstr ""
+
+msgid "Get manuals"
+msgstr ""
+
+msgid ""
+"Pick the consoles, then download their manuals with progress and Cancel."
+msgstr ""
+
+msgid ""
+"Pick the consoles to look for manuals on. Manuals you already have are kept."
+msgstr ""
+
+msgid "Manuals by console"
+msgstr ""
+
+msgid ""
+"Every manual found for each game, per console: another language, region or "
+"sharper scan, or a PDF of your own."
+msgstr ""
+
+msgid "Pick a console, then any game to see every manual found for it."
+msgstr ""
+
+msgid "Art library folder"
+msgstr ""
+
+msgid ""
+"One folder for all box art and manuals, so a fresh setup finds them instead "
+"of downloading again. Art already beside your games is copied there in the "
+"background (nothing is moved or deleted)."
+msgstr ""
+
+msgid "Beside each console's games (a covers folder)"
+msgstr ""
+
+msgid "Choose a folder for your box art and manuals"
+msgstr ""
+
+msgid "Hidden games"
+msgstr ""
+
+msgid "Games you hid from their Details panel. Bring any of them back here."
+msgstr ""
+
+msgid "Hidden from every shelf, the museum, shuffle and the idle show."
+msgstr ""
+
+msgid ""
+"Rest on a game and its preview plays. Videos you already have come first, "
+"then Steam's trailers for Steam games, then console trailers from YouTube."
+msgstr ""
+
+msgid "Play previews"
+msgstr ""
+
+msgid "In Details"
+msgstr ""
+
+msgid "Details and shelf"
+msgstr ""
+
+msgid ""
+"In Details: under the game's art, or in its Media tab. Details and shelf: "
+"softly behind the cases too while you rest on a game."
+msgstr ""
+
+msgid "Console trailers"
+msgstr ""
+
+msgid "Play previews with sound"
+msgstr ""
+
+msgid "Off: previews play silently (Steam's trailer clips are always silent)."
+msgstr ""
+
+msgid "Start a preview after"
+msgstr ""
+
+msgid "Half a second"
+msgstr ""
+
+msgid ""
+"How long you rest on a game before its preview starts (on the shelf, half a "
+"second more, so browsing quickly stays calm)."
+msgstr ""
+
+msgid "YouTube's player in Details"
+msgstr ""
+
+msgid ""
+"A game's YouTube trailer plays in YouTube's own player in Details → Media "
+"(streamed: it needs the internet, and YouTube can now and then show an ad). "
+"Also covers the wait while a console trailer clip is made."
+msgstr ""
+
+msgid "Magazines & guides"
+msgstr ""
+
+msgid ""
+"The museum's reading corner: where your magazines and strategy guides live, "
+"and finding more on the Internet Archive."
+msgstr ""
+
+msgid "Find on the Internet Archive"
+msgstr ""
+
+msgid ""
+"Search and download classic magazines and strategy guides. Only scans anyone "
+"may download are shown."
+msgstr ""
+
+msgid "Magazines & guides folder"
+msgstr ""
+
+msgid ""
+"Magazines\\ and Guides\\ are kept in this folder. Changing it doesn't move "
+"anything already downloaded: copy the two folders across yourself."
+msgstr ""
+
+msgid "Beside (T)rustyShelf"
+msgstr ""
+
+msgid "Choose a folder for your magazines and guides"
+msgstr ""
+
+msgid "Magazines folder"
+msgstr ""
+
+msgid "Guides folder"
+msgstr ""
+
+msgid "Strategy guides for the reading corner, in the same formats."
+msgstr ""
+
+msgid "Accounts & services"
+msgstr ""
+
+msgid ""
+"Sign-ins and keys that add extra art and features. Keys are stored encrypted "
+"on this PC."
+msgstr ""
+
+msgid ""
+"Achievements on each game's details, and a summary after you play. Opens "
+"your account, its key, and the sign-in inside each emulator."
+msgstr ""
+
+msgid "Art sources"
+msgstr ""
+
+msgid "Official disc art and logos for the museum's movie shelves."
+msgstr ""
+
+msgid ""
+"Community-made posters, offered in Art Studio next to the real box scans."
+msgstr ""
+
+msgid ""
+"Box fronts, backs, full wraps (for spines) and disc / cartridge art by "
+"region, offered in Art Studio."
+msgstr ""
+
+msgid "Phone companion"
+msgstr ""
+
+msgid ""
+"Browse your games on your phone, start one on the TV, read its manual, and "
+"use the phone as a remote and keyboard. The phone has to be on the same Wi-"
+"Fi as this PC."
+msgstr ""
+
+msgid "New PIN"
+msgstr ""
+
+msgid "Makes a new PIN and code. Phones already paired stay paired."
+msgstr ""
+
+msgid "Port"
+msgstr ""
+
+msgid ""
+"The network port the phone page uses. Change it only if another program "
+"already uses this one ((T)rustyShelf moves to the next free one by itself "
+"and says so above)."
+msgstr ""
+
+msgid "Paired phones"
+msgstr ""
+
+msgid "Forget all phones"
+msgstr ""
+
+msgid "Forget all"
+msgstr ""
+
+msgid ""
+"Unpairs every phone. Each one has to scan the code again to use "
+"(T)rustyShelf."
+msgstr ""
+
+msgid "Press again to forget every paired phone"
+msgstr ""
+
+msgid "Startup, folders and housekeeping."
+msgstr ""
+
+msgid "Start (T)rustyShelf with Windows"
+msgstr ""
+
+msgid ""
+"Boots straight into the shelf when you sign in. Pair it with Start in "
+"fullscreen for a console-style setup."
+msgstr ""
+
+msgid "Use (T)rustyShelf as the Home screen"
+msgstr ""
+
+msgid "On · change"
+msgstr ""
+
+msgid "Off · set up"
+msgstr ""
+
+msgid "Exit to the device's home screen"
+msgstr ""
+
+msgid "Exit"
+msgstr ""
+
+msgid ""
+"Opens the launcher you used before (T)rustyShelf. (T)rustyShelf stays ready "
+"in the background."
+msgstr ""
+
+msgid "Rescan games"
+msgstr ""
+
+msgid "Rescan"
+msgstr ""
+
+msgid "Looks for new games in every folder now."
+msgstr ""
+
+msgid "Rescanning…"
+msgstr ""
+
+msgid "Library rescanned"
+msgstr ""
+
+msgid "Backup & help"
+msgstr ""
+
+msgid "Back up settings"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid ""
+"Saves your settings, favourites and play history to a file you can restore "
+"later or on a new PC. Keys and passwords aren't included."
+msgstr ""
+
+msgid "Restore settings"
+msgstr ""
+
+msgid "Loads a backup file. Your current keys and passwords are kept."
+msgstr ""
+
+msgid "Smoothness test"
+msgstr ""
+
+msgid "Report a problem"
+msgstr ""
+
+msgid ""
+"Bundles the log and settings (keys removed) into one file on your Desktop, "
+"ready to send."
+msgstr ""
+
+msgid "Report a bug online"
+msgstr ""
+
+msgid ""
+"Opens the beta's bug form on GitHub in your browser. Attach the file Report "
+"a problem makes, and say what you were doing."
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid ""
+"Box art: LaunchBox Games Database, libretro thumbnails, GameTDB, "
+"GamesDatabase.org. Manuals, magazines and commercials: the Internet Archive. "
+"Achievements: RetroAchievements."
+msgstr ""
+
+msgid "What's new"
+msgstr ""
+
+msgid "Each version's changes: the newest one out, and the one you have."
+msgstr ""
+
+msgid ""
+"What changed in each version of (T)rustyShelf. Select an item to read more "
+"about it."
+msgstr ""
+
+msgid "Release notes"
+msgstr ""
+
+msgid "Beta updates"
+msgstr ""
+
+msgid ""
+"Looks on the beta page for a newer (T)rustyShelf. When there is one, this "
+"opens its download page: unzip it over this folder and your settings are "
+"kept."
+msgstr ""
+
+msgid "Check for new betas"
+msgstr ""
+
+msgid ""
+"Once each time (T)rustyShelf starts, it asks the beta page on GitHub whether "
+"a newer beta is out, and says so on the shelf. Nothing downloads by itself."
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid ""
+"Run setup again, the app folder, clearing the play history and restoring "
+"emulator settings."
+msgstr ""
+
+msgid "Setup, folders and resets you rarely need."
+msgstr ""
+
+msgid "Run setup again"
+msgstr ""
+
+msgid "Walks through the first-time setup."
+msgstr ""
+
+msgid "App folder"
+msgstr ""
+
+msgid ""
+"Settings, covers and the log that records launches, downloads and errors."
+msgstr ""
+
+msgid "Clear play history"
+msgstr ""
+
+msgid ""
+"Forgets last played and play time for every game (Recently played and Most "
+"played start over)."
+msgstr ""
+
+msgid "Press again to clear the play history"
+msgstr ""
+
+msgid "Restore emulator settings"
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid ""
+"Puts back Eden's, PCSX2's and RPCS3's own settings from before (T)rustyShelf "
+"first changed them."
+msgstr ""
+
+msgid "Nothing to restore"
+msgstr ""
+
+msgid ""
+"Closes (T)rustyShelf completely. Sleep, Restart and Shut down are in the "
+"Home menu."
+msgstr ""
+
+msgid "Emulators:"
+msgstr ""
+
+msgid ""
+"Your RetroAchievements account, and the sign-in inside each emulator "
+"(achievements only unlock where the emulator is signed in too)."
+msgstr ""
+
+msgid "Show achievements"
+msgstr ""
+
+msgid "Progress on each game's details, and a summary after you play."
+msgstr ""
+
+msgid "Username"
+msgstr ""
+
+msgid "Your RetroAchievements username."
+msgstr ""
+
+msgid "Web API key"
+msgstr ""
+
+msgid ""
+"On retroachievements.org → Settings → Keys. It only reads your public "
+"profile and progress. Stored encrypted."
+msgstr ""
+
+msgid "Get your key"
+msgstr ""
+
+msgid ""
+"Opens your RetroAchievements settings page in the browser (Keys → Web API "
+"Key)."
+msgstr ""
+
+msgid "Signed in to your emulators"
+msgstr ""
+
+msgid "Check again"
+msgstr ""
+
+msgid "Check"
+msgstr ""
+
+msgid "Looks at each emulator's achievements sign-in again."
+msgstr ""
+
+msgid ""
+"Official disc art and logos for the movies on the museum's movie shelves. "
+"Without a key, discs are printed from each title's own logo and art."
+msgstr ""
+
+msgid "Your personal fanart.tv API key. Stored encrypted."
+msgstr ""
+
+msgid "Get a key"
+msgstr ""
+
+msgid "Opens fanart.tv's page for a free personal key."
+msgstr ""
+
+msgid "Your SteamGridDB API key. Stored encrypted."
+msgstr ""
+
+msgid "Get a free key"
+msgstr ""
+
+msgid ""
+"Sign in at steamgriddb.com (a free Steam sign-in), then Preferences → API → "
+"copy the key and paste it above."
+msgstr ""
+
+msgid ""
+"Box fronts, backs, full wraps ((T)rustyShelf cuts the spine from them) and "
+"disc or cartridge art, by region, in Art Studio. Optional, and needs a free "
+"ScreenScraper account. ScreenScraper only answers apps registered with it: "
+"until (T)rustyShelf's registration is done, the test says \"Not available "
+"yet\" and no account can sign in (unless you have your own developer login, "
+"below). Box art still comes from libretro, LaunchBox and SteamGridDB "
+"meanwhile."
+msgstr ""
+
+msgid "Your screenscraper.fr username. Stored encrypted."
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid ""
+"Your screenscraper.fr password. Stored encrypted, sent only to ScreenScraper."
+msgstr ""
+
+msgid "Developer ID"
+msgstr ""
+
+msgid ""
+"Only if ScreenScraper gave you a developer login of your own (devid). "
+"(T)rustyShelf uses its own registration otherwise, once it has one."
+msgstr ""
+
+msgid "Only if you have one"
+msgstr ""
+
+msgid "Developer password"
+msgstr ""
+
+msgid ""
+"The developer password (devpassword) that goes with your developer ID. "
+"Stored encrypted."
+msgstr ""
+
+msgid "Get a free account"
+msgstr ""
+
+msgid "Ask for developer access"
+msgstr ""
+
+msgid ""
+"Opens ScreenScraper's forum, where developers ask for a developer ID and "
+"password. Only for using a developer login of your own."
+msgstr ""
+
+msgid "Phone companion is off"
+msgstr ""
+
+msgid "Phone companion is on: scan the code with your phone"
+msgstr ""
+
+msgid "Couldn't start the phone companion"
+msgstr ""
+
+msgid "New PIN made"
+msgstr ""
+
+msgid "Every phone forgotten"
+msgstr ""
+
+msgid "Phone forgotten"
+msgstr ""
+
+msgid "No phones paired yet"
+msgstr ""
+
+msgid ""
+"Switch the phone companion on and scan the code with your phone's camera."
+msgstr ""
+
+msgid "Forget"
+msgstr ""
+
+msgid ""
+"Forget unpairs this phone: it has to scan the code again to use "
+"(T)rustyShelf."
+msgstr ""
+
+msgid "this phone"
+msgstr ""
+
+msgid "Scan with your phone's camera, or open"
+msgstr ""
+
+msgid "and enter the PIN"
+msgstr ""
+
+msgid ""
+"The first time, Windows may ask whether to allow (T)rustyShelf on your "
+"network: choose Private networks, then Allow."
+msgstr ""
+
+msgid "Checked"
+msgstr ""
+
+msgid "the emulator"
+msgstr ""
+
+msgid "Signed in as someone else"
+msgstr ""
+
+msgid "Not signed in yet"
+msgstr ""
+
+msgid "No emulator set"
+msgstr ""
+
+msgid "No achievement sets yet"
+msgstr ""
+
+msgid "Open the emulator once first"
+msgstr ""
+
+msgid "another account"
+msgstr ""
+
+msgid "Checking this emulator's achievements sign-in."
+msgstr ""
+
+msgid "Achievements unlock in this emulator and show up in (T)rustyShelf."
+msgstr ""
+
+msgid "This console has no achievement sets yet."
+msgstr ""
+
+msgid "Achievements won't unlock here until this is fixed."
+msgstr ""
+
+msgid "No hidden games"
+msgstr ""
+
+msgid ""
+"Hide a game from its Details panel (Hide). It shows up here so you can bring "
+"it back."
+msgstr ""
+
+msgid "Unhide"
+msgstr ""
+
+msgid ""
+"Hidden from every shelf, the museum, shuffle and the idle show. Unhide puts "
+"it back."
+msgstr ""
+
+msgid "Show this shelf"
+msgstr ""
+
+msgid "Turn a console off without losing its settings."
+msgstr ""
+
+msgid ""
+"The Switch emulator this shelf uses: Eden, Citron or Ryujinx. One game can "
+"use a different one: Details → Emulator."
+msgstr ""
+
+msgid ""
+"Found automatically when it's in your (T)rustyShelf folder or a usual "
+"install place. Find emulators again (Consoles) looks once more."
+msgstr ""
+
+msgid "Builds"
+msgstr ""
+
+msgid ""
+"Which Eglantine build starts your Switch 2 games: every build (T)rustyShelf "
+"found (the same list Play shows), Ask each time, and builds kept in other "
+"folders."
+msgstr ""
+
+msgid "Ask each time"
+msgstr ""
+
+msgid "Looking for builds…"
+msgstr ""
+
+msgid "No builds found yet · add one here"
+msgstr ""
+
+msgid "Use the emulator found"
+msgstr ""
+
+msgid "(T)rustyShelf found this copy. Use it for this shelf."
+msgstr ""
+
+msgid "Games folder"
+msgstr ""
+
+msgid ""
+"Where this console's games are. Subfolders are searched too. Select it twice "
+"to remove it from this shelf (nothing is deleted)."
+msgstr ""
+
+msgid "Folder removed from this shelf (nothing was deleted)"
+msgstr ""
+
+msgid "Press again to remove this folder"
+msgstr ""
+
+msgid "Add the folder found"
+msgstr ""
+
+msgid "(T)rustyShelf found games for this console here."
+msgstr ""
+
+msgid "Add another games folder"
+msgstr ""
+
+msgid "When you press Play"
+msgstr ""
+
+msgid "Boot screen with the game's cover"
+msgstr ""
+
+msgid ""
+"The console's start-up look with the game's cover and a progress line while "
+"the emulator opens."
+msgstr ""
+
+msgid "Your boot video before games"
+msgstr ""
+
+msgid ""
+"Plays the boot video you added for this console (Customize) before the game, "
+"instead of the boot screen. Without a video, the built-in intro plays only "
+"when the boot screen is off."
+msgstr ""
+
+msgid "Open the emulator on its own"
+msgstr ""
+
+msgid ""
+"Starts the emulator without a game so you can change its graphics or "
+"controls."
+msgstr ""
+
+msgid "Emulator options"
+msgstr ""
+
+msgid "What (T)rustyShelf passes when it opens the emulator on its own."
+msgstr ""
+
+msgid "GameCube startup"
+msgstr ""
+
+msgid "Play the real GameCube startup"
+msgstr ""
+
+msgid "Skip Dolphin's warning pop-ups"
+msgstr ""
+
+msgid "Startup animation time"
+msgstr ""
+
+msgid ""
+"How long the loading screen stays over the real GameCube startup. Lower "
+"shows more of it but may flash Dolphin."
+msgstr ""
+
+msgid "Start games through Kyty's launcher"
+msgstr ""
+
+msgid ""
+"Off: Play starts the game straight away, with the settings you chose in "
+"Kyty's launcher (and the KytyJets preset). On: Play opens Kyty's launcher "
+"and you start the game there (it can't be told which game to open)."
+msgstr ""
+
+msgid "Launching"
+msgstr ""
+
+msgid "Longest loading screen"
+msgstr ""
+
+msgid "Game launch options"
+msgstr ""
+
+msgid "Default:"
+msgstr ""
+
+msgid "Restore default launch options"
+msgstr ""
+
+msgid "Puts the launch options back to (T)rustyShelf's defaults."
+msgstr ""
+
+msgid "Launch options back to the defaults"
+msgstr ""
+
+msgid "Own art folder"
+msgstr ""
+
+msgid "(uses the art library)"
+msgstr ""
+
+msgid "Choose a cover art folder"
+msgstr ""
+
+msgid "Box art (Art Studio)"
+msgstr ""
+
+msgid "Customize (3D, logo, boot video)"
+msgstr ""
+
+msgid ""
+"Its logo, 3D console, controller and disc models and boot video (the "
+"Customize screen)."
+msgstr ""
+
+msgid "Emulator & advanced"
+msgstr ""
+
+msgid "and the real GameCube startup"
+msgstr ""
+
+msgid ""
+"The order of the shelves along the top. Home always comes first. Pick one "
+"up, move it, put it down."
+msgstr ""
+
+msgid "Pick it up, then move it up or down the list."
+msgstr ""
+
+msgid "Reset to default order"
+msgstr ""
+
+msgid "Puts the shelves back in (T)rustyShelf's own order."
+msgstr ""
+
+msgid "Default order"
+msgstr ""
+
+msgid "Press again to reset the shelf order"
+msgstr ""
+
+msgid "Covers"
+msgstr ""
+
+msgid "Backs"
+msgstr ""
+
+msgid "Spines"
+msgstr ""
+
+msgid "Discs & carts"
+msgstr ""
+
+msgid "Getting box art"
+msgstr ""
+
+msgid "Finished"
+msgstr ""
+
+msgid "Now:"
+msgstr ""
+
+msgid "Waiting"
+msgstr ""
+
+msgid ""
+"Stops after the games in progress. Pictures already downloaded are kept."
+msgstr ""
+
+msgid "Stopping after the games in progress…"
+msgstr ""
+
+msgid "Stopping after the games in progress"
+msgstr ""
+
+msgid "Box art didn't finish"
+msgstr ""
+
+msgid "Download cancelled"
+msgstr ""
+
+msgid "All done"
+msgstr ""
+
+msgid "took"
+msgstr ""
+
+msgid "Everything you picked was found"
+msgstr ""
+
+msgid "New art shows on the shelf when you close Settings."
+msgstr ""
+
+msgid "Fix in Art Studio"
+msgstr ""
+
+msgid "Nothing new"
+msgstr ""
+
+msgid "Not found anywhere:"
+msgstr ""
+
+msgid "LaunchBox couldn't be reached"
+msgstr ""
+
+msgid "Only libretro covers were tried this time"
+msgstr ""
+
+msgid "Back to the list"
+msgstr ""
+
+msgid "Your consoles and what they still need."
+msgstr ""
+
+msgid "Checking what you have…"
+msgstr ""
+
+msgid "No games yet"
+msgstr ""
+
+msgid "Add a games folder for a console first (Consoles)"
+msgstr ""
+
+msgid ""
+"On: this console is in the download. It gets the parts switched on below."
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Every console in this download."
+msgstr ""
+
+msgid "Select none"
+msgstr ""
+
+msgid "No console in this download."
+msgstr ""
+
+msgid "What to get"
+msgstr ""
+
+msgid "Disc art, or the cartridge for Switch, Switch 2 and 3DS games."
+msgstr ""
+
+msgid "Start download"
+msgstr ""
+
+msgid "Running…"
+msgstr ""
+
+msgid ""
+"Pictures you already have are kept. Searching sends your game titles to "
+"LaunchBox, libretro and GameTDB. The first time also fetches the LaunchBox "
+"database (about 110 MB, once)."
+msgstr ""
+
+msgid "Switch on at least one console"
+msgstr ""
+
+msgid "Sharpest scans first"
+msgstr ""
+
+msgid ""
+"Takes the sharpest version there is and swaps out low-res pictures you "
+"already have. A game with only small scans keeps the best one found, and "
+"gets upgraded when a sharper one turns up."
+msgstr ""
+
+msgid "A download is already running"
+msgstr ""
+
+msgid "Box art:"
+msgstr ""
+
+msgid "Box art download cancelled"
+msgstr ""
+
+msgid "Box art download finished"
+msgstr ""
+
+msgid "Checking your manuals"
+msgstr ""
+
+msgid "So far"
+msgstr ""
+
+msgid ""
+"Stops at the next step. What's been set aside so far is looked up the next "
+"time the background pass runs."
+msgstr ""
+
+msgid "Stopping"
+msgstr ""
+
+msgid "The check didn't finish"
+msgstr ""
+
+msgid "Check stopped"
+msgstr ""
+
+msgid "Manuals checked"
+msgstr ""
+
+msgid "Stopped part way"
+msgstr ""
+
+msgid "Changes show when you close Settings"
+msgstr ""
+
+msgid "Nothing needed fixing"
+msgstr ""
+
+msgid ""
+"Manuals set aside are kept in the game's .manual-originals folder, never "
+"deleted."
+msgstr ""
+
+msgid "Downloading manuals"
+msgstr ""
+
+msgid "Looking for manuals"
+msgstr ""
+
+msgid "Searched"
+msgstr ""
+
+msgid "Stops looking. Nothing is downloaded."
+msgstr ""
+
+msgid "Manuals didn't finish"
+msgstr ""
+
+msgid "Every game you picked has one"
+msgstr ""
+
+msgid "They show up when you close Settings."
+msgstr ""
+
+msgid "with no printed manual"
+msgstr ""
+
+msgid "On: look for this console's manuals."
+msgstr ""
+
+msgid ""
+"Manuals you already have are kept. Searching sends your game titles to the "
+"Internet Archive and GamesDatabase.org."
+msgstr ""
+
+msgid "Every game you picked already has one"
+msgstr ""
+
+msgid "Every console."
+msgstr ""
+
+msgid "No console."
+msgstr ""
+
+msgid "Off takes the best match for every game, even unsure ones."
+msgstr ""
+
+msgid "Your manuals"
+msgstr ""
+
+msgid "Check my manuals"
+msgstr ""
+
+msgid "Every console · the manuals already on your shelves"
+msgstr ""
+
+msgid "Manuals:"
+msgstr ""
+
+msgid "Manual check stopped"
+msgstr ""
+
+msgid "Manual check finished"
+msgstr ""
+
+msgid "Nothing to download"
+msgstr ""
+
+msgid "Manual download finished"
+msgstr ""
+
+msgid "Type a word, like “shadows”, “volume” or “overscan”."
+msgstr ""
+
+msgid "Accounts"
+msgstr ""
+
+msgid "None installed"
+msgstr ""
+
+msgid "Show Quiver's games"
+msgstr ""
+
+msgid ""
+"(T)rustyShelf looks where Quiver usually keeps its library. A portable copy "
+"(unzipped anywhere) is found with Find, or choose its folder."
+msgstr ""
+
+msgid "Looking for Quiver Launcher…"
+msgstr ""
+
+msgid "Found Quiver Launcher in"
+msgstr ""
+
+msgid "Quiver Launcher's folder set"
+msgstr ""
+
+msgid "Looking…"
+msgstr ""
+
+msgid "Not found yet · press to find it"
+msgstr ""
+
+msgid "Your games"
+msgstr ""
+
+msgid ""
+"Several programs at once, a whole folder of games, your Playnite library, or "
+"one program."
+msgstr ""
+
+msgid ""
+"Every way to put games on the Custom shelf. You see what was found before "
+"anything is added."
+msgstr ""
+
+msgid "Several at once, a folder, Playnite or one program"
+msgstr ""
+
+msgid "Choose covers one by one"
+msgstr ""
+
+msgid ""
+"Goes through every custom game without a cover of its own: SteamGridDB's "
+"covers for each (with a free SteamGridDB key, Settings → Accounts & "
+"services) or a picture of yours. A uses one, Skip moves on, B stops."
+msgstr ""
+
+msgid "Every game has one"
+msgstr ""
+
+msgid "Use the best cover for each"
+msgstr ""
+
+msgid ""
+"Picks SteamGridDB's top cover for every custom game without one, in one go. "
+"A recomp can share its name with another game: look them over, and Undo puts "
+"them all back."
+msgstr ""
+
+msgid "Finding covers…"
+msgstr ""
+
+msgid "Needs a SteamGridDB key"
+msgstr ""
+
+msgid "Puts back the made-up cases those games had before."
+msgstr ""
+
+msgid ""
+"Which shelf this game is on: Custom (games you added) or PC (with your Steam "
+"and store games). Press to move it."
+msgstr ""
+
+msgid "The game"
+msgstr ""
+
+msgid "this game"
+msgstr ""
+
+msgid "Takes it off its shelf. Nothing is deleted."
+msgstr ""
+
+msgid "Removed from the Custom shelf (nothing was deleted)"
+msgstr ""
+
+msgid "Press again to remove it"
+msgstr ""
+
+msgid "✓ Chosen"
+msgstr ""
+
+msgid ""
+"Play shows the list of builds, starting on the one you last used for that "
+"game."
+msgstr ""
+
+msgid "Play shows the list"
+msgstr ""
+
+msgid "No builds found yet: add a build or a folder of builds below"
+msgstr ""
+
+msgid "✓ Always"
+msgstr ""
+
+msgid "Always use"
+msgstr ""
+
+msgid "· opens .nup"
+msgstr ""
+
+msgid "· Play offers it first"
+msgstr ""
+
+msgid "Builds kept somewhere else"
+msgstr ""
+
+msgid "Add a folder of builds"
+msgstr ""
+
+msgid "Browse…"
+msgstr ""
+
+msgid ""
+"A folder holding several builds (your forks). (T)rustyShelf looks four "
+"folders deep inside it."
+msgstr ""
+
+msgid "Choose a folder of Eglantine builds"
+msgstr ""
+
+msgid "That folder is already in the list"
+msgstr ""
+
+msgid "Looking for builds in"
+msgstr ""
+
+msgid "Add a build"
+msgstr ""
+
+msgid "Choose an Eglantine build"
+msgstr ""
+
+msgid "That build is already in the list"
+msgstr ""
+
+msgid "Build added"
+msgstr ""
+
+msgid "removed from the list (nothing was deleted)"
+msgstr ""
+
+msgid "Folder ·"
+msgstr ""
+
+msgid "Build ·"
+msgstr ""
+
+msgid "Press again to remove this build"
+msgstr ""
+
+msgid "Games › Consoles"
+msgstr ""
+
+msgid "Opens this console's page."
+msgstr ""
+
+msgid "Theme:"
+msgstr ""
+
+msgid "Use ◀ ▶ to adjust"
+msgstr ""
+
+msgid "Use ← → to adjust"
+msgstr ""
+
+msgid "Not available here"
+msgstr ""
+
+msgid "Nothing new found"
+msgstr ""
+
+msgid "Testing isn't available here"
+msgstr ""
+
+msgid "RetroAchievements connected"
+msgstr ""
+
+msgid "Fill in the account first"
+msgstr ""
+
+msgid "That didn't work:"
+msgstr ""
+
+msgid "(T)rustyShelf starts with Windows"
+msgstr ""
+
+msgid "Removed from startup"
+msgstr ""
+
+msgid "Up to date"
+msgstr ""
+
+msgid "Check now"
+msgstr ""
+
+msgid "Checking for a newer beta…"
+msgstr ""
+
+msgid "Couldn't reach the beta page. Try again later"
+msgstr ""
+
+msgid "You have the newest beta"
+msgstr ""
+
+msgid "No betas published yet"
+msgstr ""
+
+msgid "Saved:"
+msgstr ""
+
+msgid "Settings restored"
+msgstr ""
+
+msgid "Bundling the log…"
+msgstr ""
+
+msgid "Saved to your Desktop:"
+msgstr ""
+
+msgid "Couldn't create it"
+msgstr ""
+
+msgid "Couldn't clear it"
+msgstr ""
+
+msgid "Customize opens from that console's shelf"
+msgstr ""
+
+msgid "From an earlier (T)rustyShelf folder"
+msgstr ""
+
+msgid "Copying… · Stop"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Stopping the copy…"
+msgstr ""
+
+msgid "main display"
+msgstr ""
+
+msgid "Windows default"
+msgstr ""
+
+msgid ""
+"The game's name on the shelf, its case and in searches. Box art and manuals "
+"are looked up by it too. The file itself isn't touched. Enter saves it."
+msgstr ""
+
+msgid "Use the file's name"
+msgstr ""
+
+msgid "Back to its file name"
+msgstr ""
+
+msgid "Search for"
+msgstr ""
+
+msgid "No games found there"
+msgstr ""
+
+msgid "Nothing new to add"
+msgstr ""
+
+msgid "Choose the games' programs (hold Ctrl to pick several)"
+msgstr ""
+
+msgid "Choose the folder your games are in (like D:\\Games)"
+msgstr ""
+
+msgid "Choose the game's program"
+msgstr ""
+
+msgid "That game is already on the Custom shelf"
+msgstr ""
+
+msgid "Add several programs"
+msgstr ""
+
+msgid "Choose…"
+msgstr ""
+
+msgid ""
+"Pick many games' programs at once (hold Ctrl or Shift in the file window). "
+"You check their names before they're added."
+msgstr ""
+
+msgid "Scan a folder"
+msgstr ""
+
+msgid "Choose folder…"
+msgstr ""
+
+msgid "Import from Playnite (experimental)"
+msgstr ""
+
+msgid "Import…"
+msgstr ""
+
+msgid "Find…"
+msgstr ""
+
+msgid ""
+"Brings your Playnite library over in one go: games you added there by hand, "
+"with their covers, onto the Custom shelf, and your emulated games' folders "
+"onto their console's shelf. Steam, Epic, GOG Galaxy and other store games "
+"are left out: (T)rustyShelf reads those stores itself. Experimental: it "
+"couldn't be tried with every Playnite version, so tell us if something's "
+"missing."
+msgstr ""
+
+msgid "Found in"
+msgstr ""
+
+msgid "Not found · choose its folder"
+msgstr ""
+
+msgid "Looking for Playnite…"
+msgstr ""
+
+msgid "Add one program"
+msgstr ""
+
+msgid ""
+"Any program: a recomp, a PC port, a game from another launcher. It gets a "
+"case on the Custom shelf and starts from its own folder."
+msgstr ""
+
+msgid "Already on the Custom shelf"
+msgstr ""
+
+msgid "Add the ticked games"
+msgstr ""
+
+msgid ""
+"Puts the ticked games on the Custom shelf. Covers are found for them like "
+"for any PC game, and each can be renamed or given another cover from its "
+"Details."
+msgstr ""
+
+msgid "Clear this list"
+msgstr ""
+
+msgid "Forgets this list without adding anything."
+msgstr ""
+
+msgid "From Playnite"
+msgstr ""
+
+msgid ""
+"Games you added to Playnite by hand: each gets a case on the Custom shelf "
+"with its program, launch options and cover."
+msgstr ""
+
+msgid "Left out"
+msgstr ""
+
+msgid "Import"
+msgstr ""
+
+msgid ""
+"Adds what's ticked above. Remove what was imported (below) takes it all away "
+"again."
+msgstr ""
+
+msgid "Its PC games"
+msgstr ""
+
+msgid "Its program isn't on this PC"
+msgstr ""
+
+msgid "Remove what was imported from Playnite"
+msgstr ""
+
+msgid ""
+"Takes the games and games folders the Playnite import added off your shelves "
+"again (nothing is deleted from your PC)."
+msgstr ""
+
+msgid "Press again to remove them"
+msgstr ""
+
+msgid "not installed yet"
+msgstr ""
+
+msgid "Get (T)rustyShelf"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid ""
+"Opens its download page. Unzip it over this folder: your settings are kept."
+msgstr ""
+
+msgid "This version"
+msgstr ""
+
+msgid "No notes yet"
+msgstr ""
+
+msgid ""
+"Couldn't get the trailer helper. Check the internet connection and try again."
+msgstr ""
+
+msgid "Get the trailer helper (needed)"
+msgstr ""
+
+msgid "Couldn't get it last time: try again"
+msgstr ""
+
+msgid "Not installed yet: console trailers are waiting for it"
+msgstr ""
+
+msgid "Console trailer clips"
+msgstr ""
+
+msgid "No clips kept yet: rest on a console game."
+msgstr ""
+
+msgid "Console trailer clips cleared"
+msgstr ""
+
+msgid "Ready"
+msgstr ""
+
+msgid "Adding (T)rustyShelf to Steam…"
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+msgid "Steam hasn't been set up here yet"
+msgstr ""
+
+msgid "Steam didn't close: close it yourself and try again"
+msgstr ""
+
+msgid "Steam's list couldn't be written"
+msgstr ""
+
+msgid ""
+"(T)rustyShelf is in Steam: start it from your Library (Non-Steam), in Game "
+"Mode on a Steam Deck"
+msgstr ""
+
+msgid "In Steam already"
+msgstr ""
+
+msgid "Recommended on a Steam Deck"
+msgstr ""
+
+msgid "Not in Steam yet"
+msgstr ""
+
+msgid "Looking for videos…"
+msgstr ""
+
+msgid "No video files yet"
+msgstr ""
+
+msgid "Steam games still get their trailers, and YouTube's if it's on."
+msgstr ""
+
+msgid "games with a video"
+msgstr ""
+
+msgid "Your videos folders"
+msgstr ""
+
+msgid "Videos folder"
+msgstr ""
+
+msgid ""
+"Videos in here (or in a subfolder named after the console) are matched to "
+"your games. Select it twice to stop using it (nothing is deleted)."
+msgstr ""
+
+msgid "Press again to stop using this folder"
+msgstr ""
+
+msgid "Add a videos folder"
+msgstr ""
+
+msgid "Choose a folder with game videos"
+msgstr ""
+
+msgid "Find videos again"
+msgstr ""
+
+msgid "Looks through every videos folder again (after you've added videos)."
+msgstr ""
+
+msgid "Steam trailers"
+msgstr ""
+
+msgid "Clear Steam trailer clips"
+msgstr ""
+
+msgid "Steam trailer clips cleared"
+msgstr ""
+
+msgid ""
+"Maps your controller as player 1, when the emulator is still on keyboard-"
+"only controls. A mapping you made yourself is kept."
+msgstr ""
+
+msgid ""
+"Puts save, load, pause and screenshot on the keys the Home menu presses, so "
+"its Save and Load work in your games."
+msgstr ""
+
+msgid ""
+"Points the emulator at one shared BIOS folder ((T)rustyShelf\\BIOS), only "
+"when its own BIOS folder is empty."
+msgstr ""
+
+msgid "Sets the resolution to the Graphics preset below."
+msgstr ""
+
+msgid "No \"are you sure?\" question when a game is closed."
+msgstr ""
+
+msgid ""
+"RetroArch saves when you quit a game and carries on from there next time."
+msgstr ""
+
+msgid "Not for this emulator yet"
+msgstr ""
+
+msgid "✓ Set up"
+msgstr ""
+
+msgid "Sets up after you play once"
+msgstr ""
+
+msgid "Not set up yet"
+msgstr ""
+
+msgid "Checking the emulator…"
+msgstr ""
+
+msgid "Choose this console's emulator first"
+msgstr ""
+
+msgid "(T)rustyShelf can't set this emulator up yet"
+msgstr ""
+
+msgid "RetroArch, Dolphin, DuckStation, PCSX2 and PPSSPP for now."
+msgstr ""
+
+msgid "It's set up the next time you play."
+msgstr ""
+
+msgid ""
+"Your settings stay as they are unless you set it up here. Everything it "
+"changes is backed up first."
+msgstr ""
+
+msgid "Everything it changes is backed up first, and Undo puts it back."
+msgstr ""
+
+msgid "Graphics preset"
+msgstr ""
+
+msgid "For this PC"
+msgstr ""
+
+msgid "Pretty"
+msgstr ""
+
+msgid "Set up again"
+msgstr ""
+
+msgid "Again"
+msgstr ""
+
+msgid "unknown problem"
+msgstr ""
+
+msgid "Show what will change"
+msgstr ""
+
+msgid ""
+"Lists every setting it would write, file by file, before you set anything up."
+msgstr ""
+
+msgid "Press again to undo"
+msgstr ""
+
+msgid "RetroArch core"
+msgstr ""
+
+msgid "Get it"
+msgstr ""
+
+msgid "✓ Ready"
+msgstr ""
+
+msgid "Not downloaded yet"
+msgstr ""
+
+msgid "BIOS files"
+msgstr ""
+
+msgid "Missing (one of these is enough)"
+msgstr ""
+
+msgid "✓ Good"
+msgstr ""
+
+msgid "Wrong version: not the known good copy"
+msgstr ""
+
+msgid "BIOS files found"
+msgstr ""
+
+msgid "No BIOS files yet"
+msgstr ""
+
+msgid "Open the BIOS folder"
+msgstr ""
+
+msgid "Looks in the BIOS folder again."
+msgstr ""
+
+msgid "What will change"
+msgstr ""
+
+msgid "Nothing, with these switches"
+msgstr ""
+
+msgid "New collection"
+msgstr ""
+
+msgid ""
+"A name for a new shelf of your own. Enter makes it, with this game on it."
+msgstr ""
+
+msgid "Couch co-op, Racing, Finished…"
+msgstr ""
+
+msgid "That's the most collections there can be (50)."
+msgstr ""
+
+msgid "No collections yet"
+msgstr ""
+
+msgid "Open a game's Details and choose Collections to make one."
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Removes this shelf (the games stay everywhere else). Press twice."
+msgstr ""
+
+msgid "This game"
+msgstr ""
+
+msgid ""
+"Put this game on shelves of your own. Each collection is a shelf beside Home."
+msgstr ""
+
+msgid "Search for a cover"
+msgstr ""
+
+msgid "Give this game the name you want on your shelf."
+msgstr ""
+
+msgid "Looking for games…"
+msgstr ""
+
+msgid "Library updated"
+msgstr ""
+
+msgid "No new games found"
+msgstr ""
+
+msgid "Not available"
+msgstr ""
+
+msgid "Front"
+msgstr ""
+
+msgid "Authentic"
+msgstr ""
+
+msgid "Real scans of the original box and disc for every game"
+msgstr ""
+
+msgid "Sharpest HD"
+msgstr ""
+
+msgid "The highest-resolution art for every game, clean and crisp"
+msgstr ""
+
+msgid "Every game in one region's version"
+msgstr ""
+
+msgid "Special editions"
+msgstr ""
+
+msgid "Collector's and limited cases where a game had one, else authentic"
+msgstr ""
+
+msgid "Complete sets"
+msgstr ""
+
+msgid "Front, back, spine and disc from one release, where a game has them"
+msgstr ""
+
+msgid "Your mix"
+msgstr ""
+
+msgid "Choose a look per part below, or per game"
+msgstr ""
+
+msgid "(T)rustyShelf, from the cover"
+msgstr ""
+
+msgid "your current file"
+msgstr ""
+
+msgid "an earlier pick"
+msgstr ""
+
+msgid "No cover"
+msgstr ""
+
+msgid "Missing a part"
+msgstr ""
+
+msgid "Your picks"
+msgstr ""
+
+msgid "have it"
+msgstr ""
+
+msgid "your pick"
+msgstr ""
+
+msgid "Shelf style"
+msgstr ""
+
+msgid "Special"
+msgstr ""
+
+msgid "Special ed."
+msgstr ""
+
+msgid "Exact pick"
+msgstr ""
+
+msgid "Region:"
+msgstr ""
+
+msgid "Complete sets ·"
+msgstr ""
+
+msgid "Region ·"
+msgstr ""
+
+msgid "on now"
+msgstr ""
+
+msgid "something went wrong"
+msgstr ""
+
+msgid "Unpacking the database…"
+msgstr ""
+
+msgid "Not built yet"
+msgstr ""
+
+msgid "Refreshing the art database (about 110 MB)…"
+msgstr ""
+
+msgid "Art database refreshed"
+msgstr ""
+
+msgid "Refresh stopped · the old database is still in use"
+msgstr ""
+
+msgid "Building the LaunchBox index (one time, about 110 MB)…"
+msgstr ""
+
+msgid "LaunchBox index ready"
+msgstr ""
+
+msgid "Loading your consoles…"
+msgstr ""
+
+msgid "Art Studio: how each console's box art looks."
+msgstr ""
+
+msgid "Couldn't load the Art Studio"
+msgstr ""
+
+msgid "No games on any shelf yet"
+msgstr ""
+
+msgid "Add a games folder for a console (Consoles) and it shows up here."
+msgstr ""
+
+msgid "Download missing art"
+msgstr ""
+
+msgid "Shelf style ·"
+msgstr ""
+
+msgid "locked game"
+msgstr ""
+
+msgid "Couldn't load the games:"
+msgstr ""
+
+msgid "Every game here has a front cover."
+msgstr ""
+
+msgid "Nothing missing: every game has a front, back, spine and"
+msgstr ""
+
+msgid "No low-res pictures on this shelf."
+msgstr ""
+
+msgid "No games on this shelf yet."
+msgstr ""
+
+msgid "· locked as it is"
+msgstr ""
+
+msgid "COLLECTOR'S EDITION"
+msgstr ""
+
+msgid "IN USE"
+msgstr ""
+
+msgid "Per part, for the whole shelf"
+msgstr ""
+
+msgid "· optional"
+msgstr ""
+
+msgid ""
+"Each part follows the style above unless you change it here, e.g. HD fronts "
+"with authentic spines and backs. Changing one switches the shelf to Your mix."
+msgstr ""
+
+msgid "follows style"
+msgstr ""
+
+msgid "fetching in the background"
+msgstr ""
+
+msgid "One moment…"
+msgstr ""
+
+msgid "Every part stays as it is. Shelf styles and auto-fetch skip it."
+msgstr ""
+
+msgid "Off: a style change replaces picks too."
+msgstr ""
+
+msgid "· your picks stay until the shelf style changes"
+msgstr ""
+
+msgid "Unlocked · already matches the shelf style"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Scans"
+msgstr ""
+
+msgid "Clean"
+msgstr ""
+
+msgid "Edition"
+msgstr ""
+
+msgid "Reprint"
+msgstr ""
+
+msgid "Undoing…"
+msgstr ""
+
+msgid "Choose a picture…"
+msgstr ""
+
+msgid "Fetching…"
+msgstr ""
+
+msgid "Your pick"
+msgstr ""
+
+msgid "Your own picture"
+msgstr ""
+
+msgid "Kept from before"
+msgstr ""
+
+msgid "Picked by you"
+msgstr ""
+
+msgid "· game locked"
+msgstr ""
+
+msgid "· missing"
+msgstr ""
+
+msgid "Missing · game locked"
+msgstr ""
+
+msgid "Missing · follows the shelf"
+msgstr ""
+
+msgid "Game locked"
+msgstr ""
+
+msgid "Follows the shelf"
+msgstr ""
+
+msgid "· low-res"
+msgstr ""
+
+msgid "My picture…"
+msgstr ""
+
+msgid "Cut from a full box…"
+msgstr ""
+
+msgid "Build the LaunchBox index"
+msgstr ""
+
+msgid "Clear filters"
+msgstr ""
+
+msgid "Undo set"
+msgstr ""
+
+msgid "Fix your SteamGridDB key"
+msgstr ""
+
+msgid "A picture of your own · copied, never moved"
+msgstr ""
+
+msgid "The box opened flat: back, spine and front"
+msgstr ""
+
+msgid "The picture before this one"
+msgstr ""
+
+msgid "Look for versions again"
+msgstr ""
+
+msgid "One-time download, about 110 MB"
+msgstr ""
+
+msgid "Show every version again"
+msgstr ""
+
+msgid "All four parts as they were before the set"
+msgstr ""
+
+msgid "More front posters, many in HD · free key"
+msgstr ""
+
+msgid "The key wasn't accepted · no posters until it's fixed"
+msgstr ""
+
+msgid "Sets"
+msgstr ""
+
+msgid "Front, back, spine and disc that belong together"
+msgstr ""
+
+msgid "Every manual found for this game"
+msgstr ""
+
+msgid "Lock this game"
+msgstr ""
+
+msgid "Matching sets"
+msgstr ""
+
+msgid "Looking for front, back, spine and disc that belong together…"
+msgstr ""
+
+msgid ""
+"No source has a front, back, spine and disc from one release. Pick each part "
+"on its own."
+msgstr ""
+
+msgid "No complete set for this game yet"
+msgstr ""
+
+msgid "Mixed sources"
+msgstr ""
+
+msgid "disc"
+msgstr ""
+
+msgid "Building…"
+msgstr ""
+
+msgid "Your current file"
+msgstr ""
+
+msgid "An earlier pick"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "wait"
+msgstr ""
+
+msgid "Sharp"
+msgstr ""
+
+msgid "Size …"
+msgstr ""
+
+msgid "failed"
+msgstr ""
+
+msgid "One kind of version here · nothing to filter"
+msgstr ""
+
+msgid "No complete set yet"
+msgstr ""
+
+msgid "couldn't download any of them · check the connection, then Try again"
+msgstr ""
+
+msgid "the LaunchBox index isn't built yet"
+msgstr ""
+
+msgid "getting the LaunchBox index ready…"
+msgstr ""
+
+msgid "nothing found for this part yet · use a picture of your own"
+msgstr ""
+
+msgid "couldn't download any of them · check the connection"
+msgstr ""
+
+msgid "only one source for this game"
+msgstr ""
+
+msgid "· LaunchBox index not built yet"
+msgstr ""
+
+msgid "looking…"
+msgstr ""
+
+msgid "no complete set: pick each part on its own"
+msgstr ""
+
+msgid "Every manual for this game · A opens them"
+msgstr ""
+
+msgid "In use · your pick"
+msgstr ""
+
+msgid "In use"
+msgstr ""
+
+msgid "Best match"
+msgstr ""
+
+msgid "On your shelf"
+msgstr ""
+
+msgid ", back and spine from one full scan"
+msgstr ""
+
+msgid "HQ picture"
+msgstr ""
+
+msgid "clean picture"
+msgstr ""
+
+msgid ""
+"In use · your pick: auto-fetch leaves it, a shelf style change replaces it "
+"unless the game is locked."
+msgstr ""
+
+msgid "In use now."
+msgstr ""
+
+msgid "Has a reprint banner."
+msgstr ""
+
+msgid "The four parts are back as they were"
+msgstr ""
+
+msgid "Already in use"
+msgstr ""
+
+msgid "this version"
+msgstr ""
+
+msgid "Sets aren't filtered"
+msgstr ""
+
+msgid "Nothing to filter for this part"
+msgstr ""
+
+msgid "Choose a part to put it back on the shelf style"
+msgstr ""
+
+msgid "Trying again…"
+msgstr ""
+
+msgid "That one couldn't be downloaded"
+msgstr ""
+
+msgid "Missing"
+msgstr ""
+
+msgid "Incomplete"
+msgstr ""
+
+msgid "Have"
+msgstr ""
+
+msgid "In use now"
+msgstr ""
+
+msgid "Manual collection"
+msgstr ""
+
+msgid "Your PDF"
+msgstr ""
+
+msgid "My PDF…"
+msgstr ""
+
+msgid "A PDF of your own · copied, never moved"
+msgstr ""
+
+msgid "The manual before this one"
+msgstr ""
+
+msgid "Look for manuals again"
+msgstr ""
+
+msgid "Loading manuals by console…"
+msgstr ""
+
+msgid "Every manual found for each game, per console."
+msgstr ""
+
+msgid "Manuals ·"
+msgstr ""
+
+msgid "Have it"
+msgstr ""
+
+msgid "Every game has a manual."
+msgstr ""
+
+msgid "No incomplete manuals on this shelf."
+msgstr ""
+
+msgid "Manual locked · automatic downloads leave it as it is"
+msgstr ""
+
+msgid "Manual unlocked · it follows the console's choice again"
+msgstr ""
+
+msgid "Lock this manual"
+msgstr ""
+
+msgid "First page"
+msgstr ""
+
+msgid "Pages ?"
+msgstr ""
+
+msgid "PDF · not turned into pages yet"
+msgstr ""
+
+msgid "Working…"
+msgstr ""
+
+msgid "Missing ·"
+msgstr ""
+
+msgid "Follows"
+msgstr ""
+
+msgid "Automatic downloads and a new console choice leave it as it is."
+msgstr ""
+
+msgid "Off: a new console choice replaces picks too."
+msgstr ""
+
+msgid "Off: automatic downloads may swap it for a better match."
+msgstr ""
+
+msgid "couldn't reach the manual sites · check the connection, then Try again"
+msgstr ""
+
+msgid "no manual found online · add a PDF of your own"
+msgstr ""
+
+msgid "In use · locked"
+msgstr ""
+
+msgid "In use and locked: nothing automatic replaces it."
+msgstr ""
+
+msgid "The previous manual is back"
+msgstr ""
+
+msgid "Choose a PDF…"
+msgstr ""
+
+msgid "Your PDF is this game's manual now · your pick"
+msgstr ""
+
+msgid ""
+"One tap. (T)rustyShelf's automatic downloads follow it, now and for new "
+"games."
+msgstr ""
+
+msgid "Looking for every manual of this game…"
+msgstr ""
+
+msgid "Every manual found for this game, side by side. Still looking online…"
+msgstr ""
+
+msgid ""
+"A uses one as your pick and sets the old one aside (Undo brings it back)."
+msgstr ""
+
+msgid "Console choice"
+msgstr ""
+
+msgid "Choose manual"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Lock"
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "Choose a manual"
+msgstr ""
+
+msgid "Use this"
+msgstr ""
+
+msgid ""
+"This game is locked as it is: nothing automatic changes it. Your own changes "
+"here still work."
+msgstr ""
+
+msgid "Choose art"
+msgstr ""
+
+msgid "Unlock game"
+msgstr ""
+
+msgid "Lock game"
+msgstr ""
+
+msgid "Region or HD"
+msgstr ""
+
+msgid "Part"
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Change look"
+msgstr ""
+
+msgid "Per part"
+msgstr ""
+
+msgid "Stop re-fetch"
+msgstr ""
+
+msgid "Use this set"
+msgstr ""
+
+msgid "Choose a set"
+msgstr ""
+
+msgid "Choose versions"
+msgstr ""
+
+msgid "Filters"
+msgstr ""
+
+msgid "Back to shelf style"
+msgstr ""
+
+msgid "Versions"
+msgstr ""
+
+msgid "Filters · on"
+msgstr ""
+
+msgid "Parts"
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "Search settings"
+msgstr ""
+
+msgid "Not available yet"
+msgstr ""
+
+msgid "Developer login needed"
+msgstr ""
+
+msgid "Login not accepted"
+msgstr ""
+
+msgid "Key not accepted"
+msgstr ""
+
+msgid "Didn't work"
+msgstr ""
+
+msgid "Press again to remove"
+msgstr ""
+
+msgid "Moving · ▲▼"
+msgstr ""
+
+msgid "(or Done) to go to them."
+msgstr ""
+
+msgid ""
+"Just type — results update as you go. Down or Enter moves into the results, "
+"Esc clears."
+msgstr ""
+
+msgid "Right or"
+msgstr ""
+
+msgid "→ or Enter"
+msgstr ""
+
+msgid "Previews live behind this page"
+msgstr ""
+
+msgid "Shelves update when you close Settings"
+msgstr ""
+
+msgid "Square"
+msgstr ""
+
+msgid "Triangle"
+msgstr ""
+
+msgid "Close keyboard"
+msgstr ""
+
+msgid "Clear search"
+msgstr ""
+
+msgid "Results"
+msgstr ""
+
+msgid "Turn on"
+msgstr ""
+
+msgid "How to fix"
+msgstr ""
+
+msgid "Adjust"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Go to setting"
+msgstr ""
+
+msgid "Search box"
+msgstr ""
+
+msgid "Less"
+msgstr ""
+
+msgid "Learn more"
+msgstr ""
+
+msgid "Welcome"
+msgstr ""
+
+msgid "Your consoles"
+msgstr ""
+
+msgid "Finish setting up"
+msgstr ""
+
+msgid "Stremio & Nuvio"
+msgstr ""
+
+msgid "Finish"
+msgstr ""
+
+msgid "(T)rustyShelf setup"
+msgstr ""
+
+msgid ""
+"Every console (T)rustyShelf can run. Pick one to set its emulator and game "
+"folders."
+msgstr ""
+
+msgid "Point to the emulator"
+msgstr ""
+
+msgid "Choose the emulator app"
+msgstr ""
+
+msgid ""
+"These can already play on this device. Pick one to check its emulator and "
+"add the folder with its games."
+msgstr ""
+
+msgid ""
+"No emulator apps found yet. Install one (like Dolphin, RetroArch or "
+"DuckStation) and press Search again, or set a console up by hand below."
+msgstr ""
+
+msgid "RetroArch can run these"
+msgstr ""
+
+msgid "No emulator app found"
+msgstr ""
+
+msgid "Open (T)rustyShelf"
+msgstr ""
+
+msgid "Search again"
+msgstr ""
+
+msgid "Skip for now"
+msgstr ""
+
+msgid "‹ All consoles"
+msgstr ""
+
+msgid "Official site:"
+msgstr ""
+
+msgid "Art library"
+msgstr ""
+
+msgid ""
+"Where box art and manuals are kept. Pick one folder and every console gets "
+"its own folder in it, with covers and manuals inside, easy to back up or "
+"reuse on a new setup. Art already beside your games is copied there in the "
+"background (nothing is moved, deleted or downloaded again). Leave it empty "
+"to keep art beside each console's games."
+msgstr ""
+
+msgid "Let's connect your emulators and games"
+msgstr ""
+
+msgid "Welcome to (T)rustyShelf"
+msgstr ""
+
+msgid "Let's find your games"
+msgstr ""
+
+msgid ""
+"(T)rustyShelf looks for your emulators, games, Steam library and streaming "
+"apps. Next you pick which consoles you play, and it's ready in a minute."
+msgstr ""
+
+msgid "(T)rustyShelf folder"
+msgstr ""
+
+msgid "Find my emulators and games"
+msgstr ""
+
+msgid "Find automatically"
+msgstr ""
+
+msgid "I'll pick them myself"
+msgstr ""
+
+msgid "Set up by hand"
+msgstr ""
+
+msgid "Steam found · your PC games"
+msgstr ""
+
+msgid "Steam not found"
+msgstr ""
+
+msgid "Retro & arcade"
+msgstr ""
+
+msgid "Xbox, PC & apps"
+msgstr ""
+
+msgid "Step 1 of 3"
+msgstr ""
+
+msgid "Which consoles do you play?"
+msgstr ""
+
+msgid ""
+"(T)rustyShelf didn't find any emulators yet. Tick the consoles you play and "
+"you'll point to their emulator and games next."
+msgstr ""
+
+msgid ""
+"Tick the consoles you play. Next you'll point to each one's emulator and "
+"games."
+msgstr ""
+
+msgid ""
+"RetroArch is installed, so it can run any of the retro consoles here. Tick "
+"only the ones you play."
+msgstr ""
+
+msgid ""
+"Your Playnite games come over in one go: games you added by hand onto a "
+"Custom shelf, emulated games' folders onto their consoles. You see what's "
+"found before anything is added."
+msgstr ""
+
+msgid "Nothing picked yet."
+msgstr ""
+
+msgid "Step 2 of 3"
+msgstr ""
+
+msgid "A few things to finish"
+msgstr ""
+
+msgid "Everything's ready"
+msgstr ""
+
+msgid ""
+"Only what's missing for the shelves you picked. Anything you skip now can be "
+"done later in Settings."
+msgstr ""
+
+msgid ""
+"Every shelf you picked has its emulator and its games. On to the box art."
+msgstr ""
+
+msgid "No shelf for now"
+msgstr ""
+
+msgid "Find it…"
+msgstr ""
+
+msgid "Not found yet"
+msgstr ""
+
+msgid "Add another"
+msgstr ""
+
+msgid "Add folder"
+msgstr ""
+
+msgid "Found games here"
+msgstr ""
+
+msgid "Use it"
+msgstr ""
+
+msgid "Set up my emulators for me"
+msgstr ""
+
+msgid "Recommended"
+msgstr ""
+
+msgid "Original boxes"
+msgstr ""
+
+msgid "The real box from each game's own release."
+msgstr ""
+
+msgid "One region"
+msgstr ""
+
+msgid "Every box from the region you pick: USA, Europe or Japan."
+msgstr ""
+
+msgid "Sharpest art"
+msgstr ""
+
+msgid ""
+"The highest-resolution pictures, and fan-made posters where no box scan "
+"exists."
+msgstr ""
+
+msgid "Step 3 of 3"
+msgstr ""
+
+msgid "Download box art?"
+msgstr ""
+
+msgid ""
+"(T)rustyShelf can find the covers, backs, spines, discs and manuals for your "
+"games online. To find them it sends your game titles (and GameCube / Wii "
+"disc IDs) to LaunchBox, libretro, GameTDB and the Super Mario Wiki. Nothing "
+"else about you or your PC is sent."
+msgstr ""
+
+msgid "Yes, download box art"
+msgstr ""
+
+msgid "You can change this any time in Settings → Box art & manuals."
+msgstr ""
+
+msgid "How should your boxes look?"
+msgstr ""
+
+msgid ""
+"(T)rustyShelf finds the covers, backs, spines and discs for your games "
+"online."
+msgstr ""
+
+msgid ""
+"Sends your game titles (and GameCube / Wii disc IDs) to LaunchBox, libretro, "
+"GameTDB and the Super Mario Wiki to find pictures (SteamGridDB too, if you "
+"add a key later). Nothing else about you or your PC is sent."
+msgstr ""
+
+msgid ""
+"Backs, spines and discs too. (T)rustyShelf makes any that no source has, and "
+"swaps in a real scan when one turns up."
+msgstr ""
+
+msgid "Game manuals, where they're available, to read from the game's case."
+msgstr ""
+
+msgid "More options"
+msgstr ""
+
+msgid "Where to keep box art & manuals"
+msgstr ""
+
+msgid "You can change any console, or a single game, later in the Art Studio."
+msgstr ""
+
+msgid ""
+"Achievements and your progress on each game's details, and a summary after "
+"you play."
+msgstr ""
+
+msgid "Sign in, then Settings → Keys → Web API Key."
+msgstr ""
+
+msgid ""
+"Community-made posters for your games in the Art Studio, next to the real "
+"box scans."
+msgstr ""
+
+msgid "Sign in with Steam (free), then Preferences → API."
+msgstr ""
+
+msgid ""
+"Box backs, spines, and disc or cartridge art by region, in the Art Studio."
+msgstr ""
+
+msgid "Make a free account"
+msgstr ""
+
+msgid "A free account allows a set number of look-ups a day."
+msgstr ""
+
+msgid "A free personal key."
+msgstr ""
+
+msgid "Optional"
+msgstr ""
+
+msgid "Connect your accounts"
+msgstr ""
+
+msgid ""
+"Free sign-ins that add more to (T)rustyShelf. Fill in any you like, or skip "
+"this page: they're all in Settings → Accounts & services later."
+msgstr ""
+
+msgid "More services"
+msgstr ""
+
+msgid ""
+"Keys are stored encrypted on this PC and sent only to their own service."
+msgstr ""
+
+msgid "Hide the keyboard"
+msgstr ""
+
+msgid "⌨ Type"
+msgstr ""
+
+msgid "Paste"
+msgstr ""
+
+msgid "On-screen keyboard"
+msgstr ""
+
+msgid "Small letters"
+msgstr ""
+
+msgid "Capitals and symbols"
+msgstr ""
+
+msgid "Nothing to paste: copy the key first"
+msgstr ""
+
+msgid "Use GameCube's Dolphin"
+msgstr ""
+
+msgid "Use Wii's Dolphin"
+msgstr ""
+
+msgid "Found:"
+msgstr ""
+
+msgid "Game folders"
+msgstr ""
+
+msgid "Find and download"
+msgstr ""
+
+msgid "Your own cover art folder (optional)"
+msgstr ""
+
+msgid ""
+"Plays the boot video you added for this console (Customize) instead of the "
+"boot screen. Without a video, the built-in intro plays only when the boot "
+"screen is off."
+msgstr ""
+
+msgid "Seconds to hide Dolphin when the startup is on"
+msgstr ""
+
+msgid "Open folder (USA)"
+msgstr ""
+
+msgid "Hide Dolphin for"
+msgstr ""
+
+msgid ""
+"Seconds Dolphin's window stays hidden while the startup plays. Lower shows "
+"more of it but may flash Dolphin. Default 2.5."
+msgstr ""
+
+msgid "Like \"IPL file is not a known good dump\"."
+msgstr ""
+
+msgid "Set the Dolphin program first."
+msgstr ""
+
+msgid "Launch options"
+msgstr ""
+
+msgid "Emulator-only options"
+msgstr ""
+
+msgid "Seconds to hide the emulator while it starts"
+msgstr ""
+
+msgid "Options when opening the emulator on its own"
+msgstr ""
+
+msgid "Hide the emulator while it starts"
+msgstr ""
+
+msgid ""
+"Shows the Steam games installed on this PC with their real covers, and "
+"launches them through Steam."
+msgstr ""
+
+msgid "Adds tiles for your streaming apps on the Media shelf."
+msgstr ""
+
+msgid "Presses F11 once the app is open."
+msgstr ""
+
+msgid ""
+"The left stick moves a pointer and A clicks, for apps with no controller "
+"support. Leave it off when the app has its own (Stremio: Settings → Enable "
+"gamepad)."
+msgstr ""
+
+msgid "Recent manual updates"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Couldn't read the list."
+msgstr ""
+
+msgid ""
+"Add a games folder for a console first (Settings → Consoles), then come back "
+"here."
+msgstr ""
+
+msgid "In the background, after new games turn up. Only sure English manuals."
+msgstr ""
+
+msgid "Where manuals are kept"
+msgstr ""
+
+msgid "every game already has one"
+msgstr ""
+
+msgid "Tick at least one console to start."
+msgstr ""
+
+msgid ""
+"Manuals you already have are kept. Searching sends your game titles to those "
+"sites."
+msgstr ""
+
+msgid "Another download is running"
+msgstr ""
+
+msgid "done"
+msgstr ""
+
+msgid "nothing new"
+msgstr ""
+
+msgid "Back to the manuals list"
+msgstr ""
+
+msgid "Disc / cart"
+msgstr ""
+
+msgid "Some backs, spines or discs missing"
+msgstr ""
+
+msgid "Cases complete"
+msgstr ""
+
+msgid "In the background, after new games turn up."
+msgstr ""
+
+msgid "Choose per console"
+msgstr ""
+
+msgid ""
+"Each box is one console and one picture type, with how many you have. Tick "
+"exactly what to get."
+msgstr ""
+
+msgid "Where box art is kept"
+msgstr ""
+
+msgid "— everything you picked is already here"
+msgstr ""
+
+msgid "in HD"
+msgstr ""
+
+msgid ""
+"Pictures you already have are kept (Prefer HD scans swaps one only when the "
+"new picture is clearly sharper). Downloading sends your game titles to those "
+"sites. The first run also fetches the LaunchBox database (about 110 MB, "
+"once)."
+msgstr ""
+
+msgid "Downloading box art"
+msgstr ""
+
+msgid "cancelled"
+msgstr ""
+
+msgid ""
+"The LaunchBox database couldn't be reached, so only libretro fronts were "
+"tried:"
+msgstr ""
+
+msgid "Back to the art list"
+msgstr ""
+
+msgid "Prima official guide"
+msgstr ""
+
+msgid "BradyGames guide"
+msgstr ""
+
+msgid "Nintendo Power guide"
+msgstr ""
+
+msgid "Piggyback guide"
+msgstr ""
+
+msgid "Zelda guide"
+msgstr ""
+
+msgid "Mario guide"
+msgstr ""
+
+msgid "Pokemon guide"
+msgstr ""
+
+msgid "Final Fantasy guide"
+msgstr ""
+
+msgid ""
+"Your reading corner in the museum. Add your own files, or find scans on the "
+"Internet Archive."
+msgstr ""
+
+msgid "Your folders"
+msgstr ""
+
+msgid "Open Magazines folder"
+msgstr ""
+
+msgid "Open Guides folder"
+msgstr ""
+
+msgid ""
+"Shows only scans the Internet Archive lets anyone download (borrow-only "
+"books are left out). They're still copyrighted works, so it's your call what "
+"to keep. Searching sends your words to archive.org."
+msgstr ""
+
+msgid "A game or a publisher, e.g. Wind Waker guide"
+msgstr ""
+
+msgid "A magazine and issue, e.g. Game Informer 2008"
+msgstr ""
+
+msgid "Type a search"
+msgstr ""
+
+msgid "· not only magazines"
+msgstr ""
+
+msgid "issues"
+msgstr ""
+
+msgid "page scans"
+msgstr ""
+
+msgid "Show more"
+msgstr ""
+
+msgid ""
+"Nothing downloadable found. Try fewer words, or the magazine's name alone."
+msgstr ""
+
+msgid "In your folder"
+msgstr ""
+
+msgid "Waiting…"
+msgstr ""
+
+msgid "Already in your folder"
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Type what to look for first."
+msgstr ""
+
+msgid "Search didn't work:"
+msgstr ""
+
+msgid "Check your internet connection and try again."
+msgstr ""
+
+msgid "Looking for videos you already have…"
+msgstr ""
+
+msgid ""
+"No video files found yet: Steam games get their trailers, and other games "
+"YouTube's."
+msgstr ""
+
+msgid ""
+"Rest on a game and its preview plays, on the shelf and in Details: videos "
+"you already have (ES-DE, EmuDeck, RetroBat, LaunchBox), Steam's trailers for "
+"Steam games, and YouTube trailers for the rest."
+msgstr ""
+
+msgid "All set"
+msgstr ""
+
+msgid "Here's your library"
+msgstr ""
+
+msgid ""
+"You can change any of this later in Settings (press S, or View on the "
+"controller: Create on a PlayStation pad, − on a Switch pad)."
+msgstr ""
+
+msgid "Scanning…"
+msgstr ""
+
+msgid "Getting box art starts in a moment…"
+msgstr ""
+
+msgid "Box art & manuals from the internet"
+msgstr ""
+
+msgid ""
+"Looking art and manuals up sends your game titles (and GameCube/Wii disc "
+"IDs) to the libretro thumbnails, the LaunchBox Games Database, GameTDB, "
+"GamesDatabase.org and the Internet Archive. Nothing else about you or your "
+"PC is sent."
+msgstr ""
+
+msgid "Setting up your emulators…"
+msgstr ""
+
+msgid "Your emulators were already set up."
+msgstr ""
+
+msgid ""
+"Setting up the emulators didn't work this time. Settings → each console → "
+"Set up for me can try again."
+msgstr ""
+
+msgid "Nothing found yet. Go back and add an emulator or a games folder."
+msgstr ""
+
+msgid "Box art downloads in the background whenever games are added."
+msgstr ""
+
+msgid "Getting box art…"
+msgstr ""
+
+msgid ""
+"Couldn't reach the art databases just now. (T)rustyShelf tries again next "
+"time it starts."
+msgstr ""
+
+msgid "Box art is ready."
+msgstr ""
+
+msgid ""
+"Want a different look for a console, or a single game? The Art Studio has "
+"every version (T)rustyShelf found."
+msgstr ""
+
+msgid "Open the Art Studio"
+msgstr ""
+
+msgid "Finish setup to reach your shelf"
+msgstr ""
+
+msgid "PC classics"
+msgstr ""
+
+msgid "Cube"
+msgstr ""
+
+msgid "Forest"
+msgstr ""
+
+msgid "Smoother, better manuals, and covers for every custom game"
+msgstr ""
+
+msgid ""
+"Smoother: background work no longer makes the shelf hitch, and the Art "
+"Studio opens faster"
+msgstr ""
+
+msgid ""
+"Manuals: the right manual for the right game, scan collections for 26 "
+"consoles, cleaner pages"
+msgstr ""
+
+msgid ""
+"Connect your accounts during setup, with Paste buttons (right-click Paste "
+"works too)"
+msgstr ""
+
+msgid ""
+"Covers for all your custom games at once: recomps, ports and programs you "
+"added"
+msgstr ""
+
+msgid "Windows: everything above but the Thor parts."
+msgstr ""
+
+msgid ""
+"Android (AYN Thor): video previews in Details, ports and custom APKs, six "
+"more consoles."
+msgstr ""
+
+msgid "Covers for every custom game"
+msgstr ""
+
+msgid ""
+"Settings → Custom games → Covers: go through every recomp, port and program "
+"without a cover (SteamGridDB's covers for each, A uses one, Skip moves on), "
+"or let (T)rustyShelf pick the best match for each in one go, with Undo. "
+"Needs a free SteamGridDB key."
+msgstr ""
+
+msgid "Thor: video previews"
+msgstr ""
+
+msgid ""
+"Videos beside your games (a \"videos\", \"media/videos\" or \"snap\" folder "
+"in a console's games folder) play behind the case in Details, and YouTube "
+"trailers in the Media tab. Off until you switch them on: Settings → Shelf & "
+"museum → Video previews."
+msgstr ""
+
+msgid "Thor: ports and custom APKs"
+msgstr ""
+
+msgid ""
+"Settings → Games → Ports & custom APKs: switch on the apps that are games "
+"(ports, recomps, a custom APK) and they get a Custom shelf of their own, off "
+"the Apps shelf."
+msgstr ""
+
+msgid "Thor: six more consoles"
+msgstr ""
+
+msgid ""
+"Sega CD, 32X, Atari 2600, Lynx, WonderSwan and DOS, through RetroArch "
+"(MD.emu for Sega CD too), with their box art, manuals and achievements."
+msgstr ""
+
+msgid "Steam Deck: leave any game"
+msgstr ""
+
+msgid ""
+"Hold Select + Start for a moment during a game and (T)rustyShelf closes it, "
+"whatever the emulator."
+msgstr ""
+
+msgid "Accounts in setup"
+msgstr ""
+
+msgid ""
+"The first-run setup has an optional Accounts page: RetroAchievements, "
+"SteamGridDB, ScreenScraper and fanart.tv, each with a link to its free key, "
+"a Paste button and a Test. With a controller, an on-screen keyboard. Skip it "
+"and nothing changes."
+msgstr ""
+
+msgid "Manuals for many more consoles"
+msgstr ""
+
+msgid ""
+"Scan collections for PlayStation, NES, SNES, N64, Game Boy, DS, 3DS, Sega, "
+"Atari, TurboGrafx-16 and Neo Geo games, plus Nintendo's high-resolution "
+"manuals for Wii, GameCube, N64, DS and 3DS."
+msgstr ""
+
+msgid "Better"
+msgstr ""
+
+msgid "Smoother everywhere"
+msgstr ""
+
+msgid ""
+"Box art, manual and library work in the background takes turns with the "
+"shelf instead of freezing it, games folders are read once instead of over "
+"and over, and coming back from a game no longer sets off a full rescan."
+msgstr ""
+
+msgid "The right manual for the right game"
+msgstr ""
+
+msgid ""
+"Stricter matching: no more sequels' or other consoles' manuals, no "
+"promotional flyers. Manuals picked before that don't match are set aside "
+"(kept in the backup folder) and looked up again. Games with no manual "
+"anywhere say \"no manual found online\"."
+msgstr ""
+
+msgid "Cleaner manual pages"
+msgstr ""
+
+msgid ""
+"No more thumbnail \"pages\", huge scans made a sensible size, and digital "
+"manuals and box wraps are no longer cut in half."
+msgstr ""
+
+msgid "Fix a manual"
+msgstr ""
+
+msgid ""
+"In the manual reader, Fix manual (Y / W) offers Wrong game (set it aside and "
+"get the right one, from the scan collections first) or Repair (the same "
+"manual with its cover, pages and sizes put right). Right away, for that game "
+"only."
+msgstr ""
+
+msgid "Art Studio shows the whole box"
+msgstr ""
+
+msgid ""
+"The case in the Art Studio takes the shape of the game's box, so 3DS, PSP, "
+"Switch, Blu-ray and cartridge boxes show whole instead of cropped."
+msgstr ""
+
+msgid "Wii U manuals open on the box"
+msgstr ""
+
+msgid ""
+"Manuals made from a Wii U game's own e-manual open on the box front again, "
+"wherever (T)rustyShelf runs from."
+msgstr ""
+
+msgid "Right-click Paste"
+msgstr ""
+
+msgid "Text boxes have the usual Cut / Copy / Paste menu."
+msgstr ""
+
+msgid "Settings opens the right page"
+msgstr ""
+
+msgid ""
+"Links to a page of its own (from a card or the bottom screen) now land on "
+"that page, on every platform."
+msgstr ""
+
+msgid "Video previews, a new Details page and easier setup"
+msgstr ""
+
+msgid ""
+"Video previews: rest on a game and its trailer plays, on the shelf and in "
+"Details, console games too"
+msgstr ""
+
+msgid ""
+"A new Details page: the game's logo, play stats, tabs and one big Play button"
+msgstr ""
+
+msgid ""
+"Add many games at once: pick several, scan a folder, or import from Playnite "
+"(experimental)"
+msgstr ""
+
+msgid "Ten more consoles, including Saturn, Neo Geo, Arcade and DOS"
+msgstr ""
+
+msgid ""
+"Set up for me: one switch sets up RetroArch, Dolphin, DuckStation, PCSX2 and "
+"PPSSPP"
+msgstr ""
+
+msgid "Windows: everything above."
+msgstr ""
+
+msgid ""
+"Linux / Steam Deck (experimental): everything except Set up for me, console "
+"trailers, scanning a folder of games and the Playnite import. On a Steam "
+"Deck, add (T)rustyShelf to Steam (it offers to) and play from Game Mode."
+msgstr ""
+
+msgid ""
+"Rest on a game and its preview plays, softly behind the shelf and behind the "
+"case in Details: your own videos (ES-DE, EmuDeck, RetroBat, LaunchBox or a "
+"folder of your own), Steam's own trailers for Steam games, and console "
+"trailers from YouTube. Settings → Video previews, which also sets how soon "
+"they start (half a second to 15 seconds)."
+msgstr ""
+
+msgid ""
+"A console game's YouTube trailer is kept as a short clip (about 1 MB) the "
+"first time you rest on it, so it plays on the shelf just like a Steam "
+"trailer. It needs a free helper (yt-dlp), fetched once with one press: "
+"(T)rustyShelf asks you on the shelf, or Settings → Video previews."
+msgstr ""
+
+msgid "A new Details page"
+msgstr ""
+
+msgid ""
+"The game's logo, time played and last played, one Play button with Manual, "
+"Inspect and More beside it, and tabs: Overview, Media and Your copy (LB / "
+"RB, or Q / E). The game's art or its preview fills the background."
+msgstr ""
+
+msgid "Add many games at once"
+msgstr ""
+
+msgid ""
+"Settings → Custom games → Add games, or the Add games tile at the end of the "
+"Custom shelf: pick several programs at once, or point (T)rustyShelf at a "
+"folder of games and tick the ones to add."
+msgstr ""
+
+msgid ""
+"Bring your Playnite library over in one go: games you added by hand, with "
+"their covers, and your emulated games' folders. You see what will be added "
+"first, and one press removes it all again. Tell us how it goes."
+msgstr ""
+
+msgid "Steam Deck: Game Mode and Add to Steam"
+msgstr ""
+
+msgid ""
+"(T)rustyShelf now starts from Steam and in Game Mode by itself. On a Steam "
+"Deck in Desktop Mode it offers to add itself to Steam, so your controller "
+"works as a gamepad in games (outside Steam, B is the Esc key, which quits "
+"most emulators). Any time: Settings → System → Add (T)rustyShelf to Steam."
+msgstr ""
+
+msgid "Switch: Citron and Ryujinx"
+msgstr ""
+
+msgid ""
+"Found and started as well as Eden, so EmuDeck's Switch emulator works "
+"without setting anything up."
+msgstr ""
+
+msgid "Ten more consoles"
+msgstr ""
+
+msgid ""
+"Saturn, TurboGrafx-16, Neo Geo, Arcade, Sega CD, 32X, Atari 2600, Lynx, "
+"WonderSwan and DOS, through RetroArch, each with its own case and colours. "
+"Arcade games show their real names."
+msgstr ""
+
+msgid "Set up for me"
+msgstr ""
+
+msgid ""
+"Settings → a console → Set up for me: your controller mapped, the Home "
+"menu's Save and Load keys, one shared BIOS folder and graphics that suit "
+"your PC. Your files are backed up first, and Undo puts them back. The first "
+"run can do it for you."
+msgstr ""
+
+msgid "RetroArch cores and BIOS files"
+msgstr ""
+
+msgid ""
+"A missing RetroArch core downloads by itself the first time you play, and "
+"Settings checks the BIOS files each console needs."
+msgstr ""
+
+msgid "More PC stores"
+msgstr ""
+
+msgid ""
+"GOG, Ubisoft Connect, EA app and Xbox / Game Pass games join Steam and Epic "
+"on the PC shelf."
+msgstr ""
+
+msgid "Library tools"
+msgstr ""
+
+msgid ""
+"Filter by decade, genre, players or co-op, and make collections: shelves of "
+"your own, from Details → More → Collections."
+msgstr ""
+
+msgid "Patch notes in the app"
+msgstr ""
+
+msgid "A tidier first run"
+msgstr ""
+
+msgid "Easier to find"
+msgstr ""
+
+msgid ""
+"Video previews has its own place in Settings, and Add games its own page, so "
+"the main pages stay short."
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Trailers play again"
+msgstr ""
+
+msgid ""
+"YouTube stopped playing trailers opened on their own. They now play in "
+"(T)rustyShelf's own player."
+msgstr ""
+
+msgid "Android: magazines and guides always show"
+msgstr ""
+
+msgid "Your changes stay put"
+msgstr ""
+
+msgid ""
+"A game you renamed, or a finished \"Set up for me\", could be undone by "
+"changing another setting in the same visit."
+msgstr ""
+
+msgid "No accidental holds"
+msgstr ""
+
+msgid ""
+"Holding A on a disc, or holding Restart / Shut down, now stops if you switch "
+"away or pull down the notification shade, instead of finishing on its own."
+msgstr ""
+
+msgid "Covers and the museum"
+msgstr ""
+
+msgid ""
+"A Wi-Fi sign-in page could be saved as a game's cover, and the museum's "
+"camera jumped when you touched the controls after leaving it idle."
+msgstr ""
+
+msgid "Android: taps after a quick swipe"
+msgstr ""
+
+msgid ""
+"After flicking the shelf or the console bar, the first tap on a game or "
+"console did nothing. It works first time now."
+msgstr ""
+
+msgid "Now on Android and Linux, and clean game transitions"
+msgstr ""
+
+msgid "(T)rustyShelf on Android (AYN Thor) and Linux / Steam Deck"
+msgstr ""
+
+msgid "Starting and quitting a game shows nothing but the game"
+msgstr ""
+
+msgid "Twelve retro consoles, from PlayStation to Dreamcast"
+msgstr ""
+
+msgid "Android and Linux"
+msgstr ""
+
+msgid "Retro consoles"
+msgstr ""
+
+msgid ""
+"PlayStation, NES, SNES, Nintendo 64, Game Boy, Game Boy Color, Game Boy "
+"Advance, DS, Mega Drive, Master System, Game Gear and Dreamcast."
+msgstr ""
+
+msgid "Rename and change covers"
+msgstr ""
+
+msgid ""
+"Give any game the name you want, and pick its cover from every one found."
+msgstr ""
+
+msgid "Clean game transitions"
+msgstr ""
+
+msgid ""
+"No taskbar, no desktop and no gaps while a game starts or closes: it feels "
+"like a console."
+msgstr ""
+
+msgid "Wii U manual"
+msgstr ""
+
+msgid "· continued"
+msgstr ""
+
+msgid "INSTRUCTION MANUAL"
+msgstr ""
+
+msgid "Contents"
+msgstr ""
+
+msgid "Platform"
+msgstr ""
+
+msgid "Platformer"
+msgstr ""
+
+msgid "Racing"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+msgid "Action"
+msgstr ""
+
+msgid "Shooter"
+msgstr ""
+
+msgid "Sports"
+msgstr ""
+
+msgid "Fighting"
+msgstr ""
+
+msgid "Strategy"
+msgstr ""
+
+msgid "Simulation"
+msgstr ""
+
+msgid "Role-Playing"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Party"
+msgstr ""
+
+msgid "Horror"
+msgstr ""
+
+msgid "Stealth"
+msgstr ""
+
+msgid "Beat 'em Up"
+msgstr ""
+
+msgid "Sandbox"
+msgstr ""
+
+msgid "Education"
+msgstr ""
+
+msgid "Board Game"
+msgstr ""
+
+msgid "Compilation"
+msgstr ""
+
+msgid "Construction and Management Simulation"
+msgstr ""
+
+msgid "Life Simulation"
+msgstr ""
+
+msgid "Vehicle Simulation"
+msgstr ""
+
+msgid "Flight Simulator"
+msgstr ""
+
+msgid "Rhythm"
+msgstr ""
+
+msgid "Casino"
+msgstr ""
+
+msgid "Quiz"
+msgstr ""
+
+msgid "Visual Novel"
+msgstr ""
+
+msgid "Adventure"
+msgstr ""
+
+msgid "Action-Adventure"
+msgstr ""
+
+msgid "Action Adventure"
+msgstr ""
+
+msgid "after the boot video"
+msgstr ""
+
+msgid "after the boot intro"
+msgstr ""
+
+msgid "Look & sound"
+msgstr ""
+
+msgid "Update available"
+msgstr ""
+
+msgid "Updated"
+msgstr ""
+
+msgid "Choose a build"
+msgstr ""
+
+msgid "Startup"
+msgstr ""
+
+msgid ""
+"Starts through the Epic Games Launcher, so its sign-in, cloud saves and "
+"overlay work as usual."
+msgstr ""
+
+msgid ""
+"Starts through Ubisoft Connect, so its sign-in and cloud saves work as usual."
+msgstr ""
+
+msgid ""
+"An Xbox app game (Game Pass included). It starts like any Xbox app game, "
+"signed in with your Microsoft account."
+msgstr ""
+
+msgid "Xbox app"
+msgstr ""
+
+msgid "RPCS3 runs PS3 games. Install the PS3 system software in RPCS3 first."
+msgstr ""
+
+msgid ""
+"Azahar runs 3DS games: decrypted .3ds / .cci / .cxi, or decrypted .cia files "
+"(installed into Azahar the first time you play)."
+msgstr ""
+
+msgid ""
+"RetroArch's Beetle Saturn core runs Saturn games (.cue, .chd, .m3u for "
+"several discs). It needs the Saturn BIOS files in RetroArch's system folder."
+msgstr ""
+
+msgid "Checks the account and shows your points."
+msgstr ""
+
+msgid "Checks the key."
+msgstr ""
+
+msgid "Signs in and shows how many lookups the account has left today."
+msgstr ""
+
+msgid "Click"
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Build"
+msgstr ""
+
+msgid "Done typing"
+msgstr ""
+
+msgid "Search now"
+msgstr ""
+
+msgid "Steam controller"
+msgstr ""
+
+msgid "Dolphin runs GameCube games. Point to Dolphin.exe."
+msgstr ""
+
+msgid ""
+"Dolphin also runs Wii games. It can be the same Dolphin.exe as GameCube."
+msgstr ""
+
+msgid ""
+"Cemu runs Wii U games: .wua, .wud / .wux or extracted game folders. Disc "
+"images need your keys.txt set up in Cemu."
+msgstr ""
+
+msgid "Eden runs Switch games. Point to eden.exe."
+msgstr ""
+
+msgid "PPSSPP runs PSP games. Point to PPSSPPWindows64.exe."
+msgstr ""
+
+msgid ""
+"PCSX2 runs PS2 games (.iso, .chd, .cso, .zso). It needs a PS2 BIOS of its "
+"own."
+msgstr ""
+
+msgid "shadPS4 runs PS4 games: folders with an eboot.bin inside."
+msgstr ""
+
+msgid ""
+"Kyty (KytyJets) runs PS5 games: folders with an eboot.bin inside. "
+"(T)rustyShelf starts them with your Kyty launcher's settings (resolution, "
+"controller, add-ons folder) and the build's own preset."
+msgstr ""
+
+msgid ""
+"Xenia runs Xbox 360 games: .iso discs, extracted folders, XBLA .xex files "
+"or .zar archives."
+msgstr ""
+
+msgid ""
+"Pick any picture (JPG, PNG, WebP or SVG). (T)rustyShelf makes a theme from "
+"it and shows it behind your shelves. Change its name, shade or glow later in "
+"its theme.json."
+msgstr ""
+
+msgid ""
+"Each folder in it is a theme: a picture named background, an optional "
+"picture per console (gc.jpg, ps2.png…) and theme.json for its name, shade, "
+"blur and glow. A text file there explains it."
+msgstr ""
+
+msgid ""
+"PDF, CBZ / CBR, or a folder of page images per issue. Sub-folders become "
+"series (Magazines\\Nintendo Power\\Issue 12.pdf)."
+msgstr ""
+
+msgid "The same Dolphin.exe runs both."
+msgstr ""
+
+msgid ""
+"Boots through the console's own startup animation. Needs your GameCube's "
+"system file (IPL.bin) in Dolphin's GC\\USA folder (EUR or JAP for those "
+"regions). When it's on, your boot video is skipped."
+msgstr ""
+
+msgid "✓ Your IPL.bin is there ("
+msgstr ""
+
+msgid "Needs your IPL.bin"
+msgstr ""
+
+msgid "Add your IPL.bin"
+msgstr ""
+
+msgid ""
+"Opens Dolphin's GC\\USA folder: put the IPL.bin dumped from your GameCube "
+"there (EUR or JAP folders for those regions)."
+msgstr ""
+
+msgid ""
+"Hides Dolphin's warnings (like an unrecognised IPL.bin) that would stop the "
+"game from starting."
+msgstr ""
+
+msgid "Choose Quiver Launcher's folder (the one with QuiverLauncher.exe)"
+msgstr ""
+
+msgid ""
+"One build's program (eglantine.exe, lichii.exe, orchid.exe…), wherever it is."
+msgstr ""
+
+msgid "Choose Playnite's folder (the one with Playnite.DesktopApp.exe)"
+msgstr ""
+
+msgid ""
+"A folder with game videos (named like the games, e.g. Super Mario 64 "
+"(USA).mp4), or with a folder per console."
+msgstr ""
+
+msgid ""
+"RetroArch's FinalBurn Neo core runs arcade games. Games are zips named by "
+"their ROM set (sf2.zip): keep them zipped and named as they are, and "
+"(T)rustyShelf shows each game's real name. BIOS zips (like neogeo.zip, "
+"pgm.zip) go in the same folder and stay off the shelf."
+msgstr ""
+
+msgid ""
+"RetroArch's Genesis Plus GX core runs Sega CD games (.cue, .chd). It needs "
+"the Sega CD BIOS files (bios_CD_U.bin and friends) in RetroArch's system "
+"folder."
+msgstr ""
+
+msgid ""
+"RetroArch's DOSBox Pure core runs DOS games straight from their .zip "
+"(or .dosz). One zip per game, as it came."
+msgstr ""
+
+msgid ""
+"Eglantine (an Eden fork) runs Switch 2 games. Point to eglantine.exe. Games "
+"can be unpacked folders (exefs + romfs, or base + updates): the newest "
+"update is started."
+msgstr ""
+
+msgid ""
+"Cemu runs Wii U games. Point to Cemu.exe. Games can be .wua files (Cemu's "
+"one-file format, best), .wud / .wux disc images, or extracted game folders "
+"(the shelf finds code\\*.rpx and reads the title from meta\\meta.xml). Disc "
+"images need your keys.txt set up in Cemu. Install updates and DLC inside "
+"Cemu (File → Install game title)."
+msgstr ""
+
+msgid ""
+"PCSX2 runs PS2 games. Point to pcsx2-qt.exe. Games are .iso, .chd, .cso "
+"or .zso images. PCSX2 needs a PS2 BIOS of its own (set it up in PCSX2 once). "
+"RetroAchievements works here too: log in inside PCSX2 (Settings → "
+"Achievements)."
+msgstr ""
+
+msgid ""
+"Azahar runs 3DS games. Point to azahar.exe. Games are decrypted "
+".3ds / .cci / .cxi images, Azahar's compressed .zcci, or decrypted .cia "
+"files ((T)rustyShelf installs a .cia into Azahar the first time you play "
+"it). Encrypted copies won't start."
+msgstr ""
+
+msgid "The folder that has steam.exe in it"
+msgstr ""
+
+msgid ""
+"Name images after the game file, like Pikmin (USA).png. Add -back for the "
+"back cover. Games without art get a generated cover."
+msgstr ""
+
+msgid "Checking for IPL.bin…"
+msgstr ""
+
+msgid "IPL.bin folder"
+msgstr ""
+
+msgid "No IPL.bin yet"
+msgstr ""
+
+msgid "The folder that contains steam.exe."
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "type"
+msgstr ""
+
+msgid "ON"
+msgstr ""
+
+msgid "OFF"
+msgstr ""
+
+msgid "Floppy out"
+msgstr ""
+
+msgid "Take out floppy disk"
+msgstr ""
+
+msgid "Floppy disk"
+msgstr ""
+
+msgid "Cartridge out"
+msgstr ""
+
+msgid "RetroAchievements doesn't cover this game"
+msgstr ""
+
+msgid "None unlocked yet · A opens the set"
+msgstr ""
