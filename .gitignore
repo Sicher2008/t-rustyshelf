@@ -22,6 +22,8 @@
 !/android-app/
 !/linux/
 !/scripts/
+!/test/
+!/locales/
 !/release-extras/
 !/.github/
 !/README.md

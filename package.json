@@ -14,11 +14,15 @@
     "start": "electron .",
     "windowed": "electron . --windowed",
     "dist": "electron-builder --win portable",
-    "dist:linux": "electron-builder --linux AppImage --publish never"
+    "dist:linux": "electron-builder --linux AppImage --publish never",
+    "test": "node --test test/i18n"
   },
   "devDependencies": {
+    "acorn": "^8.19.2",
+    "acorn-walk": "^8.3.5",
     "electron": "^39.2.0",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "gettext-parser": "^10.0.4"
   },
   "build": {
     "appId": "io.github.trustyshelf",
