@@ -124,7 +124,6 @@ function upgrade(cfg) {
     if (!okId(cfg.ui.music || 'drift')) cfg.ui.music = 'drift';
     if (!['chime', 'crystal', 'pulse', 'horizon', 'keys', 'poweron', 'orbit', 'bloom'].includes(cfg.ui.bootSound || 'chime')) cfg.ui.bootSound = 'chime';
     if (typeof cfg.ui.discordPresence !== 'boolean') cfg.ui.discordPresence = false; cfg.ui.discordAppId = String(cfg.ui.discordAppId || '').replace(/\D/g, '').slice(0, 25); // (Discord Rich Presence: main/presence.js)
-    if (!['en', 'pt'].includes(cfg.ui.language)) cfg.ui.language = 'en'; // ((T)rustyShelf) English, or Português (Brasil) (renderer/i18n.js, shared/i18n-main.js)
   }
   for (const s of CONSOLES) {
     const c = cfg.systems[s.id];
@@ -229,6 +228,7 @@ const ONE_OF = { openInto: ['last', 'home', 'museum'], clock: ['full', 'time', '
 function sanitize(cfg) {
   if (!isObj(cfg) || !isObj(cfg.ui)) return cfg;
   const ui = cfg.ui, d = defaults().ui;
+  if (!['en', 'pt', 'ru'].includes(ui.language)) ui.language = 'en'; // ((T)rustyShelf) English, Português (Brasil) or Russian
   // per-game emulator overrides: plain paths only, a sane number of them
   // (beta.14: trailer = Details' Change trailer: 'ss', 'none' or 'yt:<YouTube id>')
   const games = {}; if (isObj(cfg.games)) for (const [id, v] of Object.entries(cfg.games).slice(0, 5000)) { if (typeof id !== 'string' || id.length > 2048 || !isObj(v)) continue; const e = typeof v.emulator === 'string' ? v.emulator.trim().slice(0, 1024) : '', t = typeof v.title === 'string' ? v.title.replace(/\s+/g, ' ').trim().slice(0, 120) : '', w = v.window === 'borderless' || v.window === 'windowed' ? v.window : '', ins = v.install === 'installed' || v.install === 'notinstalled' ? v.install : '', an = typeof v.artName === 'string' ? v.artName.replace(/\s+/g, ' ').trim().slice(0, 120) : '', st = GAME_STATUS.includes(v.status) ? v.status : '', tr = typeof v.trailer === 'string' && /^(ss|none|yt:[\w-]{6,20})$/.test(v.trailer) ? v.trailer : ''; if (e || t || w || ins || an || st || tr) games[id] = { ...(e ? { emulator: e } : {}), ...(t ? { title: t } : {}), ...(w ? { window: w } : {}), ...(ins ? { install: ins } : {}), ...(an ? { artName: an } : {}), ...(st ? { status: st } : {}), ...(tr ? { trailer: tr } : {}) }; } // (beta.5: title = the name the player gave it; window: a PC game's own window mode, main/windowmode.js; install: an Epic game set by hand to installed / not installed; artName: a console game's art match, Details → Art match; (upstream beta.12) status: Details' Status, one of GAME_STATUS)

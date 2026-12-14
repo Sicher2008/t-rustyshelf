@@ -1,36 +1,12 @@
 // Based on Boxshelf by sassiestrhihno (https://github.com/sassiestrhihno/boxshelf-source, GPL-3.0). Written by Thanks2111
 // (https://github.com/Thanks2111) in their Boxshelf fork (branch portugues): the Brazilian Portuguese interface. Brought into
 // (T)rustyShelf as a language you choose (Settings → Display → Language; the system windows follow it, set from main.js), English by default.
-// Boxshelf em português no processo principal: traduz as janelas do sistema (abrir arquivo, salvar,
-// perguntas e erros) com o mesmo dicionário da interface (shared/i18n-pt.json).
+// ((T)rustyShelf) the system windows (file dialogs, questions, errors) follow the chosen language (pt/ru) through the
+// main-process gettext facade (shared/i18n.js); English is the source text.
 'use strict';
-const path = require('path');
-let DATA = null;
-try { DATA = require(path.join(__dirname, 'i18n-pt.json')); } catch { DATA = null; }
+const i18n = require('./i18n');
+const tr = i18n.tr;
 
-const exact = new Map(DATA ? Object.entries(DATA.d) : []);
-const tpls = DATA ? DATA.t.map(t => ({ re: new RegExp('^' + t[0] + '$'), out: t[1], lit: t[2] })) : [];
-
-function fill(out, m) {
-  let s = '';
-  for (const p of out) {
-    if (typeof p === 'string') { s += p; continue; }
-    const v = m[p.g + 1] === undefined ? '' : m[p.g + 1];
-    if (p.o) s += p.o[v === p.a ? 0 : v === p.b ? 1 : (v === '' || v === '1' ? 0 : 1)];
-    else s += tr(v);
-  }
-  return s;
-}
-function tr(text) {
-  if (typeof text !== 'string' || !text) return text;
-  const lines = text.split('\n');
-  if (lines.length > 1) return lines.map(tr).join('\n');
-  const key = text.replace(/\s+/g, ' ').trim();
-  if (!key) return text;
-  let hit = exact.get(key);
-  if (hit === undefined) for (const t of tpls) { if (key.includes(t.lit)) { const m = t.re.exec(key); if (m) { hit = fill(t.out, m); break; } } }
-  return hit === undefined ? text : hit;
-}
 function opts(o) {
   if (!o || typeof o !== 'object') return o;
   const c = { ...o };
@@ -39,11 +15,11 @@ function opts(o) {
   if (Array.isArray(c.filters)) c.filters = c.filters.map(f => (f && typeof f.name === 'string' ? { ...f, name: tr(f.name) } : f));
   return c;
 }
-// ((T)rustyShelf) installed once; translates only while Portuguese is the language chosen (setActive)
+// ((T)rustyShelf) installed once; translates only while a language other than English is active (main.js setActive)
 let active = false, installed = false;
 function setActive(on) { active = !!on; }
 function install(electron) {
-  if (!DATA || installed || process.env.BS_LANG === 'en') return; installed = true;
+  if (installed) return; installed = true;
   const d = electron.dialog;
   for (const f of ['showOpenDialog', 'showOpenDialogSync', 'showSaveDialog', 'showSaveDialogSync', 'showMessageBox', 'showMessageBoxSync']) {
     const orig = d[f];
