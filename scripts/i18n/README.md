@@ -28,6 +28,9 @@ npm test               # node --test test/i18n
   `renderer/*.js` (excluding `renderer/vendor/**`,
   `renderer/companion/**` and the generated `renderer/i18n-data-*.js`) and
   rewrites `locales/template.pot`.
+- `npm test` fails when the committed `locales/template.pot` differs from
+  `buildPot(extractProject())`; run `i18n:extract` after moving or adding calls
+  so the template and its `#:` references do not go stale.
 
 ## Translation calls
 
@@ -50,6 +53,10 @@ Rules and limitations:
   skipped by extraction; rewrite dynamic strings using placeholders.
 - The receiver must be exactly `__bsI18n` or `i18n`; methods other than
   `t`, `tp`, `tn`, `tnp` and computed access (`__bsI18n["t"]`) are ignored.
+- Do not route messages through local aliases such as
+  `const tx = s => __bsI18n.t(s)`: the extractor only sees direct calls with
+  string literals at the call site. Call `__bsI18n.t('...')` directly instead;
+  the template guard test fails on calls it cannot see.
 - Use named placeholders `{name}` only (no `${...}` in new strings).
   Callers pass a variables object after the message argument(s); `tn`/`tnp`
   take the count before that object.

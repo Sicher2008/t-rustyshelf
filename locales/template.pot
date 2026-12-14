@@ -3,3 +3,26 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Project-Id-Version: TrustyShelf\n"
+
+#: renderer/app.js:1995
+msgid "No description yet. Download box art and info in Settings to fill this page."
+msgstr ""
+
+#: renderer/app.js:1999
+msgid "This game shipped without a printed manual; its controls and guide are inside the game."
+msgstr ""
+
+#: renderer/settings.js:1152
+msgid "{n} setting found"
+msgid_plural "{n} settings found"
+msgstr[0] ""
+
+#: renderer/settings.js:2083
+msgctxt "case-part"
+msgid "Back"
+msgstr ""
+
+#: renderer/settings.js:3145 renderer/settings.js:3183 renderer/settings.js:3419 renderer/settings.js:3422 renderer/settings.js:3423 renderer/settings.js:3428
+msgctxt "nav"
+msgid "Back"
+msgstr ""

@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import gettextParser from 'gettext-parser';
 
-import { extractCalls, buildPot } from '../../scripts/i18n/extract.mjs';
+import { extractCalls, buildPot, extractProject } from '../../scripts/i18n/extract.mjs';
 
 const fixture = [
   'function render(n) {',
@@ -79,4 +82,33 @@ test('buildPot writes gettext entries with contexts, plurals and references', ()
   assert.equal(parsed.translations.button.Open.msgctxt, 'button');
   assert.equal(parsed.translations.button.Open.comments.reference, 'renderer/app.js:4');
   assert.match(parsed.headers['Content-Type'], /charset=utf-8/i);
+});
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+test('committed locales/template.pot matches source extraction and contains the canvas and pilot calls', () => {
+  const expected = buildPot(extractProject({ rootDir: ROOT }));
+  const committed = fs.readFileSync(path.join(ROOT, 'locales', 'template.pot'), 'utf8');
+  assert.equal(committed, expected, 'locales/template.pot is stale; run npm run i18n:extract');
+
+  const parsed = gettextParser.po.parse(committed);
+  const plain = parsed.translations[''];
+  for (const msgid of [
+    'No description yet. Download box art and info in Settings to fill this page.',
+    'This game shipped without a printed manual; its controls and guide are inside the game.',
+    '{n} setting found',
+  ]) {
+    assert.ok(plain[msgid], 'template.pot is missing ' + JSON.stringify(msgid));
+  }
+  assert.equal(plain['{n} setting found'].msgid_plural, '{n} settings found');
+  assert.ok(parsed.translations.nav.Back, 'template.pot is missing nav Back');
+  assert.ok(parsed.translations['case-part'].Back, 'template.pot is missing case-part Back');
+  assert.match(
+    plain['No description yet. Download box art and info in Settings to fill this page.'].comments.reference,
+    /renderer\/app\.js:\d+/,
+  );
+  assert.match(
+    plain['This game shipped without a printed manual; its controls and guide are inside the game.'].comments.reference,
+    /renderer\/app\.js:\d+/,
+  );
 });
