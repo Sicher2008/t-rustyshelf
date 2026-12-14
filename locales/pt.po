@@ -9198,3 +9198,31 @@ msgstr "O RetroAchievements não cobre este jogo"
 
 msgid "None unlocked yet · A opens the set"
 msgstr "Nenhuma desbloqueada ainda · A abre a lista"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "The language the screen and the system windows (open, save, errors) are shown in. The screen reloads to switch."
+msgstr "O idioma em que a tela e as janelas do sistema (abrir, salvar, erros) aparecem. A tela recarrega para trocar."
+
+msgid "Find a game (/)"
+msgstr "Procurar um jogo (/)"
+
+msgid "Find a game"
+msgstr "Procurar um jogo"
+
+msgid "Type a title"
+msgstr "Digite um título"
+
+msgctxt "nav"
+msgid "Back"
+msgstr "Voltar"
+
+msgctxt "case-part"
+msgid "Back"
+msgstr "Contracapa"
+
+msgid "{n} setting found"
+msgid_plural "{n} settings found"
+msgstr[0] "{n} configuração encontrada"
+msgstr[1] "{n} configurações encontradas"

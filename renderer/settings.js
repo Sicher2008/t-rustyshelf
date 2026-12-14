@@ -225,7 +225,7 @@ function build(){
   {g:"Games",id:"custom",name:"Custom games",ic:"pc",lead:"Recomps, PC ports and any other program. Each goes on the Custom shelf, or on PC or a console's shelf if you choose its Platform. Quiver Launcher's games stay on Custom.",rows:[{t:"dyn",fn:customRows}]},
   {g:"Games",id:"apps",name:"Apps",ic:"apps",dot:()=>Object.values(cfg.apps||{}).some(a=>a&&a.enabled!==false&&a.path)?"ok":null,lead:"Stremio and Nuvio, launched from the Media shelf.",rows:appRows},
   {g:"Look & sound",id:"display",name:"Display",ic:"display",lead:"How the shelf looks from the couch.",rows:[
-    C("Language","ui.language",[["en","English"],["pt","Português (Brasil)"],["ru","Русский"]],"en","The language the screen and the system windows (open, save, errors) are shown in. The screen reloads to switch.",{keys:"language idioma portuguese portugues brasil translate english",live:()=>{(async()=>{try{await save()}catch{}location.reload()})()}}),
+    C("Language","ui.language",[["en","English"],["pt","Português (Brasil)"],["ru","Русский"]],"en","The language the screen and the system windows (open, save, errors) are shown in. The screen reloads to switch.",{keys:"language idioma portuguese portugues brasil translate english russian русский",live:()=>{(async()=>{try{await save()}catch{}location.reload()})()}}),
     // ((T)rustyShelf, Discord Rich Presence: main/presence.js) "Playing …" on your Discord profile while a game runs
     T("Show what I'm playing on Discord","ui.discordPresence",false,"While a game runs, your Discord profile says \"Playing <title>\". It needs a Discord application id (below): make one free at discord.com/developers, and paste its id.",{keys:"discord presence rich status playing activity"}),
     X("Discord application ID","ui.discordAppId","The number from your Discord application's page (General Information). Nothing is sent anywhere else: (T)rustyShelf only talks to the Discord app on this computer.",{ph:"Paste the id here",keys:"discord application id client"}),
@@ -1149,7 +1149,7 @@ async function mgStart(){
 let secMemo=null;const secDrop=()=>{secMemo=null};
 function sec(){if(secMemo)return secMemo;secMemo=secBuild();Promise.resolve().then(secDrop);return secMemo}
 function secBuild(){
-  if(results)return {g:"Search",id:"search",name:query?`Results for “${query}”`:"Search",lead:query?`${resultTotal>results.length?`Showing ${results.length} of ${resultTotal}`:`${results.length} setting${results.length===1?"":"s"} found`}. ${word("A","Enter","Click")} opens one on its own page.`:"Type a word, like “shadows”, “volume” or “overscan”.",rows:results};
+  if(results)return {g:"Search",id:"search",name:query?`Results for “${query}”`:"Search",lead:query?`${resultTotal>results.length?`Showing ${results.length} of ${resultTotal}`:`${__bsI18n.tn("{n} setting found", "{n} settings found", results.length, {n: results.length})}`}. ${word("A","Enter","Click")} opens one on its own page.`:"Type a word, like “shadows”, “volume” or “overscan”.",rows:results};
   if(sub)return subPage(sub);
   return expand(SECTIONS[secI])}
 function subPage(s){if(s.kind==="cpage"){const P=cpOf(s.id),o=SECTIONS[secI]||{};return {g:o.g,id:o.id,ic:o.ic,name:P?P.title:"",lead:P&&P.lead||"",rows:[]}}if(s.kind==="console")return consolePage(s.id);if(s.kind==="conadv")return conAdvPage(s.id);if(s.kind==="svc")return svcPage(s.id);
@@ -2080,7 +2080,7 @@ function resume(){if(!isOpen)return;if(legacyKey()!==legacySnap||(Setup.download
 const sysMedia=id=>((window.BS_SYSTEMS_EXTRA&&BS_SYSTEMS_EXTRA.media)||{})[id]||{},isFloppySys=id=>sysMedia(id).form==="floppy";
 const MEDIA_WORD=id=>isFloppySys(id)?"Floppy disk":isCartSys(id)?"Cartridge":id==="psp"?"UMD":"Disc",isCartSys=id=>id==="sw"||id==="sw2"||id==="n3ds"||sysMedia(id).kind==="cart";
 const partWord=(base)=>new Proxy(base,{get:(t,k)=>k==="disc"?MEDIA_WORD(studio&&studio.sys):t[k]});
-const PARTS=["front","back","spine","disc"],PART_N=partWord({front:"Front",back:"Back",spine:"Spine",disc:"Disc"}),PART_L=partWord({front:"Front cover",back:"Back cover",spine:"Spine",disc:"Disc"});
+const PARTS=["front","back","spine","disc"],PART_N=partWord({front:"Front",back:__bsI18n.tp("case-part", "Back"),spine:"Spine",disc:"Disc"}),PART_L=partWord({front:"Front cover",back:"Back cover",spine:"Spine",disc:"Disc"});
 const REGS=[["usa","USA"],["eur","Europe"],["jpn","Japan"]],REG_S={usa:"USA",eur:"EUR",jpn:"JPN",world:"World"};
 const PRESETS=[["authentic","Authentic","Real scans of the original box and disc for every game"],["hd","Sharpest HD","The highest-resolution art for every game, clean and crisp"],["region","Region","Every game in one region's version"],["special","Special editions","Collector's and limited cases where a game had one, else authentic"],["sets","Complete sets","Front, back, spine and disc from one release, where a game has them"],["mix","Your mix","Choose a look per part below, or per game"]];
 const SREGS=[["usa","USA"],["eur","Europe"],["jpn","Japan"],["hd","HD"]],SET_I=()=>PRESETS.findIndex(p=>p[0]==="sets"); // the Complete sets card's choices
@@ -3142,7 +3142,7 @@ function msHints(st){const L=[],H=(ks,label,a)=>`<div class="h"${a?` data-a="${a
     if(st.zone==="parts")L.push(H(dirs(1,0),"Move"),H(G("a","Enter"),st.pr===1?(locked?"Unlock":"Lock"):"Choose a manual","a"));
     else{const x=msList(c)[st.i];L.push(H(dirs(1,1),"Manuals"));if(x)L.push(H(G("a","Enter"),x.act?M_ACT_L[x.act]:x.inUse?"In use":"Use this","a"));L.push(H(G("y","Del"),locked?"Unlock":"Lock","y"))}
     L.push(H(G("x","F1"),"Console choice","x"))}
-  L.push(H(G("b","Esc"),"Back","b"));return L.join("")}
+  L.push(H(G("b","Esc"),__bsI18n.tp("nav", "Back"),"b"));return L.join("")}
 function msInput(a,rep){const st=studio;
   // (beta.9) B from the manual cards goes straight back to where you came from (the game's art page, or the games grid):
   // it used to stop on the Manual row first, which looked like nothing happened (the row is a Left / Up away)
@@ -3180,7 +3180,7 @@ function studioHints(){if(MV[studio.v])return msHints(studio);const st=studio,L=
   else{const c=sCands[ck(st.sys,st.file,st.part)],g=gameOf(st.sys,st.file),x=pkList(st,c)[st.i];L.push(H(lbrb,"Part","rb"),H(dirs(1,1),"Versions"));if(st.fItems&&st.fItems.length)L.push(H(G("view","F"),fltOn()?"Filters ·  on":"Filters","flt"));
     if(x)L.push(H(G("a","Enter"),st.pcGame&&pcArtDraftFor(st,x)?"Apply artwork":x.act?ACT_L[x.act]:st.pcGame?(x.inUse?"In use":st.part==="front"?"Use this":"Preview"):x.inUse&&lockOf(g,st.part)?"In use":"Use this","a"));
     if(lockOf(g,st.part))L.push(H(G("x","F1"),"Back to shelf style","x"));if(g&&!st.pcGame)L.push(H(G("y","Del"),isFrozen(g)?"Unlock game":"Lock game","y"))}
-  L.push(H(G("b","Esc"),st.v==="pick"&&st.zone!=="parts"?"Parts":"Back","b"));return L.join("")}
+  L.push(H(G("b","Esc"),st.v==="pick"&&st.zone!=="parts"?"Parts":__bsI18n.tp("nav", "Back"),"b"));return L.join("")}
 function studioInput(a,rep){const st=studio;if(MV[st.v]){msInput(a,rep);return}
   if(a==="b"&&st.v==="pick"&&st.zone==="flt"){st.zone=st.fPrev===undefined?"parts":st.fPrev;if(st.zone==="parts")st.pr=prOf(st);play("back");render();return} // the filter row → where the cursor was
   if(a==="b"&&st.v==="pick"&&st.zone!=="parts"){st.zone="parts";st.pr=prOf(st);play("back");render();return} // the cards → this game's parts list (not out of the game)
@@ -3416,16 +3416,16 @@ const startWord=()=>({ps:"Options",nintendo:"+"})[padStyle()]||"Menu",viewWord=(
 function renderHints(){const r=curRow(),L=[],R2=[];const H=(ks,label,a,cls)=>`<div class="h${cls?" "+cls:""}"${a?` data-a="${a}"`:""}><span class="ks">${ks}</span>${esc(label)}</div>`;
   const cpH=focus==="page"&&cpNow();
   if(studio&&focus==="page")L.push(studioHints());
-  else if(cpH){let hs=[];try{hs=cpH.hints?cpH.hints(CP_CTX)||[]:[]}catch{}hs.forEach(([b,key,label,a])=>L.push(H(b==="lr"||b==="ud"?(device==="pad"?G(b):kc(key)):G(b,key),label,a)));L.push(H(G("b","Esc"),sub?subUpName(sub):"Back","b"));R2.push(H(device==="pad"?G("view"):kc("Type"),"Search","search"),H(device==="pad"?G("lb")+G("rb"):kc("Tab"),"Section",null,"wide-only"))}
+  else if(cpH){let hs=[];try{hs=cpH.hints?cpH.hints(CP_CTX)||[]:[]}catch{}hs.forEach(([b,key,label,a])=>L.push(H(b==="lr"||b==="ud"?(device==="pad"?G(b):kc(key)):G(b,key),label,a)));L.push(H(G("b","Esc"),sub?subUpName(sub):__bsI18n.tp("nav", "Back"),"b"));R2.push(H(device==="pad"?G("view"):kc("Type"),"Search","search"),H(device==="pad"?G("lb")+G("rb"):kc("Tab"),"Section",null,"wide-only"))}
   else if(focus==="edit"){L.push(H(kc("Enter"),"Save"),H(kc("Esc"),"Cancel"))}
   else if(focus==="osk"){L.push(H(G("a","Enter"),"Type","a"),H(G("x","Backspace"),"Delete","x"),H(G("y","Space"),"Space","y"),H(device==="pad"?G("start"):kc("Tab"),edit?"Save":"Done","start"),H(G("b","Esc"),edit?"Cancel":"Close keyboard","b"))}
-  else if(focus==="search"){if(device==="pad"){L.push(H(G("a"),"Keyboard","a"),H(G("b"),results?"Clear search":"Back","b"));if(results&&results.length)L.push(H(G("ud"),"Results"))}
-    else{L.push(window.bsPlatform&&bsPlatform.os==="android"?H(kc("A–Z"),"Keyboard","a"):H(kc("A–Z"),"Type"));if(results&&results.length)L.push(H(kc("↓"),"Results"));L.push(H(kc("Esc"),query?"Clear":"Back","b"))}}
+  else if(focus==="search"){if(device==="pad"){L.push(H(G("a"),"Keyboard","a"),H(G("b"),results?"Clear search":__bsI18n.tp("nav", "Back"),"b"));if(results&&results.length)L.push(H(G("ud"),"Results"))}
+    else{L.push(window.bsPlatform&&bsPlatform.os==="android"?H(kc("A–Z"),"Keyboard","a"):H(kc("A–Z"),"Type"));if(results&&results.length)L.push(H(kc("↓"),"Results"));L.push(H(kc("Esc"),query?"Clear":__bsI18n.tp("nav", "Back"),"b"))}}
   else{let a="Open";if(r){a=r.t==="toggle"?(r.get()?"Turn off":"Turn on"):r.t==="action"?(r.emu?(emuAsk===r.emu?"Open emulator":"How to fix"):r.open?"Open":r.status?"Test":(typeof r.btn==="function"?r.btn():r.btn)):r.t==="folder"?"Remove":({choice:"Next",slider:"Adjust",path:"Change",text:"Edit",theme:"Choose",consoles:"Open",result:"Go to setting",order:grab?"Put down":"Pick up"})[r.t]||"Select"}
     if(r&&!grab&&["choice","slider","theme","consoles"].includes(r.t))L.push(H(device==="pad"?G("lr"):kc("← →"),r.t==="consoles"?"Move":"Change"));
     if(grab)L.push(H(device==="pad"?G("ud"):kc("↑ ↓"),"Move"));
     if(!(r&&r.dim))L.push(H(G("a","Enter"),a,"a"));
-    L.push(H(G("b","Esc"),grab?"Put down":sub?subUpName(sub):results?"Search box":focus==="page"?"Back":"Close","b"));
+    L.push(H(G("b","Esc"),grab?"Put down":sub?subUpName(sub):results?"Search box":focus==="page"?__bsI18n.tp("nav", "Back"):"Close","b"));
     const RD=r&&(r.t==="result"?r.row:r);if(RD&&RD.d!==undefined&&RD.get&&!eq(RD.get(),RD.d))L.push(H(G("y","Del"),"Reset","y"));
     if(RD&&RD.more)L.push(H(G("x","F1"),infoOpen?"Less":"Learn more","x"));
     R2.push(H(device==="pad"?G("view"):kc("Type"),"Search","search"),H(device==="pad"?G("lb")+G("rb"):kc("Tab"),"Section",null,"wide-only"))}

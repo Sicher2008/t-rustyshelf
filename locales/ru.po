@@ -1840,7 +1840,7 @@ msgid "Put back"
 msgstr ""
 
 msgid "Close"
-msgstr ""
+msgstr "Закрыть"
 
 msgid ", hidden"
 msgstr ""
@@ -3459,7 +3459,7 @@ msgid "Controls"
 msgstr ""
 
 msgid "Close (B / Esc)"
-msgstr ""
+msgstr "Закрыть (B / Esc)"
 
 msgid "Read the manual"
 msgstr ""
@@ -8385,3 +8385,32 @@ msgstr ""
 
 msgid "None unlocked yet · A opens the set"
 msgstr ""
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "The language the screen and the system windows (open, save, errors) are shown in. The screen reloads to switch."
+msgstr "Язык, на котором отображаются экран и системные окна (открытие, сохранение, ошибки). Экран перезагрузится, чтобы сменить язык."
+
+msgid "Find a game (/)"
+msgstr "Найти игру (/)"
+
+msgid "Find a game"
+msgstr "Найти игру"
+
+msgid "Type a title"
+msgstr "Введите название"
+
+msgctxt "nav"
+msgid "Back"
+msgstr "Назад"
+
+msgctxt "case-part"
+msgid "Back"
+msgstr "Задняя"
+
+msgid "{n} setting found"
+msgid_plural "{n} settings found"
+msgstr[0] "Найдена {n} настройка"
+msgstr[1] "Найдено {n} настройки"
+msgstr[2] "Найдено {n} настроек"
