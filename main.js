@@ -403,7 +403,9 @@ function createWindow() {
       Menu.buildFromTemplate([{ role: 'cut', enabled: !!f.canCut }, { role: 'copy', enabled: !!f.canCopy }, { role: 'paste', enabled: !!f.canPaste }, { type: 'separator' }, { role: 'selectAll', enabled: !!f.canSelectAll }]).popup({ window: win }); } catch {} });
   try { win.on('resize', applyScaleSoon); win.on('moved', applyScaleSoon); } catch {} // another screen, fullscreen on/off, a resized window
   try { screen.on('display-metrics-changed', applyScaleSoon); } catch {}
-  win.webContents.on('will-navigate', e => e.preventDefault());
+  // ((T)rustyShelf) the screen reloads itself after a Settings language or look change (location.reload()):
+  // let that navigation to its own page through; any other navigation in this window is still blocked.
+  win.webContents.on('will-navigate', (e, url) => { let cur = ''; try { cur = win.webContents.getURL(); } catch {} if (!cur || url !== cur) e.preventDefault(); });
   // the shelf's page crashed (out of memory, a graphics driver reset): load it again rather than leave a dead screen on the
   // TV. Not while a game runs (it comes back once the game ends), and at most 3 times in 2 minutes (a page that crashes
   // straight away again shouldn't loop)
