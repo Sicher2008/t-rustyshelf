@@ -61,7 +61,7 @@ test('id 10 uses the prepositional Settings form and the status source uses expl
   assert.ok(setup.includes('__bsI18n.t("{name} found",{name:e})'), 'emulator status must translate its prefix explicitly');
   assert.ok(setup.includes('__bsI18n.t("Games found · {name} not found yet",{name:e})'), 'found-games status must translate explicitly');
   assert.ok(setup.includes('__bsI18n.t("{name} not found",{name:e})'), 'not-found status must translate explicitly');
-  assert.ok(setup.includes('__bsI18n.tr(` · ${n} game folder${n===1?"":"s"}`)'), 'folder suffix must still be localized');
+  assert.ok(setup.includes('__bsI18n.tn(" · {n} game folder", " · {n} game folders", n, {n})'), 'folder suffix must use the plural PO call');
 });
 
 test('performance reasons and the manual-collection log line use translatable pieces', () => {

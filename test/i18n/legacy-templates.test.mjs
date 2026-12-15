@@ -185,14 +185,20 @@ function loadRenderer(language, catalogs, options = {}) {
   return sandbox.window.__bsI18n;
 }
 
-test('renderer tr shares ru legacy plurals and live language switching keeps pt intact', () => {
+test('renderer ru uses exact PO lookups only while pt keeps legacy templates and live switching works', () => {
   const compiled = compiledRuFixture();
   const ruCatalog = {
     language: 'ru',
     htmlLang: 'ru',
     pluralMap: RU_PLURAL_MAP,
-    messages: {},
-    d: {},
+    messages: {
+      '{n} change': ['{n} изменение', '{n} изменения', '{n} изменений'],
+    },
+    d: {
+      Play: 'Играть',
+      Letter: 'Буква',
+      'Game of the Year': 'Игра года',
+    },
     t: compiled,
   };
   const ptCatalog = {
@@ -200,53 +206,46 @@ test('renderer tr shares ru legacy plurals and live language switching keeps pt 
     htmlLang: 'pt-BR',
     pluralMap: PT_PLURAL_MAP,
     messages: {},
-    d: {},
+    d: { Play: 'Jogar' },
     t: [PT_PT_TEMPLATE],
   };
   const api = loadRenderer('ru', { ru: ruCatalog, pt: ptCatalog });
   assert.equal(api.language, 'ru');
-  const expected = new Map([
-    [1, '1 игра'],
-    [2, '2 игры'],
-    [5, '5 игр'],
-    [11, '11 игр'],
-    [21, '21 игра'],
-    [22, '22 игры'],
-    [25, '25 игр'],
-  ]);
-  for (const [n, text] of expected) {
-    assert.equal(api.tr(n + ' games'), text, 'ru n=' + n);
-  }
+  assert.equal(api.tr('Play'), 'Играть');
+  assert.equal(api.tr('Letter'), 'Буква');
+  assert.equal(api.tr('Game of the Year'), 'Игра года');
+  // ru legacy templates, fragments and partial pieces are off.
+  assert.equal(api.tr('1 games'), '1 games');
+  assert.equal(api.tr('5 games'), '5 games');
+  assert.equal(api.trExact('1 games'), '1 games');
+  assert.equal(api.tr('Bonus Game of the Year'), 'Bonus Game of the Year');
+  // gettext runtime API still works for the migrated calls.
+  assert.equal(api.tn('{n} change', '{n} changes', 1, { n: 1 }), '1 изменение');
+  assert.equal(api.tn('{n} change', '{n} changes', 2, { n: 2 }), '2 изменения');
+  assert.equal(api.tn('{n} change', '{n} changes', 5, { n: 5 }), '5 изменений');
   assert.equal(api.setLanguage('pt'), 'pt');
   assert.equal(api.language, 'pt');
+  assert.equal(api.tr('Play'), 'Jogar');
   assert.equal(api.tr('1 game.'), '1 jogo.');
   assert.equal(api.tr('3 games.'), '3 jogos.');
   assert.equal(api.setLanguage('ru'), 'ru');
-  assert.equal(api.tr('5 games'), '5 игр');
+  assert.equal(api.tr('1 games'), '1 games');
+  assert.equal(api.tr('Game of the Year'), 'Игра года');
 });
 
-test('renderer fallback plural handles ru forms when shared core is unavailable', () => {
+test('renderer ru exact lookups work without shared core and still skip legacy templates', () => {
   const compiled = compiledRuFixture();
   const catalog = {
     language: 'ru',
     htmlLang: 'ru',
     pluralMap: RU_PLURAL_MAP,
     messages: {},
-    d: {},
+    d: { Play: 'Играть' },
     t: compiled,
   };
   const api = loadRenderer('ru', { ru: catalog }, { core: false });
-  const expected = new Map([
-    [1, '1 игра'],
-    [2, '2 игры'],
-    [5, '5 игр'],
-    [21, '21 игра'],
-    [22, '22 игры'],
-    [25, '25 игр'],
-  ]);
-  for (const [n, text] of expected) {
-    assert.equal(api.tr(n + ' games'), text, 'fallback n=' + n);
-  }
+  assert.equal(api.tr('Play'), 'Играть');
+  assert.equal(api.tr('1 games'), '1 games');
 });
 
 test('buildCatalogs attaches ru t from locales/ru-templates.json to JSON and renderer', () => {

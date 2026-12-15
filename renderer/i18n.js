@@ -65,8 +65,11 @@
   var tpls = [];
   var frags = [];
   var memo = new Map();
+  var exactMemo = new Map();
+  var protectedTexts = new Set();
   var hasDictionary = false;
   var isPt = false;
+  var exactOnly = false;
   var htmlLang = LANG === 'en' ? 'en' : LANG;
 
   // Source tracking: the app always writes English source strings (or already-translated strings from t() for the
@@ -91,13 +94,17 @@
     tpls = [];
     frags = [];
     memo = new Map();
+    exactMemo = new Map();
     isPt = LANG === 'pt';
+    exactOnly = LANG === 'ru';
     if (LANG !== 'en' && data) {
       var d = data.d && typeof data.d === 'object' ? data.d : {};
       Object.keys(d).forEach(function (k) { exact.set(k, d[k]); });
       exact.forEach(function (v, k) { var l = k.toLowerCase(); if (!lower.has(l)) lower.set(l, v); });
       exact.forEach(function (v) { done.add(v); });
-      if (Array.isArray(data.t)) {
+      // ru uses exact PO lookups only: its old template/piece/fragment layer is disabled so
+      // it cannot partially translate UI text or library game titles. pt keeps it.
+      if (!exactOnly && Array.isArray(data.t)) {
         data.t.forEach(function (t) {
           if (!Array.isArray(t) || typeof t[0] !== 'string' || !Array.isArray(t[1])) return;
           var lit = typeof t[2] === 'string' ? t[2] : '';
@@ -105,8 +112,10 @@
         });
       }
       // Fixed pieces of two words or more, for strings assembled from several fragments.
-      exact.forEach(function (v, k) { if (k.length >= 8 && /\s/.test(k) && /[A-Za-z]{3}/.test(k)) frags.push([k, v]); });
-      frags.sort(function (a, b) { return b[0].length - a[0].length; });
+      if (!exactOnly) {
+        exact.forEach(function (v, k) { if (k.length >= 8 && /\s/.test(k) && /[A-Za-z]{3}/.test(k)) frags.push([k, v]); });
+        frags.sort(function (a, b) { return b[0].length - a[0].length; });
+      }
     }
     hasDictionary = exact.size > 0 || tpls.length > 0;
     htmlLang = (data && data.htmlLang) || (LANG === 'en' ? 'en' : LANG);
@@ -141,10 +150,49 @@
     return s;
   }
 
+  function normalizeKey(text) {
+    return text.replace(/\s+/g, ' ').trim();
+  }
+  function normalizeProtected(value) {
+    return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
+  }
+  function addProtectedTitles(list) {
+    if (!Array.isArray(list)) return;
+    for (var i = 0; i < list.length; i++) {
+      var key = normalizeProtected(list[i]);
+      if (key) protectedTexts.add(key);
+    }
+  }
+  function setProtectedTexts(list) {
+    protectedTexts = new Set();
+    addProtectedTitles(list);
+  }
+
+  // Exact PO lookup only (no legacy templates, pieces or fragments). Used for ru and exposed as trExact.
+  function trExact(text) {
+    if (!text || typeof text !== 'string' || !hasDictionary) return text;
+    var key = normalizeKey(text);
+    if (!key || !/[A-Za-z]/.test(key)) return text;
+    if (protectedTexts.has(key) || done.has(key)) return text;
+    var hit = exactMemo.get(key);
+    if (hit === undefined) {
+      hit = exact.get(key);
+      if (hit === undefined && key === key.toUpperCase() && /[A-Z]{3}/.test(key)) hit = caps(key, true);
+      if (hit === undefined) hit = null;
+      if (exactMemo.size > 20000) exactMemo.clear();
+      exactMemo.set(key, hit);
+      if (hit !== null) done.add(hit);
+    }
+    if (hit === null) return text;
+    var lead = /^\s*/.exec(text)[0], tail = /\s*$/.exec(text)[0];
+    return lead + hit + tail;
+  }
+
   function tr(text) {
     if (!text || typeof text !== 'string' || !hasDictionary) return text;
-    var key = text.replace(/\s+/g, ' ').trim();
-    if (!key || !/[A-Za-z]/.test(key) || done.has(key)) return text;
+    if (exactOnly) return trExact(text);
+    var key = normalizeKey(text);
+    if (!key || !/[A-Za-z]/.test(key) || protectedTexts.has(key) || done.has(key)) return text;
     var hit = memo.get(key);
     if (hit === undefined) {
       hit = exact.get(key);
@@ -167,9 +215,10 @@
     return lead + hit + tail;
   }
   // All-uppercase text (covers and signs): look up case-insensitively and return it uppercase.
-  function caps(key) {
+  function caps(key, exactCaps) {
     var l = key.toLowerCase(), v = lower.get(l);
     if (v !== undefined) return v.toUpperCase();
+    if (exactCaps) return undefined;
     for (var i = 0; i < tpls.length; i++) {
       var t = tpls[i];
       if (l.indexOf(t.litL) < 0) continue;
@@ -359,7 +408,10 @@
     tp: function () { return engine.tp.apply(engine, arguments); },
     tn: function () { return engine.tn.apply(engine, arguments); },
     tnp: function () { return engine.tnp.apply(engine, arguments); },
-    tr: function (text) { return tr(text); }
+    tr: function (text) { return tr(text); },
+    trExact: function (text) { return trExact(text); },
+    setProtectedTexts: setProtectedTexts,
+    addProtectedTitles: addProtectedTitles
   };
   Object.defineProperty(api, 'language', { get: function () { return LANG; }, enumerable: true });
   Object.defineProperty(api, 'lang', { get: function () { return htmlLang; }, enumerable: true });

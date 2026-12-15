@@ -101,6 +101,23 @@ function argsPreview(tpl,rom){return (tpl||"").replace(/\{rom\}/g,rom||"")}
 // emulator and Surprise me tiles too) never reach a shelf, so Home, the museum,
 // Shuffle, attract mode and letter jumps all skip them; the scan itself stays whole (lastLib) for the Settings list.
 let lastLib=null;
+function libraryTitles(lib){
+  const out=[];
+  if(!Array.isArray(lib))return out;
+  for(const sh of lib){
+    const games=sh&&Array.isArray(sh.games)?sh.games:[];
+    for(const g of games){
+      if(!g)continue;
+      if(typeof g.title==="string")out.push(g.title);
+      if(typeof g.name==="string")out.push(g.name);
+    }
+  }
+  return out;
+}
+function protectLibraryTitles(lib){
+  const i=window.__bsI18n;
+  if(i&&typeof i.setProtectedTexts==="function")i.setProtectedTexts(libraryTitles(lib));
+}
 function hiddenSet(){const h=cfgInfo&&cfgInfo.config.ui.hidden;return new Set(Array.isArray(h)?h.map(String):[])}
 function prepare(list){
   const hid=hiddenSet();
@@ -2115,7 +2132,7 @@ if(api.onCoversProgress)api.onCoversProgress(i=>{if(!fixRun||fixRun.kind!=="wron
 // read); the shelf refreshes on its own once you're back on it. Only an older main without r.pages makes the scan
 async function fixPages(g,r){const v="v="+Date.now().toString(36),put=L=>{g.art=g.art||{};g.art.manual=(L||[]).map(u=>typeof u==="string"&&/^bsfile:/.test(u)?u+(u.includes("?")?"&":"?")+v:u)};
   if(r&&Array.isArray(r.pages)){put(r.pages);pendingRefresh=true;return}
-  try{const lib=await api.scan();if(!Array.isArray(lib))return;pendingLib=lib;for(const s of lib)for(const x of s.games||[])if(x.id===g.id){put(x.art&&x.art.manual);return}}catch{}}
+  try{const lib=await api.scan();if(!Array.isArray(lib))return;protectLibraryTitles(lib);pendingLib=lib;for(const s of lib)for(const x of s.games||[])if(x.id===g.id){put(x.art&&x.art.manual);return}}catch{}}
 function fixReopen(g){if(mode==="inspect"&&curGame()===g&&!rd.open&&hasManual(g)){rdCache.clear();openReader();return true}return false}
 async function repairManual(){const g=curGame();if(!g||!hasManual(g)||wrongBusy||!api.repairManual)return;
   wrongAsk=0;wrongAskId=null;wrongBusy=true;fixRun={g,kind:"repair"};closeReader();toastWork("Repairing the manual…");
@@ -5100,7 +5117,7 @@ async function refresh(keepPlace,lib){
   if(cfgInfo&&cfgInfo.settingsBlocked&&!refresh.blockedSaid){refresh.blockedSaid=1;pendingNote="(T)rustyShelf couldn't read your settings (another program had the file open). Restart (T)rustyShelf to load them; changes made now aren't saved."}
   // (1.76) the old Background → Game artwork choice is now the Artwork theme (Windows' config.js does the same on load)
   if(cfgInfo&&cfgInfo.config&&cfgInfo.config.ui&&cfgInfo.config.ui.background==="art"){cfgInfo.config.ui.theme="artwork";cfgInfo.config.ui.background="blur";api.saveConfig(cfgInfo.config).catch(()=>{})} /* a setting changed while the config was being re-read: keep it (its save is still on the way) */soundOn=cfgInfo.config.ui.sound!==false;if(window.Sound)Sound.set({enabled:soundOn,boot:cfgInfo.config.ui.bootSound||"chime",bootVolume:cfgInfo.config.ui.bootVolume==null?1:cfgInfo.config.ui.bootVolume,theme:cfgInfo.config.ui.soundTheme||"aero",volume:cfgInfo.config.ui.volume==null?.7:cfgInfo.config.ui.volume,byShelf:cfgInfo.config.ui.soundByShelf||{},...(cfgInfo.config.ui.instrument&&typeof cfgInfo.config.ui.instrument==="object"?{instrument:cfgInfo.config.ui.instrument}:{})});sndPacksInit();if(window.Sound&&Sound.loadSongs&&!songsLoaded){songsLoaded=true;Sound.loadSongs(api,cfgInfo.config.ui.builtInSongs)}(window.Perf&&Perf.set(cfgInfo.config.ui.performance||"auto"),applyEffects());paintVol();themeOverride=null;themeCls();if(api.customThemes&&!loadCustomThemes.done){loadCustomThemes.done=1;loadCustomThemes()}buttonsPref=cfgInfo.config.ui.buttons||"auto";applyUiAll();updateSkipText();fresh=lib||await api.scan()}catch(err){toast(err.message);fresh=[]}
-  if(Array.isArray(fresh))lastLib=fresh;
+  if(Array.isArray(fresh)){lastLib=fresh;protectLibraryTitles(fresh)}
   // a scan can take a few seconds: if you've moved on meanwhile (playing, museum, Inspect, mid-switch), apply it later
   if(keepPlace&&((mode!=="browse"&&mode!=="details")||sysBusy()||(window.BS_BUSY&&BS_BUSY()))){pendingLib=fresh;return} // (beta.10) mid-slide too: never rebuilt under a scroll
   pendingLib=null;pendingRefresh=false; // this refresh is newer than anything waiting

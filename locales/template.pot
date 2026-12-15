@@ -4,6 +4,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Project-Id-Version: TrustyShelf\n"
 
+#: renderer/setup.js:435
+msgid " · {n} game folder"
+msgid_plural " · {n} game folders"
+msgstr[0] ""
+
 #: main/manualcoll.js:314
 msgid ", {n} blank"
 msgstr ""
@@ -12,7 +17,7 @@ msgstr ""
 msgid "Games found · {name} not found yet"
 msgstr ""
 
-#: renderer/app.js:1995
+#: renderer/app.js:2012
 msgid "No description yet. Download box art and info in Settings to fill this page."
 msgstr ""
 
@@ -20,7 +25,7 @@ msgstr ""
 msgid "Show removed emulators ({n})"
 msgstr ""
 
-#: renderer/app.js:1999
+#: renderer/app.js:2016
 msgid "This game shipped without a printed manual; its controls and guide are inside the game."
 msgstr ""
 
@@ -35,6 +40,11 @@ msgstr ""
 #: renderer/setup.js:435
 msgid "{name} not found"
 msgstr ""
+
+#: renderer/settings.js:1801
+msgid "{n} change"
+msgid_plural "{n} changes"
+msgstr[0] ""
 
 #: renderer/settings.js:1308
 msgid "{n} found · Proton runs through umu-run"

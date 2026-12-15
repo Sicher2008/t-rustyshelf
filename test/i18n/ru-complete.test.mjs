@@ -15,10 +15,11 @@ const LEGACY = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared', 'i18n-pt.jso
 const RU_PLURAL_FORMS =
   'nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);';
 // Snapshot counts: 2567 legacy exact strings + 10 Task 4 strings + 15 fixed choice/status strings + 6 dynamic pieces +
-// 729 Settings exact entries (Task 5b) + 53 mixed-string fix entries (Task 5b fix round 1) = 3380 entries.
-const ENTRY_COUNT = 3380;
+// 729 Settings exact entries (Task 5b) + 53 mixed-string fix entries (Task 5b fix round 1) + 4 hold-exit strings +
+// 2 plural entries ({n} change, · {n} game folder) = 3386 entries.
+const ENTRY_COUNT = 3386;
 const LEGACY_EXACT_COUNT = 2567;
-const PLURAL_COUNT = 1;
+const PLURAL_COUNT = 3;
 const CONTEXT_COUNT = 2;
 const CONTEXT_SEP = '\u0004';
 const PLACEHOLDER_RE = /\{[A-Za-z0-9_]+\}|\$\d+|%\d*[sd]|<\/?[A-Za-z][^>]*>/g;
@@ -92,18 +93,37 @@ test('ru.po keeps the Russian header and three plural forms', () => {
   assert.match(raw, /"Language: ru\\n"/);
 
   const plurals = entriesOf(parsed).filter((item) => typeof item.entry.msgid_plural === 'string');
-  assert.equal(plurals.length, 1);
-  const entry = plurals[0].entry;
-  assert.equal(entry.msgid, '{n} setting found');
-  assert.equal(entry.msgid_plural, '{n} settings found');
-  const forms = formsOf(entry);
-  assert.equal(forms.length, 3);
-  assert.deepEqual(forms, [
+  assert.equal(plurals.length, 3);
+  const expectedPlurals = new Map([
+    ['{n} setting found', '{n} settings found'],
+    ['{n} change', '{n} changes'],
+    [' · {n} game folder', ' · {n} game folders'],
+  ]);
+  for (const item of plurals) {
+    const entry = item.entry;
+    assert.equal(expectedPlurals.get(entry.msgid), entry.msgid_plural, 'plural msgid ' + entry.msgid);
+    const forms = formsOf(entry);
+    assert.equal(forms.length, 3, 'three plural forms for ' + entry.msgid);
+    for (const form of forms) {
+      assert.equal(placeholdersOf(form).join(','), '{n}', 'placeholder for ' + entry.msgid);
+    }
+  }
+  const byMsgid = new Map(plurals.map((item) => [item.entry.msgid, formsOf(item.entry)]));
+  assert.deepEqual(byMsgid.get('{n} setting found'), [
     'Найдена {n} настройка',
     'Найдено {n} настройки',
     'Найдено {n} настроек',
   ]);
-  for (const form of forms) assert.equal(placeholdersOf(form).join(','), '{n}');
+  assert.deepEqual(byMsgid.get('{n} change'), [
+    '{n} изменение',
+    '{n} изменения',
+    '{n} изменений',
+  ]);
+  assert.deepEqual(byMsgid.get(' · {n} game folder'), [
+    ' · {n} папка с играми',
+    ' · {n} папки с играми',
+    ' · {n} папок с играми',
+  ]);
 });
 
 test('every ru.po entry has a non-empty Russian msgstr', () => {

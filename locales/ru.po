@@ -1269,7 +1269,7 @@ msgid "played"
 msgstr "сыграно"
 
 msgid "♥ Favorite"
-msgstr "♥ В избранном"
+msgstr "♥ В избранное"
 
 msgid "Open settings"
 msgstr "Открыть настройки"
@@ -1278,7 +1278,7 @@ msgid "Surprise pick"
 msgstr "Случайный выбор"
 
 msgid "Shuffle"
-msgstr "Перемешать"
+msgstr "Случайная"
 
 msgid "Lands on a random game"
 msgstr "Выбирает случайную игру"
@@ -2869,7 +2869,7 @@ msgid "not played yet"
 msgstr "ещё не запущена"
 
 msgid "♥ favorite"
-msgstr "♥ в избранном"
+msgstr "♥ в избранное"
 
 msgid "Move page"
 msgstr "Переместить страницу"
@@ -3068,7 +3068,7 @@ msgid "worker error"
 msgstr "ошибка воркера"
 
 msgid "Letter"
-msgstr "Письмо"
+msgstr "Буква"
 
 msgid "♥ hold"
 msgstr "♥ удерживать"
@@ -11632,3 +11632,27 @@ msgstr "RetroArch, Dolphin, DuckStation, PCSX2 и PPSSPP"
 
 msgid "Nothing hidden"
 msgstr "Ничего не скрыто"
+
+msgid "Hold for 3 seconds to exit…"
+msgstr "Удерживайте 3 секунды, чтобы выйти…"
+
+msgid "Let go to stay"
+msgstr "Отпустите, чтобы остаться"
+
+msgid "See you soon"
+msgstr "До скорой встречи"
+
+msgid "Hold for 3 seconds to exit (T)rustyShelf"
+msgstr "Удерживайте 3 секунды, чтобы выйти из (T)rustyShelf"
+
+msgid "{n} change"
+msgid_plural "{n} changes"
+msgstr[0] "{n} изменение"
+msgstr[1] "{n} изменения"
+msgstr[2] "{n} изменений"
+
+msgid " · {n} game folder"
+msgid_plural " · {n} game folders"
+msgstr[0] " · {n} папка с играми"
+msgstr[1] " · {n} папки с играми"
+msgstr[2] " · {n} папок с играми"

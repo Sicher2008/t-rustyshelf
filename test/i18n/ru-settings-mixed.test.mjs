@@ -356,5 +356,5 @@ test('Settings source uses explicit translation for composed summaries and count
   assert.ok(source.includes('__bsI18n.t("Show removed emulators ({n})",{n:hiddenN})'), 'removed-emulators label must be explicit t');
   assert.ok(source.includes('__bsI18n.t("{n} found · Proton runs through umu-run",{n:L.runners.length})'));
   assert.ok(source.includes('__bsI18n.t("{n} found · umu-run not found: Proton runs on its own",{n:L.runners.length})'));
-  assert.ok(source.includes('__bsI18n.tr(n+" changes")'));
+  assert.ok(source.includes('__bsI18n.tn("{n} change", "{n} changes", n, {n})'));
 });

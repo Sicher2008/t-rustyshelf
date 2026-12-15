@@ -432,7 +432,7 @@ const pickFound=sc=>!!(sc&&((sc.romDirs||[]).length||(sc.emulator&&!isRA(sc.emul
 function pickItems(){
   const L=info.consoles.map(c=>{const sc=cfg.systems[c.id];return {id:c.id,name:c.name,
     found:()=>pickFound(sc),ra:()=>!pickFound(sc)&&isRA(sc.emulator),on:()=>sc.enabled!==false,set:v=>{sc.enabled=v},
-    status:()=>{const n=sc.romDirs.length,e=c.emulatorName||"Emulator";return sc.emulator?__bsI18n.t("{name} found",{name:e})+(n?__bsI18n.tr(` · ${n} game folder${n===1?"":"s"}`):""):n?__bsI18n.t("Games found · {name} not found yet",{name:e}):__bsI18n.t("{name} not found",{name:e})},
+    status:()=>{const n=sc.romDirs.length,e=c.emulatorName||"Emulator";return sc.emulator?__bsI18n.t("{name} found",{name:e})+(n?__bsI18n.tn(" · {n} game folder", " · {n} game folders", n, {n}):""):n?__bsI18n.t("Games found · {name} not found yet",{name:e}):__bsI18n.t("{name} not found",{name:e})},
     // (beta.11) the Windows tiles: [what runs it, its state, the dot's tone]
     ready:()=>!!(sc.emulator&&sc.romDirs.length),tile:()=>{const n=sc.romDirs.length;
       return [c.emulatorName||"Emulator",sc.emulator&&n?`Ready · ${n} folder${n===1?"":"s"}`:sc.emulator?"No games folder yet":n?"Emulator not found":"Not found",sc.emulator&&n?"ok":sc.emulator||n?"warn":""]}}});

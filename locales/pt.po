@@ -11641,3 +11641,25 @@ msgstr ""
 
 msgid "Nothing hidden"
 msgstr ""
+
+msgid "Hold for 3 seconds to exit…"
+msgstr ""
+
+msgid "Let go to stay"
+msgstr ""
+
+msgid "See you soon"
+msgstr ""
+
+msgid "Hold for 3 seconds to exit (T)rustyShelf"
+msgstr ""
+
+msgid "{n} change"
+msgid_plural "{n} changes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid " · {n} game folder"
+msgid_plural " · {n} game folders"
+msgstr[0] " · {n} pasta de jogos"
+msgstr[1] " · {n} pastas de jogos"

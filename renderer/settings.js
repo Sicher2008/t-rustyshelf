@@ -1798,7 +1798,7 @@ function wnRows(){updBtn();const sig=(upd&&upd.latest||"")+"|"+(info.version||""
     for(const s of order){rows.push(H(forMe(s)?s.h:s.h+" (not this device)"));for(const [h,more] of s.items)rows.push(infoRow(h,"",{text:""},{info:more||h}))}
     const n=secs.filter(forMe).reduce((a,s)=>a+s.items.length,0);
     R.push(M(`(T)rustyShelf ${v}`,"wn-"+v.replace(/[^\w]+/g,"-"),e.title,`${e.title}${e.date?" · "+e.date:""}. Select a change to read more about it.`,rows,
-      {keys:"version "+v,sub:()=>{const ch=n?__bsI18n.tr(n+" changes"):"";return {text:[me?"This version":"",e.date||"",ch].filter(Boolean).join(" · "),cls:me?"ok":""}}}))}
+      {keys:"version "+v,sub:()=>{const ch=n?__bsI18n.tn("{n} change", "{n} changes", n, {n}):"";return {text:[me?"This version":"",e.date||"",ch].filter(Boolean).join(" · "),cls:me?"ok":""}}}))}
   if(!R.length)R.push(infoRow("No notes yet","",{text:""}));
   return wnRowsKept=R}
 // (beta.7) Your preview videos: how many games of each console have a video, your own videos folders (add / remove),
