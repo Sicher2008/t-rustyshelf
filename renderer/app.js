@@ -1243,7 +1243,7 @@ function fillDetails(){
   else if(g.kind==="steam")cmd=g.source&&g.source!=="steam"?(PC_EXT[g.source]||(g.exe?`${quote(g.exe)}${g.args?" "+g.args:""}`:g.title)):`steam://rungameid/${g.appid}`;
   else if(g.kind==="app")cmd=quote(g.path);
   $("dCmd").textContent=cmd;$("dCmd").hidden=!cmd;
-  const how=$("dHow");if(how){how.textContent=g.kind==="rom"?`Plays in ${s.emulatorName}${s.bootOnLaunch&&!s.useIpl&&((themes[s.id]||{}).boot||s.insertAnim===false)?" after the boot "+((themes[s.id]||{}).boot?"video":"intro"):""}. Close the emulator to come back here.`:"";how.hidden=g.kind!=="rom"}
+  const how=$("dHow");if(how){how.textContent=g.kind==="rom"?(s.bootOnLaunch&&!s.useIpl&&((themes[s.id]||{}).boot||s.insertAnim===false)?__bsI18n.t("Plays in {emulator} after the boot {kind}. Close the emulator to come back here.",{emulator:s.emulatorName,kind:(themes[s.id]||{}).boot?__bsI18n.t("video"):__bsI18n.t("intro")}):__bsI18n.t("Plays in {emulator}. Close the emulator to come back here.",{emulator:s.emulatorName})):"";how.hidden=g.kind!=="rom"}
   raDetails(g);
   $("dPlay").textContent=g.kind==="rom"||g.kind==="steam"?"Play":"Open";
   $("dInspect").hidden=!canInspect(rawItem()); /* (what openInspect allows) */$("dManual").hidden=g.kind!=="rom";$("dManual").querySelector("span").textContent=hasManual(g)?"Read manual":"Read booklet"; /* (beta.7: an icon button: only its label changes) */
@@ -2234,7 +2234,7 @@ function ispBack(){
   function renderIspHints(){bsCtxSoon();
   const pad=inputMode==="pad",cart=$("inspect").classList.contains("cart"),flop=$("inspect").classList.contains("floppy");
   const g=curGame(),isPc=g&&g.kind==="steam";
-  const steps=["Closed","Open",flop?"Floppy out":cart?"Cartridge out":"Disc out"];
+  const steps=[__bsI18n.t("Closed"),__bsI18n.tp("inspect-state","Open"),flop?__bsI18n.t("Floppy out"):cart?__bsI18n.t("Cartridge out"):__bsI18n.t("Disc out")];
   $("ispStep").textContent=isPc?"Case":steps[isp.state];
   const box=!!(g&&window.Inspect3D&&Inspect3D.caseForm&&Inspect3D.caseForm((pickShelf()||{}).id)==="box"); // (a cardboard box opens its flap, beta issue 32)
   const next=isp.state===0?(box?"Open box":"Open case"):isp.state===1?(flop?"Take out floppy disk":cart?"Take out cartridge":"Take out disc"):"Hold to play";
@@ -3005,7 +3005,7 @@ function qsRows(){const ui=qsUi(),r=qsAch(),g=qsGame(),out=[];
   out.push({id:"vol",icon:QS_I.vol,lbl:"Volume"});
   /* (beta.14) Look & sound: every theme four to a row (Windows: whether they keep moving while you scroll), then every
      sound and the music; LB / RB step the theme from anywhere in the menu */
-  out.push({id:"cust",icon:QS_I.brush,lbl:"Look & sound",val:()=>`${qsName(QM_THEMES,qsThemeNow())} · ${qsSndNow(ui)==="off"?"Sounds off":qsName(QM_SOUNDS,qsSndNow(ui))}`,lines:()=>[
+  out.push({id:"cust",icon:QS_I.brush,lbl:"Look & sound",val:()=>{const th=__bsI18n.tr(qsName(QM_THEMES,qsThemeNow())),sd=qsSndNow(ui)==="off"?__bsI18n.t("Sounds off"):__bsI18n.tr(qsName(QM_SOUNDS,qsSndNow(ui)));return th+" · "+sd},lines:()=>[
     {k:"theme",l:__bsI18n.t("Theme · {keys} to change",{keys:showPad()?`${padWord("L1")} / ${padWord("R1")}`:"PgUp / PgDn"}),sw:1,cls:"g4",opts:qsThemeTiles(),cur:qsThemeNow()},
     {k:"fxkeep",l:"Moving themes while you scroll",opts:[["on","Keep moving"],["off","Pause"]],cur:fxKeepOn()?"on":"off"},
     {k:"snd",l:"Sound",opts:QM_SOUNDS,cur:qsSndNow(ui)},
@@ -3098,7 +3098,7 @@ function qsPaint(){if(!qsEl)return;const hl=qsEl.querySelector(".qm-hl");
   qsEl.querySelectorAll(".qm-opt.on").forEach(b=>b.classList.remove("on"));qsEl.querySelectorAll(".qm-swname").forEach(n=>n.textContent="");
   const f=qsFocusEl();
   if(ANDROID&&!qm.open)return; // closing (or built while closed): the highlight is placed when it opens, nothing to measure now
-  if(qm.sub!=null){if(f){f.classList.add("on");const sw=f.classList.contains("sw")&&f.closest(".qm-line").querySelector(".qm-swname");if(sw)sw.textContent=f.title+(f.classList.contains("cur")?" · current":"")}
+  if(qm.sub!=null){if(f){f.classList.add("on");const sw=f.classList.contains("sw")&&f.closest(".qm-line").querySelector(".qm-swname");if(sw)sw.textContent=__bsI18n.tr(f.title)+(f.classList.contains("cur")?" · "+__bsI18n.t("current"):"")}
     hl.classList.add("soft");hl.style.opacity=qm.rows[qm.sub].r.id==="acts"?"0":"1";hl.style.transform=`translateY(${qm.rows[qm.sub].el.offsetTop}px)`} /* (beta.14: Add to…, open under the game's buttons: no row band) */
   else{const x=qm.rows[qm.r];if(x&&x.r.id!=="acts"){hl.classList.remove("soft");hl.style.opacity="1";hl.style.transform=`translateY(${x.el.offsetTop}px)`}else hl.style.opacity="0"}
   if(f)qsKeepInView(f);qsHints()}
@@ -5411,7 +5411,7 @@ function dvBuild(){
   // Media: the screenshots, then the box art as it is on file (Change in Art Studio)
   const media=sec("media"),sh=dvMk("div","dv-sh");sh.id="dvShotsH";sh.textContent="Screenshots";
   const tray=dvMk("div","dv-tray");tray.id="dvTray";
-  [["front","Front"],["back","Back"],["spine","Spine"],["disc","Disc"],["manual","Manual"]].forEach(([k,l])=>{const o=dvMk("div","dv-obj",`<div class="dv-art"><i class="dv-${k}"></i></div><b></b><small></small>`);o.dataset.o=k;o.querySelector("b").textContent=l;tray.append(o);dv.obj[k]=o});
+  [["front","Front"],["back",__bsI18n.tp("case-part","Back")],["spine","Spine"],["disc","Disc"],["manual","Manual"]].forEach(([k,l])=>{const o=dvMk("div","dv-obj",`<div class="dv-art"><i class="dv-${k}"></i></div><b></b><small></small>`);o.dataset.o=k;o.querySelector("b").textContent=l;tray.append(o);dv.obj[k]=o});
   const chg=dvMk("button","dv-btn");chg.type="button";chg.id="dvArtBtn";chg.textContent="Change in Art Studio";chg.addEventListener("click",()=>dvPress("dBoxArt"));tray.append(chg);
   const artH=dvMk("div","dv-sh");artH.textContent="Box art";const artBox=dvMk("div","dv-artbox");artBox.id="dvArtBox";artBox.append(artH,tray);
   /* (beta.14) a game short of screenshots, IGDB not connected: one quiet line to its Settings page */
@@ -5500,7 +5500,7 @@ function dvCopy(g){const R=dv.crow,a=g.art||{},s=shelfFor(g)||{},man=Array.isArr
   const rev=(fn.match(/\((Rev[ ._-]?[\w.]+|v\d[\w.]*)\)/i)||[])[1]||"";set("ver",[g.region,rev.replace(/^rev[ ._-]?/i,"Rev ")].filter(Boolean).join(" · "));
   const own=gameEmu(g),ge=$("dGameEmu");set("emu",own?emuLabel(own):__bsI18n.t("{name}, the shelf's",{name:s.emulatorName||__bsI18n.t("Emulator")}));btn("emu",!!ge&&!ge.hidden);
   const cm=$("dChooseManual");set("man",man.length?`${man.length} pages`:g.manualMiss?"None found online":"Not found yet",man.length>0);btn("man",man.length>0||(!!cm&&!cm.hidden),man.length?"Open":"Find");
-  const parts=[a.front&&"front",a.back&&"back",a.spine&&"spine",a.disc&&lcWord(s.id?mediaWord(s.id):"Disc")].filter(Boolean),w=parts.length>1?parts.slice(0,-1).join(", ")+" and "+parts[parts.length-1]:parts[0]||"";
+  const parts=[a.front&&__bsI18n.t("front"),a.back&&__bsI18n.t("back"),a.spine&&__bsI18n.t("spine"),a.disc&&lcWord(__bsI18n.tr(s.id?mediaWord(s.id):"Disc"))].filter(Boolean),w=parts.length>1?__bsI18n.t("{list} and {last}",{list:parts.slice(0,-1).join(", "),last:parts[parts.length-1]}):parts[0]||"";
   set("art",w?w[0].toUpperCase()+w.slice(1):"No scan yet",parts.length===4);const ba=$("dBoxArt");btn("art",!!ba&&!ba.hidden);
   ["dvRen","dvAdd","dvCol","dvHide"].forEach(id=>{const b=$(id),t=b&&$(b.dataset.for);if(b)b.hidden=!t||t.hidden})} /* (beta.14: dvAdd shows where Add to… does, dvCol where it doesn't: Android, Kid mode) */
 // Set up for me: what Settings → the console's page knows (asked once a game, when Your copy shows)

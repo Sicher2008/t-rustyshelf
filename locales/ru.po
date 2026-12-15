@@ -11998,3 +11998,40 @@ msgstr "Выбор"
 
 msgid "1 player"
 msgstr "1 игрок"
+
+msgid "current"
+msgstr "текущая"
+
+msgid "video"
+msgstr "видео"
+
+msgid "intro"
+msgstr "интро"
+
+msgid "front"
+msgstr "лицевая"
+
+msgid "back"
+msgstr "задняя"
+
+msgid "spine"
+msgstr "корешок"
+
+msgid "{list} and {last}"
+msgstr "{list} и {last}"
+
+msgid "Plays in {emulator}. Close the emulator to come back here."
+msgstr "Запускается в {emulator}. Закройте эмулятор, чтобы вернуться сюда."
+
+msgid "Plays in {emulator} after the boot {kind}. Close the emulator to come back here."
+msgstr "Запускается в {emulator} после загрузочного ролика ({kind}). Закройте эмулятор, чтобы вернуться сюда."
+
+msgctxt "inspect-state"
+msgid "Open"
+msgstr "Открыта"
+
+msgid "Whether the shelf treats this Epic game as installed: as it finds it, installed (Play starts it) or not installed (Play offers to install it)"
+msgstr "Считает ли полка эту игру Epic установленной: как найдёт, установленной («Играть» запускает её) или неустановленной («Играть» предложит установить)."
+
+msgid "How this game's window is shown: its own way, borderless (no frame, over the whole screen) or windowed (the taskbar stays)"
+msgstr "Как показывается окно этой игры: как у неё принято, без рамки (на весь экран) или в окне (панель задач остаётся)."

@@ -11999,3 +11999,40 @@ msgstr ""
 
 msgid "1 player"
 msgstr ""
+
+msgid "current"
+msgstr ""
+
+msgid "video"
+msgstr ""
+
+msgid "intro"
+msgstr ""
+
+msgid "front"
+msgstr ""
+
+msgid "back"
+msgstr ""
+
+msgid "spine"
+msgstr ""
+
+msgid "{list} and {last}"
+msgstr ""
+
+msgid "Plays in {emulator}. Close the emulator to come back here."
+msgstr ""
+
+msgid "Plays in {emulator} after the boot {kind}. Close the emulator to come back here."
+msgstr ""
+
+msgctxt "inspect-state"
+msgid "Open"
+msgstr ""
+
+msgid "Whether the shelf treats this Epic game as installed: as it finds it, installed (Play starts it) or not installed (Play offers to install it)"
+msgstr ""
+
+msgid "How this game's window is shown: its own way, borderless (no frame, over the whole screen) or windowed (the taskbar stays)"
+msgstr ""

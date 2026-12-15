@@ -233,3 +233,36 @@ test('game-title DOM markers and protected template captures keep titles safe wh
   assert.equal(api.tr('Uninstall Game of the Year'), 'Удалить Game of the Year');
   assert.equal(api.tr('Uninstall Sound'), 'Удалить Sound');
 });
+
+test('inspect Open state uses its own gettext context and follow-up detail labels translate', () => {
+  const ruParsed = gettextParser.po.parse(read('locales/ru.po'));
+  const ptParsed = gettextParser.po.parse(read('locales/pt.po'));
+  assert.equal(ruParsed.translations['inspect-state'].Open.msgstr[0], 'Открыта');
+  assert.equal(ptParsed.translations['inspect-state'].Open.msgstr[0], '');
+  const facade = ruFacade();
+  assert.equal(facade.tp('inspect-state', 'Open'), 'Открыта');
+  assert.equal(facade.tp('case-part', 'Back'), 'Задняя');
+  const ru = poEntries('ru');
+  const pt = poEntries('pt');
+  for (const [src, expected] of [
+    ['current', 'текущая'],
+    ['front', 'лицевая'],
+    ['back', 'задняя'],
+    ['spine', 'корешок'],
+    ['{list} and {last}', '{list} и {last}'],
+    ['Plays in {emulator}. Close the emulator to come back here.', 'Запускается в {emulator}. Закройте эмулятор, чтобы вернуться сюда.'],
+    ['Plays in {emulator} after the boot {kind}. Close the emulator to come back here.', 'Запускается в {emulator} после загрузочного ролика ({kind}). Закройте эмулятор, чтобы вернуться сюда.'],
+    ['Whether the shelf treats this Epic game as installed: as it finds it, installed (Play starts it) or not installed (Play offers to install it)', 'Считает ли полка эту игру Epic установленной: как найдёт, установленной («Играть» запускает её) или неустановленной («Играть» предложит установить).'],
+    ["How this game's window is shown: its own way, borderless (no frame, over the whole screen) or windowed (the taskbar stays)", 'Как показывается окно этой игры: как у неё принято, без рамки (на весь экран) или в окне (панель задач остаётся).'],
+  ]) {
+    assert.equal(formsOf(ru.get(src))[0], expected, 'ru.po ' + JSON.stringify(src));
+    assert.equal(formsOf(pt.get(src))[0], '', 'pt.po stays empty for ' + JSON.stringify(src));
+  }
+  const app = read('renderer/app.js');
+  for (const needle of [
+    '__bsI18n.tp("inspect-state","Open")',
+    '__bsI18n.tp("case-part","Back")',
+    '__bsI18n.t("{list} and {last}"',
+    '__bsI18n.t("Plays in {emulator}. Close the emulator to come back here."',
+  ]) assert.ok(app.includes(needle), 'renderer/app.js missing ' + needle);
+});
