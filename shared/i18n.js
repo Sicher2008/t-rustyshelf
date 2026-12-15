@@ -5,7 +5,7 @@
 // system dialogs and any string still coming from the old dictionary.
 'use strict';
 const path = require('path');
-const { createI18n } = require('./i18n-core.js');
+const { createI18n, formatLegacyTemplate } = require('./i18n-core.js');
 
 const LANGUAGES = ['en', 'pt', 'ru'];
 
@@ -30,14 +30,8 @@ function createFacade(loadCatalog) {
   let templates = [];
 
   function fill(out, m) {
-    let s = '';
-    for (const p of out) {
-      if (typeof p === 'string') { s += p; continue; }
-      const v = m[p.g + 1] === undefined ? '' : m[p.g + 1];
-      if (p.o) s += p.o[v === p.a ? 0 : v === p.b ? 1 : (v === '' || v === '1' ? 0 : 1)];
-      else s += tr(v);
-    }
-    return s;
+    return formatLegacyTemplate(out, m, tr, (forms, n) =>
+      engine && typeof engine.pickPlural === 'function' ? engine.pickPlural(forms, n) : forms[forms.length - 1]);
   }
 
   function tr(text) {

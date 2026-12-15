@@ -36,6 +36,43 @@
     });
   }
 
+  function legacyPluralCount(value) {
+    var text = value === undefined || value === null ? '' : String(value);
+    var digits = text.replace(/[^0-9]/g, '');
+    if (!digits) return 0;
+    var n = Number(digits);
+    return isFinite(n) ? n : 0;
+  }
+
+  // Shared formatter for the legacy t templates (renderer and main process). Two-form
+  // pieces keep the old a/b suffix logic for pt/en; pieces with 3+ forms (ru) select
+  // through Intl.PluralRules + the catalog pluralMap using the numeric value of group g.
+  function formatLegacyTemplate(out, match, translate, pickPlural) {
+    var s = '';
+    for (var i = 0; i < out.length; i++) {
+      var p = out[i];
+      if (typeof p === 'string') {
+        s += p;
+        continue;
+      }
+      if (!p || typeof p !== 'object') continue;
+      var v = match[p.g + 1];
+      if (v === undefined) v = '';
+      if (p.o) {
+        if (p.o.length > 2) {
+          var n = legacyPluralCount(v);
+          var chosen = typeof pickPlural === 'function' ? pickPlural(p.o, n) : p.o[p.o.length - 1];
+          if (chosen !== undefined && chosen !== null) s += chosen;
+        } else {
+          s += p.o[v === p.a ? 0 : v === p.b ? 1 : (v === '' || v === '1' ? 0 : 1)];
+        }
+      } else {
+        s += translate(v);
+      }
+    }
+    return s;
+  }
+
   function createI18n(catalog, language) {
     var cat = catalog || {};
     var lang = language || cat.language || 'en';
@@ -124,9 +161,10 @@
       tp: tp,
       tn: tn,
       tnp: tnp,
+      pickPlural: pickPluralForm,
       language: lang,
     };
   }
 
-  return { createI18n: createI18n };
+  return { createI18n: createI18n, formatLegacyTemplate: formatLegacyTemplate };
 });

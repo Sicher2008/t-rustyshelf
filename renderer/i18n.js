@@ -98,6 +98,12 @@
   }
 
   function fill(out, m) {
+    if (core && typeof core.formatLegacyTemplate === 'function') {
+      return core.formatLegacyTemplate(out, m, tr, function (forms, n) {
+        return engine && typeof engine.pickPlural === 'function' ? engine.pickPlural(forms, n) : forms[forms.length - 1];
+      });
+    }
+    // Same legacy pieces when shared/i18n-core.js is unavailable (the app always loads it first).
     var s = '';
     for (var i = 0; i < out.length; i++) {
       var p = out[i];
@@ -105,8 +111,15 @@
       var v = m[p.g + 1];
       if (v === undefined) v = '';
       if (p.o) {
-        var one = v === p.a ? 0 : v === p.b ? 1 : (v === '' || v === '1' ? 0 : 1);
-        s += p.o[one];
+        if (p.o.length > 2) {
+          var digits = String(v).replace(/[^0-9]/g, '');
+          var n = digits ? Number(digits) : 0;
+          var picked = engine && typeof engine.pickPlural === 'function' ? engine.pickPlural(p.o, n) : p.o[p.o.length - 1];
+          if (picked !== undefined && picked !== null) s += picked;
+        } else {
+          var one = v === p.a ? 0 : v === p.b ? 1 : (v === '' || v === '1' ? 0 : 1);
+          s += p.o[one];
+        }
       } else s += tr(v);
     }
     return s;

@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import gettextParser from "gettext-parser";
 
 import { LANGUAGES } from "./languages.mjs";
+import { compileRuTemplates } from "./import-legacy.mjs";
 
 const CONTEXT_SEP = "\u0004";
 const PLACEHOLDER_RE = /\{(\w+)\}/g;
@@ -70,9 +71,9 @@ function legacyTemplatesFor(legacy, lang) {
   if (!Array.isArray(templates)) {
     throw new Error("i18n build: legacy templates must be an array");
   }
-  if (templates.length > 0 && lang !== "pt") {
+  if (templates.length > 0 && lang !== "pt" && lang !== "ru") {
     throw new Error(
-      'i18n build: legacy templates are only supported for language "pt", not "' + lang + '"',
+      'i18n build: legacy templates are only supported for languages "pt" and "ru", not "' + lang + '"',
     );
   }
   return templates.slice();
@@ -213,6 +214,25 @@ function readLegacyData(rootDir) {
   }
 }
 
+function readRuTemplateData(rootDir, localesDir) {
+  const filePath = path.join(localesDir, "ru-templates.json");
+  const relPath = path.relative(rootDir, filePath).split(path.sep).join("/");
+  let raw;
+  try {
+    raw = fs.readFileSync(filePath, "utf8");
+  } catch (err) {
+    if (err && err.code === "ENOENT") return {};
+    throw err;
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    throw new Error(
+      relPath + ": invalid JSON: " + (err && err.message ? err.message : String(err)),
+    );
+  }
+}
+
 /**
  * Compile every locales/*.po file for a project root. All catalogs are validated
  * before any output is written. Options allow tests to use a temporary root.
@@ -239,6 +259,8 @@ export function buildCatalogs(options = {}) {
   if (fileNames.length === 0) return [];
 
   const pending = [];
+  const legacyPt = readLegacyData(rootDir);
+  let ruTemplateEntries;
   for (const fileName of fileNames) {
     const lang = fileName.slice(0, -".po".length);
     if (!hasOwn(LANGUAGES, lang)) {
@@ -247,10 +269,30 @@ export function buildCatalogs(options = {}) {
     const poPath = path.join(localesDir, fileName);
     const relPath = path.relative(rootDir, poPath).split(path.sep).join("/");
     const poText = fs.readFileSync(poPath, "utf8");
-    // Transitional: pt catalogs carry the old renderer/i18n.js templates (t) until M3.
-    const legacy = lang === "pt" ? readLegacyData(rootDir) : undefined;
     let catalog;
     try {
+      let legacy;
+      if (lang === "pt") {
+        // Transitional: pt catalogs carry the old renderer/i18n.js templates (t) until M3.
+        legacy = legacyPt;
+      } else if (lang === "ru") {
+        // Russian dynamic strings: locales/ru-templates.json compiled onto the old pt rx/lit.
+        if (ruTemplateEntries === undefined) {
+          ruTemplateEntries = readRuTemplateData(rootDir, localesDir);
+        }
+        const ptTemplates =
+          legacyPt && Array.isArray(legacyPt.t) ? legacyPt.t : [];
+        const templateRelPath = path
+          .relative(rootDir, path.join(localesDir, "ru-templates.json"))
+          .split(path.sep)
+          .join("/");
+        try {
+          legacy = compileRuTemplates(ruTemplateEntries, ptTemplates);
+        } catch (err) {
+          const detail = err && err.message ? err.message.replace(/^i18n build:\s*/, "") : String(err);
+          throw new Error(templateRelPath + ": " + detail);
+        }
+      }
       catalog = compileCatalog(poText, lang, { legacy });
     } catch (err) {
       const detail = err && err.message ? err.message.replace(/^i18n build:\s*/, "") : String(err);

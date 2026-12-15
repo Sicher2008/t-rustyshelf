@@ -125,3 +125,58 @@ Form selection uses `Intl.PluralRules` with the mapping from
 - A translation whose placeholders do not match the source (or a wrong number
   of plural forms) is rejected by `i18n:build`, not silently shipped.
 - Game titles, paths, emulator names and user data are not translated.
+
+## Legacy dynamic templates (locales/ru-templates.json)
+
+Dynamic strings that still come from the old dictionary keep using the legacy
+templates (`t`): the regex/out/lit entries compiled from
+`shared/i18n-pt.json`. They stay legacy until a later migration; exact strings
+and new `t/tp/tn/tnp` calls use the PO catalogs above.
+
+- `locales/ru-templates.json` is an object mapping a pt legacy template id
+  (its index in the `shared/i18n-pt.json` `t` array, 0..630) to a Russian
+  template string. A missing id means "not translated yet" and falls back to
+  English; the file may be `{}` while translation is in progress.
+- Tokens in a Russian template:
+  - `<g>` — insert regex capture group `g` (0-based, the same group numbers
+    as the old pt template regex). Plain substitutions keep the old `tr()`
+    behavior, e.g. `"<0>: your controller mapped..."`.
+  - `[[<g>|form1|form2|form3]]` — plural selected by the numeric value of
+    group `g` (digits are stripped from the captured text and
+    `Intl.PluralRules` + `pluralMap` picks the form). Russian needs at least
+    three non-empty forms; use a group whose worklist `kind` is `count`.
+    The old pt two-form `{g,a,b,o}` pieces keep the `a`/`b` suffix logic
+    unchanged, so pt/en behavior stays the same.
+  - Everything else is literal text. Unknown syntax, an out-of-range group,
+    an empty form or fewer than three plural forms makes `i18n:build` fail
+    with the template id.
+- `scripts/i18n/build.mjs` compiles this file onto the old pt `rx`/`lit`
+  (from `shared/i18n-pt.json`) and attaches the resulting `t` to both
+  `shared/i18n-data/ru.json` and `renderer/i18n-data-ru.js`. The pt `t`
+  source does not change.
+
+### Worklist
+
+Generate the translation worklist with:
+
+```bash
+node scripts/i18n/ru-template-worklist.mjs
+```
+
+It deterministically writes `locales/ru-templates.worklist.json` (one entry
+per active pt template id). Each entry has:
+
+- `id` — key to use in `locales/ru-templates.json`;
+- `en` — readable English source template with `<g>` tokens; it is
+  recovered by replaying the old `scripts/i18n/keys.json` +
+  `scripts/i18n/tr/*.txt` compilation, matched to `shared/i18n-pt.json` `t`;
+- `pt` — the current tokenized Portuguese translation for reference;
+- `groups` — per-group notes: `count` (numeric expression), `choice`
+  (English ternary `a`/`b`), `slot` (`{}` positional placeholder) or
+  `text`, plus the original expression where useful;
+- `plurals` — the old pt plural pieces (`g`, `a`, `b`, `pt`) when present;
+- `enSource` — `keys+tr` when the English source was recovered, otherwise
+  `pt-fallback` and `en` is the tokenized Portuguese fallback.
+
+Do not edit `shared/i18n-pt.json` to add Russian: it remains the pt source of
+truth. Run `npm run i18n:build` and `npm test` after filling entries.

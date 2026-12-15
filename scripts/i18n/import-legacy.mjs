@@ -48,6 +48,151 @@ export function importLegacy(legacyJson) {
   return { messages, templates: templates.slice() };
 }
 
+/** Count the capturing groups in a legacy template regex (compile.py only emits plain groups). */
+export function countRegexGroups(rx) {
+  if (typeof rx !== 'string') {
+    throw new Error('i18n templates: regex must be a string');
+  }
+  let count = 0;
+  let inClass = false;
+  for (let i = 0; i < rx.length; i++) {
+    const ch = rx[i];
+    if (ch === '\\') {
+      i += 1;
+      continue;
+    }
+    if (inClass) {
+      if (ch === ']') inClass = false;
+      continue;
+    }
+    if (ch === '[') {
+      inClass = true;
+      continue;
+    }
+    if (ch !== '(') continue;
+    if (rx[i + 1] !== '?') {
+      count += 1;
+      continue;
+    }
+    // (?<name>...) is capturing; (?:...), (?=...), (?!...), (?<=...), (?<!...) are not.
+    if (rx[i + 2] === '<' && rx[i + 3] !== '=' && rx[i + 3] !== '!') count += 1;
+  }
+  return count;
+}
+
+function templateError(id, detail) {
+  return new Error('ru-templates template ' + id + ': ' + detail);
+}
+
+/**
+ * Parse one Russian legacy template (locales/ru-templates.json value) into legacy out pieces.
+ * Tokens: <g> is a 0-based regex capture group; [[<g>|form1|form2|form3|...]] is a plural
+ * selected by the numeric value of group g. Everything else is literal text.
+ */
+export function parseLegacyTemplate(template, id, groupCount) {
+  if (typeof template !== 'string') {
+    throw templateError(id, 'translation must be a string');
+  }
+  if (!Number.isInteger(groupCount) || groupCount < 0) {
+    throw templateError(id, 'template regex has an invalid group count');
+  }
+  const out = [];
+  const pushLiteral = (text) => {
+    if (!text) return;
+    if (typeof out[out.length - 1] === 'string') out[out.length - 1] += text;
+    else out.push(text);
+  };
+  let i = 0;
+  while (i < template.length) {
+    const ch = template[i];
+    if (ch === '<') {
+      const match = /^<(\d+)>/.exec(template.slice(i));
+      if (!match) {
+        throw templateError(id, 'unexpected "<" at position ' + i + ' (expected <g>)');
+      }
+      const g = Number(match[1]);
+      if (g >= groupCount) {
+        throw templateError(id, 'group <' + g + '> is out of range (template has ' + groupCount + ' group(s))');
+      }
+      out.push({ g });
+      i += match[0].length;
+      continue;
+    }
+    if (ch === '[' && template[i + 1] === '[') {
+      const close = template.indexOf(']]', i + 2);
+      if (close === -1) {
+        throw templateError(id, 'unclosed "[[" at position ' + i);
+      }
+      const body = template.slice(i + 2, close);
+      const match = /^<(\d+)>\|([\s\S]*)$/.exec(body);
+      if (!match) {
+        throw templateError(id, 'plural at position ' + i + ' must look like [[<g>|form1|form2|form3]]');
+      }
+      const g = Number(match[1]);
+      if (g >= groupCount) {
+        throw templateError(id, 'group <' + g + '> is out of range (template has ' + groupCount + ' group(s))');
+      }
+      const forms = match[2].split('|');
+      if (forms.length < 3) {
+        throw templateError(id, 'plural for group <' + g + '> needs at least 3 forms, got ' + forms.length);
+      }
+      forms.forEach((form, index) => {
+        if (form.trim() === '') {
+          throw templateError(id, 'plural form ' + (index + 1) + ' for group <' + g + '> is empty');
+        }
+      });
+      out.push({ g, o: forms });
+      i = close + 2;
+      continue;
+    }
+    if (ch === ']' && template[i + 1] === ']') {
+      throw templateError(id, 'unexpected "]]" at position ' + i);
+    }
+    pushLiteral(ch);
+    i += 1;
+  }
+  return out;
+}
+
+/**
+ * Compile locales/ru-templates.json (id -> Russian template) against the old pt template list.
+ * Returns legacy t entries for ru in pt template order, reusing rx/lit from shared/i18n-pt.json.
+ */
+export function compileRuTemplates(entries, ptTemplates) {
+  if (!entries || typeof entries !== 'object' || Array.isArray(entries)) {
+    throw new Error('ru-templates: expected a JSON object mapping template id to Russian text');
+  }
+  if (!Array.isArray(ptTemplates)) {
+    throw new Error('ru-templates: legacy pt templates are missing');
+  }
+  const ids = Object.keys(entries).sort((a, b) => Number(a) - Number(b));
+  const compiled = [];
+  for (const key of ids) {
+    if (!/^\d+$/.test(key) || String(Number(key)) !== key) {
+      throw new Error('ru-templates template ' + JSON.stringify(key) + ': id must be a non-negative integer');
+    }
+    const id = Number(key);
+    if (id >= ptTemplates.length) {
+      throw new Error(
+        'ru-templates template ' + id + ': id out of range 0..' + Math.max(0, ptTemplates.length - 1),
+      );
+    }
+    const value = entries[key];
+    if (typeof value !== 'string' || value.trim() === '') {
+      throw templateError(id, 'translation must be a non-empty string');
+    }
+    const pt = ptTemplates[id];
+    if (!Array.isArray(pt) || typeof pt[0] !== 'string' || typeof pt[2] !== 'string') {
+      throw templateError(id, 'legacy pt template is malformed');
+    }
+    const pieces = parseLegacyTemplate(value, id, countRegexGroups(pt[0]));
+    const entry = pt.slice();
+    entry[1] = pieces;
+    compiled.push(entry);
+  }
+  return compiled;
+}
+
 function compilePo(lang, messages) {
   if (typeof lang !== "string" || !hasOwn(LANGUAGES, lang) || !hasOwn(PLURAL_FORMS, lang)) {
     throw new Error("i18n import: unsupported language " + JSON.stringify(String(lang)));
