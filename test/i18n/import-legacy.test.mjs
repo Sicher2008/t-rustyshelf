@@ -19,42 +19,6 @@ const RU_PO_PATH = path.join(REPO_ROOT, 'locales', 'ru.po');
 const RU_PLURAL_FORMS =
   'nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);';
 
-// Task 7 pilot: these legacy msgids are translated in ru.po; all other legacy strings stay empty.
-const RU_PILOT_MSGIDS = new Set([
-  'Close',
-  'Close (B / Esc)',
-  'Language',
-  'The language the screen and the system windows (open, save, errors) are shown in. Changes apply immediately.',
-  'Find a game (/)',
-  'Find a game',
-  'Type a title',
-  '{n} setting found',
-  'INSTRUCTION BOOKLET',
-  'About this game',
-  'No description yet. Download box art and info in Settings to fill this page.',
-  'Details',
-  'Developer',
-  'Publisher',
-  'Released',
-  'Genre',
-  'Players',
-  'Rating',
-  'Community score',
-  'Region',
-  'System',
-  'Read manual',
-  'Read booklet',
-  'Read the booklet',
-  'Read the manual',
-  'Booklet made by (T)rustyShelf \u00b7 not an original manual',
-  '(T)rustyShelf edition \u00b7 not an original manual',
-  'This game shipped without a printed manual; its controls and guide are inside the game.',
-  'Choose a folder for your box art and manuals',
-  'Back up (T)rustyShelf settings',
-  'Art library folder',
-  'Back up settings',
-]);
-
 function entryText(entry) {
   if (!entry) return undefined;
   if (Array.isArray(entry.msgstr)) return entry.msgstr.join('');
@@ -108,7 +72,7 @@ test('locales/pt.po keeps all legacy exact pairs with the required headers', () 
   assert.ok(entries['Language'], 'pilot msgid Language should be present in pt.po');
 });
 
-test('locales/ru.po mirrors pt msgids, keeps non-pilot legacy msgstr empty, ru plural header', () => {
+test('locales/ru.po mirrors pt msgids, translates every entry, ru plural header', () => {
   const ruParsed = parsePo(RU_PO_PATH);
   const ptParsed = parsePo(PT_PO_PATH);
   assert.equal(ruParsed.headers['Content-Type'], 'text/plain; charset=UTF-8');
@@ -121,11 +85,10 @@ test('locales/ru.po mirrors pt msgids, keeps non-pilot legacy msgstr empty, ru p
     assert.ok(Object.prototype.hasOwnProperty.call(ruEntries, msgid), 'missing legacy msgid ' + msgid);
   }
   for (const msgid of ptIds) {
-    if (RU_PILOT_MSGIDS.has(msgid)) {
-      assert.notEqual(ruEntries[msgid], '', 'pilot msgid must be translated in ru.po: ' + msgid);
-    } else {
-      assert.equal(ruEntries[msgid], '', 'non-pilot msgid must stay empty in ru.po: ' + msgid);
-    }
+    assert.ok(
+      typeof ruEntries[msgid] === 'string' && ruEntries[msgid].trim().length > 0,
+      'ru.po msgstr must not be empty: ' + msgid,
+    );
   }
 });
 
@@ -152,7 +115,7 @@ test('writeLegacyCatalogs regenerates deterministic legacy PO content', () => {
   }
 });
 
-test('compileCatalog pt legacy option keeps old d and 631 templates and adds pilot; ru has t [] and pilot d', () => {
+test('compileCatalog pt legacy option keeps old d and 631 templates and adds pilot; ru has t [] and translated d', () => {
   const ptCatalog = compileCatalog(fs.readFileSync(PT_PO_PATH, 'utf8'), 'pt', { legacy: REAL_LEGACY });
   assertLegacyPairsPresent(ptCatalog.d, 'compiled pt.d');
   assert.ok(Object.keys(ptCatalog.d).length > Object.keys(REAL_LEGACY.d).length);
@@ -165,13 +128,14 @@ test('compileCatalog pt legacy option keeps old d and 631 templates and adds pil
   assert.deepEqual(ruCatalog.t, []);
   assert.equal(ruCatalog.d.Language, 'Язык');
   assert.equal(ruCatalog.d.Close, 'Закрыть');
-  assert.equal(Object.prototype.hasOwnProperty.call(ruCatalog.d, 'Home'), false);
+  assert.equal(ruCatalog.d.Home, 'Главная');
+  assert.equal(ruCatalog.d.Shelf, 'Полка');
   assert.deepEqual(ruCatalog.messages['{n} setting found'].length, 3);
   assert.equal(ruCatalog.messages['nav\u0004Back'], 'Назад');
   assert.equal(ruCatalog.messages['case-part\u0004Back'], 'Задняя');
 });
 
-test('buildCatalogs writes pt legacy d/t plus pilot and ru pilot d/t []', () => {
+test('buildCatalogs writes pt legacy d/t plus pilot and ru translated d with t []', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ts-i18n-legacy-'));
   try {
     fs.mkdirSync(path.join(root, 'locales'), { recursive: true });
@@ -202,10 +166,12 @@ test('buildCatalogs writes pt legacy d/t plus pilot and ru pilot d/t []', () => 
     assert.deepEqual(ruJson.t, []);
     assert.equal(ruJson.d.Language, 'Язык');
     assert.equal(ruJson.d.Close, 'Закрыть');
-    assert.equal(Object.prototype.hasOwnProperty.call(ruJson.d, 'Home'), false);
+    assert.equal(ruJson.d.Home, 'Главная');
+    assert.equal(ruJson.d.Shelf, 'Полка');
     vm.runInNewContext(fs.readFileSync(path.join(root, 'renderer', 'i18n-data-ru.js'), 'utf8'), sandbox);
     assert.deepEqual(JSON.parse(JSON.stringify(sandbox.window.__BS_I18N.ru.t)), []);
     assert.equal(sandbox.window.__BS_I18N.ru.d.Language, 'Язык');
+    assert.equal(sandbox.window.__BS_I18N.ru.d.Home, 'Главная');
     assert.equal(sandbox.window.__BS_I18N.ru.all, sandbox.window.__BS_I18N.ru);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });

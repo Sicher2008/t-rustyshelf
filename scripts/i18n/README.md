@@ -65,6 +65,8 @@ Rules and limitations:
 - The same `msgid` (with the same context) referenced on several lines or in
   several files is merged into one entry with multiple `#:` references.
 
+Russian interface terminology is listed in [`locales/ru-GLOSSARY.md`](../../locales/ru-GLOSSARY.md).
+
 ## PO format
 
 ```po
