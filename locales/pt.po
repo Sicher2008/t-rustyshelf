@@ -9202,8 +9202,8 @@ msgstr "Nenhuma desbloqueada ainda · A abre a lista"
 msgid "Language"
 msgstr "Idioma"
 
-msgid "The language the screen and the system windows (open, save, errors) are shown in. The screen reloads to switch."
-msgstr "O idioma em que a tela e as janelas do sistema (abrir, salvar, erros) aparecem. A tela recarrega para trocar."
+msgid "The language the screen and the system windows (open, save, errors) are shown in. Changes apply immediately."
+msgstr "O idioma em que a tela e as janelas do sistema (abrir, salvar, erros) aparecem. As alterações são aplicadas imediatamente."
 
 msgid "Find a game (/)"
 msgstr "Procurar um jogo (/)"

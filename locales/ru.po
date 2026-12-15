@@ -8389,8 +8389,8 @@ msgstr ""
 msgid "Language"
 msgstr "Язык"
 
-msgid "The language the screen and the system windows (open, save, errors) are shown in. The screen reloads to switch."
-msgstr "Язык, на котором отображаются экран и системные окна (открытие, сохранение, ошибки). Экран перезагрузится, чтобы сменить язык."
+msgid "The language the screen and the system windows (open, save, errors) are shown in. Changes apply immediately."
+msgstr "Язык, на котором отображаются экран и системные окна (открытие, сохранение, ошибки). Изменения применяются сразу."
 
 msgid "Find a game (/)"
 msgstr "Найти игру (/)"

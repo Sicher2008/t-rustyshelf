@@ -24,7 +24,7 @@ const RU_PILOT_MSGIDS = new Set([
   'Close',
   'Close (B / Esc)',
   'Language',
-  'The language the screen and the system windows (open, save, errors) are shown in. The screen reloads to switch.',
+  'The language the screen and the system windows (open, save, errors) are shown in. Changes apply immediately.',
   'Find a game (/)',
   'Find a game',
   'Type a title',

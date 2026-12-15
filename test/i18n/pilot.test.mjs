@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const LANG = 'ru';
 const PILOT_MSGIDS = [
   'Language',
-  'The language the screen and the system windows (open, save, errors) are shown in. The screen reloads to switch.',
+  'The language the screen and the system windows (open, save, errors) are shown in. Changes apply immediately.',
   'Find a game (/)',
   'Find a game',
   'Close (B / Esc)',
