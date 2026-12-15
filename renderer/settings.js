@@ -73,9 +73,10 @@ let root=null,stage=null,E={};
 let isOpen=false,active=false,closing=false,info=null,cfg=null,SECTIONS=[];
 let saveT=0,pending=false,needRescan=false,raChanged=false;
 let secI=0,rowI=0,focus="side",sub=null,subRet=0,query="",results=null,resultTotal=0,preSearch=null;
-let oskI=0,oskLayer=0,edit=null,grab=null,infoOpen=false,device="key",padId="",ci=0;
+let oskI=0,oskLayer=0,oskLayout=null,edit=null,grab=null,infoOpen=false,device="key",padId="",ci=0;
 let det=null,detecting=false,status={},svcBusy={},displays=null,outputs=null,autostart=null,homeApp=null,hidden=null,ipl=null,sw2b=null,pathOk={},pathAsk=new Set();
 let askT={},toastT=0,peekT=0,themeT=0,rafId=0,primed=false,openId=0;const held={};
+const uiLangNow=()=>{try{const i=window.__bsI18n,l=i&&(i.language||(typeof i.getLanguage==="function"?i.getLanguage():""));return l||window.bsLocale||"en"}catch{return "en"}};
 
 /* ---------- config access ---------- */
 function gp(path){let o=cfg;for(const k of path.split(".")){if(o==null||typeof o!=="object")return undefined;o=o[k]}return o}
@@ -1388,26 +1389,38 @@ function sw2BuildRows(){sw2Want();const c=sysCfg("sw2"),fx=sw2Fixed(),L=sw2b||[]
   return rows}
 
 /* ---------- search ---------- */
+// The index holds English originals and the current-language translations of labels, descriptions, option names and
+// the row's place. Translations are used for matching and for what a result shows; setting values and the row object
+// (the result's go reference) are not translated, and stay the original.
+const uiTxt=s=>{if(typeof s!=="string"||!s)return s;try{const i=window.__bsI18n;return i&&typeof i.tr==="function"?i.tr(s):s}catch{return s}};
+const uiWhere=parts=>parts.filter(p=>p!==undefined&&p!==null&&p!=="").map(p=>uiTxt(String(p))).join(" › ");
+const uiOpts=r=>r.opts&&typeof r.opts!=="function"?r.opts.map(o=>o[1]).join(" "):"";
+const uiOptsT=r=>r.opts&&typeof r.opts!=="function"?r.opts.map(o=>uiTxt(o[1])).join(" "):"";
 function allSettings(){const out=[];
   SECTIONS.forEach((s,si)=>{let k=0,grp="";const rs=expand(s).rows;rs.forEach(r=>{if(r.t==="head"){grp=r.text;return}if(!shown(r))return;const i=k++;
-    if(r.t==="consoles"){consoleList().forEach(c=>out.push({sec:si,console:c.id,label:c.name,where:"Games › Consoles",text:`${c.name} ${c.emulatorName||""} emulator console`}));return}
-    if(r.ns&&!r.keys)return;out.push({sec:si,i,row:r,label:r.label,where:`${s.g?s.g+" › ":""}${s.name}${grp?" › "+grp:""}`,text:[r.label,r.info,r.keys,s.name,grp,r.opts&&typeof r.opts!=="function"?r.opts.map(o=>o[1]).join(" "):""].join(" ")})})});
+    if(r.t==="consoles"){consoleList().forEach(c=>out.push({sec:si,console:c.id,label:c.name,tlabel:uiTxt(c.name),where:"Games › Consoles",twhere:uiWhere(["Games","Consoles"]),text:`${c.name} ${uiTxt(c.name)} ${c.emulatorName||""} emulator console`}));return}
+    if(r.ns&&!r.keys)return;
+    const where=`${s.g?s.g+" › ":""}${s.name}${grp?" › "+grp:""}`,twhere=uiWhere([s.g,s.name,grp]),ol=uiOpts(r),olt=uiOptsT(r);
+    out.push({sec:si,i,row:r,label:r.label,tlabel:uiTxt(r.label),info:r.info,tinfo:uiTxt(r.info),where,twhere,text:[r.label,uiTxt(r.label),r.info,uiTxt(r.info),r.keys,s.name,uiTxt(s.name),grp,uiTxt(grp),s.g||"",uiTxt(s.g||""),ol,olt].join(" ")})})});
   // the sections' own sub-pages (Screen & TV, Art Studio, Advanced…): found here, opened on the row inside
   SECTIONS.forEach((s,si)=>{const top=rowsOf(expand(s));top.forEach((m,at)=>{const pg=m.pg&&MORE[m.pg];if(!pg)return;let k=0,grp="";expand(pg).rows.forEach(r=>{if(r.t==="head"){grp=r.text;return}if(!shown(r))return;const i=k++;if(r.ns&&!r.keys)return;
-    out.push({sec:si,more:pg.id,at,i,row:r,label:r.label,where:`${s.name} › ${pg.name}${grp?" › "+grp:""}`,text:[r.label,r.info,r.keys,s.name,pg.name,grp,r.opts&&typeof r.opts!=="function"?r.opts.map(o=>o[1]).join(" "):""].join(" ")})})})});
+    const where=`${s.name} › ${pg.name}${grp?" › "+grp:""}`,twhere=uiWhere([s.name,pg.name,grp]),ol=uiOpts(r),olt=uiOptsT(r);
+    out.push({sec:si,more:pg.id,at,i,row:r,label:r.label,tlabel:uiTxt(r.label),info:r.info,tinfo:uiTxt(r.info),where,twhere,text:[r.label,uiTxt(r.label),r.info,uiTxt(r.info),r.keys,s.name,uiTxt(s.name),pg.name,uiTxt(pg.name),grp,uiTxt(grp),ol,olt].join(" ")})})})});
   const ai0=SECTIONS.findIndex(s=>s.id==="acct");if(ai0>=0)Object.keys(SVC_N).forEach(id=>{const p=svcPage(id);let k=0,grp="";p.rows.forEach(r=>{if(r.t==="head"){grp=r.text;return}if(r.t==="dyn"||!shown(r))return;const i=k++;if(r.ns&&!r.keys)return;
-    out.push({sec:ai0,svc:id,i,row:r,label:r.label,where:`Accounts & services › ${p.name}${grp?" › "+grp:""}`,text:[r.label,r.info,r.keys,p.name,grp].join(" ")})})});
+    out.push({sec:ai0,svc:id,i,row:r,label:r.label,tlabel:uiTxt(r.label),info:r.info,tinfo:uiTxt(r.info),where:`Accounts & services › ${p.name}${grp?" › "+grp:""}`,twhere:uiWhere(["Accounts & services",p.name,grp]),text:[r.label,uiTxt(r.label),r.info,uiTxt(r.info),r.keys,p.name,uiTxt(p.name),grp,uiTxt(grp)].join(" ")})})});
   const ci0=SECTIONS.findIndex(s=>s.id==="consoles");
   consoleList().forEach(c=>{const P=conPages(c.id);[P.main,P.adv].forEach(p=>{const adv=p===P.adv;let k=0,grp="";p.rows.forEach(r=>{if(r.t==="head"){grp=r.text;return}if(!shown(r))return;const i=k++;if(r.ns)return;
-    out.push({sec:ci0,console:c.id,adv,i,row:r,label:r.label,where:`Consoles › ${c.name}${adv?" › "+p.name:""}${grp&&grp!==c.emulatorName?" › "+grp:""}`,text:[r.label,r.info,r.keys,c.name,c.emulatorName,adv?"advanced":""].join(" ")})})})});
+    const where=`Consoles › ${c.name}${adv?" › "+p.name:""}${grp&&grp!==c.emulatorName?" › "+grp:""}`,twhere=uiWhere(["Consoles",c.name,adv?p.name:"",grp&&grp!==c.emulatorName?grp:""]);
+    out.push({sec:ci0,console:c.id,adv,i,row:r,label:r.label,tlabel:uiTxt(r.label),info:r.info,tinfo:uiTxt(r.info),where,twhere,text:[r.label,uiTxt(r.label),r.info,uiTxt(r.info),r.keys,c.name,uiTxt(c.name),c.emulatorName,adv?"advanced":"",uiTxt("advanced")].join(" ")})})})});
   return out}
 // (beta.9) the search index is built once per search (every section, sub-page and console page), not on every key
-let searchIdx=null;
+let searchIdx=null,searchLang="";
 function runSearch(){secDrop();const q=query.trim().toLowerCase();if(!q){results=[];resultTotal=0;rowI=0;return}
+  const lang=uiLangNow();if(!searchIdx||searchLang!==lang){searchIdx=allSettings();searchLang=lang}
   const words=q.split(/\s+/);
-  const scored=(searchIdx||(searchIdx=allSettings())).map(e=>{const t=e.text.toLowerCase(),l=e.label.toLowerCase();if(!words.every(w=>t.includes(w)))return null;
-    return {...e,score:(l.startsWith(q)?3:0)+(l.includes(q)?2:0)+(words.every(w=>l.includes(w))?1:0)}}).filter(Boolean).sort((a,b)=>b.score-a.score);
-  resultTotal=scored.length;results=scored.slice(0,40).map(e=>({t:"result",label:e.label,where:e.where,go:e,info:e.row?e.row.info:"Opens this console's page.",row:e.row}));rowI=0}
+  const scored=searchIdx.map(e=>{const t=String(e.text||"").toLowerCase(),l=String(e.label||"").toLowerCase(),tl=String(e.tlabel||e.label||"").toLowerCase();if(!words.every(w=>t.includes(w)))return null;
+    return {...e,score:(tl.startsWith(q)||l.startsWith(q)?3:0)+(tl.includes(q)||l.includes(q)?2:0)+(words.every(w=>tl.includes(w)||l.includes(w))?1:0)}}).filter(Boolean).sort((a,b)=>b.score-a.score);
+  resultTotal=scored.length;results=scored.slice(0,40).map(e=>({t:"result",label:e.tlabel||e.label,where:e.twhere||e.where,go:e,info:e.row?(e.tinfo!==undefined?e.tinfo:uiTxt(e.row.info)):uiTxt("Opens this console's page."),row:e.row}));rowI=0}
 function hi(label){const ws=query.trim().split(/\s+/).filter(Boolean).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));if(!ws.length)return esc(label);
   const re=new RegExp("("+ws.sort((a,b)=>b.length-a.length).join("|")+")","ig");return String(label).split(re).map((p,j)=>j%2?`<mark>${esc(p)}</mark>`:esc(p)).join("")}
 // (beta.10) the real GameCube startup (IPL.bin) needs Dolphin's Windows folders: Linux and Android say dolphinIpl:false
@@ -1430,25 +1443,34 @@ function goResult(r){const e=r.go;results=null;closeOsk();preSearch=null;query="
 function flashCur(){const el=E.list.querySelector(".bss-row.cur");if(el){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}}
 
 /* ---------- on-screen keyboard (search, and typing into a setting) ---------- */
-const L0=[["1","2","3","4","5","6","7","8","9","0"],["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l","'"],["z","x","c","v","b","n","m","-",".","⌫"]];
-const L1=[["1","2","3","4","5","6","7","8","9","0"],["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L","\""],["Z","X","C","V","B","N","M","_",":","⌫"]];
-const L2=[["!","@","#","$","%","^","&","*","(",")"],["\\","/",":",";","_","=","+","{","}","~"],["[","]","<",">","|","?",",","`","'","\""],["€","£","¥","§","°","·","…","-",".","⌫"]];
+// Rows come from renderer/keyboards.js (BSKeyboards): the current layout's normal/shift/symbols layers. The layouts
+// available are the current interface language's own plus English; the Layout key cycles them and shows the current one.
+const OSK_LAYOUT_KEY="Layout",OSK_LAYERS=["normal","shift","symbols"];
+const oskLayouts=()=>{const K=window.BSKeyboards;return K&&typeof K.layoutsFor==="function"?K.layoutsFor(uiLangNow()):[]};
+function oskLayoutNow(){const A=oskLayouts();if(!A.length)return null;let L=A.find(x=>x.id===oskLayout);if(!L){L=A[0];oskLayout=L.id}return L}
+const oskLabel=(k,L)=>k===OSK_LAYOUT_KEY?((L&&(L.short||L.label))||OSK_LAYOUT_KEY):k;
 let oskMode="search",oskSig="";
 /* (beta.13) Paste: where the platform can read the clipboard (Android: an API key copied from a browser) */
 const canPaste=()=>!!(api&&typeof api.clipRead==="function");
-function keysNow(){const P=canPaste()?["Paste"]:[];if(oskMode==="search")return [...L0,["Space",...P,"Clear","Done"]];return [...[L0,L1,L2][oskLayer],["Shift","#+=","Space",...P,"Clear","Cancel","Done"]]}
+function keysNow(){const P=canPaste()?["Paste"]:[],L=oskLayoutNow(),layers=(L&&L.layers)||{},rows=((oskMode==="search"?layers.normal:layers[OSK_LAYERS[oskLayer]||"normal"])||layers.normal||[]).map(row=>row.slice());
+  if(oskMode==="search")return [...rows,["Space",...P,"Clear",OSK_LAYOUT_KEY,"Done"]];
+  return [...rows,["Shift","#+=","Space",...P,"Clear","Cancel",OSK_LAYOUT_KEY,"Done"]]}
 async function pasteClip(){let t="";try{t=String(await api.clipRead()||"")}catch{}t=t.replace(/[\r\n\t]+/g," ").trim();if(!t){toast("Nothing to paste: copy the text first");return}
   if(edit){edit.value+=t;paintEdit()}else{query+=t;runSearch()}play("tick",1);toast("Pasted");render()}
-function openOsk(mode){oskMode=mode||"search";oskLayer=0;E.osk.classList.add("on");focus="osk";const n=keysNow().flat().length;if(oskI>=n)oskI=0;oskSig=""}
+function openOsk(mode){oskMode=mode||"search";oskLayer=0;oskLayout=null;E.osk.classList.add("on");focus="osk";const n=keysNow().flat().length;if(oskI>=n)oskI=0;oskSig=""}
 function closeOsk(){E.osk.classList.remove("on");if(focus==="osk")focus=edit?"page":"search"}
-function renderOsk(){if(!E.osk.classList.contains("on"))return;const K=keysNow(),sig=oskMode+oskLayer+(device==="pad")+swapAB()+padStyle();
+function renderOsk(){if(!E.osk.classList.contains("on"))return;const L=oskLayoutNow(),K=keysNow(),sig=oskMode+oskLayer+(L?L.id:"")+(window.__bsI18n&&window.__bsI18n.language||"")+(device==="pad")+swapAB()+padStyle();
   if(sig!==oskSig){oskSig=sig;let i=0;
-    E.osk.innerHTML=K.map(row=>`<div class="bss-krow">${row.map(k=>{const j=i++,cls=k==="Space"?"wide":k.length>1&&k!=="⌫"?"mid":"";return `<div class="bss-key ${cls} ${k==="Done"?"go":""} ${(k==="Shift"&&oskLayer===1)||(k==="#+="&&oskLayer===2)?"lit":""}" data-j="${j}">${esc(k)}</div>`}).join("")}</div>`).join("");
+    E.osk.innerHTML=K.map(row=>`<div class="bss-krow">${row.map(k=>{const j=i++,cls=k==="Space"?"wide":k.length>1&&k!=="⌫"?"mid":"";return `<div class="bss-key ${cls} ${k==="Done"?"go":""} ${(k==="Shift"&&oskLayer===1)||(k==="#+="&&oskLayer===2)?"lit":""}" data-j="${j}">${esc(oskLabel(k,L))}</div>`}).join("")}</div>`).join("");
     E.osk.querySelectorAll(".bss-key").forEach(k=>k.onclick=e=>{e.stopPropagation();oskI=+k.dataset.j;focus="osk";pressKey(keysNow().flat()[oskI]);render()})}
   E.osk.querySelectorAll(".bss-key").forEach(k=>k.classList.toggle("cur",focus==="osk"&&+k.dataset.j===oskI))}
 function pressKey(k){if(k==="⌫")backspace();else if(k==="Space")typeChar(" ");else if(k==="Clear"){if(edit){edit.value="";paintEdit()}else{query="";runSearch()}}
   else if(k==="Paste")pasteClip();else if(k==="Done")oskDone();else if(k==="Cancel")cancelEdit();else if(k==="Shift"){oskLayer=oskLayer===1?0:1}else if(k==="#+="){oskLayer=oskLayer===2?0:2}
+  else if(k===OSK_LAYOUT_KEY)switchOskLayout();
   else{typeChar(k);if(oskLayer===1)oskLayer=0}}
+// the layout key: next layout available for the interface language (own -> English -> own), cursor stays on it
+function switchOskLayout(){const A=oskLayouts();if(A.length<2)return;const K=window.BSKeyboards,cur=oskLayoutNow(),next=K&&typeof K.next==="function"?K.next(uiLangNow(),cur&&cur.id):A[(A.findIndex(x=>x.id===(cur&&cur.id))+1)%A.length]||A[0];
+  if(!next||next.id===(cur&&cur.id))return;oskLayout=next.id;oskSig="";const at=keysNow().flat().indexOf(OSK_LAYOUT_KEY);if(at>=0)oskI=at;play("tick",1)}
 function oskDone(){if(edit){commitEdit();return}closeOsk();focus=results&&results.length?"page":"search";rowI=0}
 function oskMove(a){const K=keysNow(),pos=[];K.forEach((row,ri)=>row.forEach((k,c)=>pos.push([ri,c])));if(!pos[oskI])oskI=0;const [ri,c]=pos[oskI];
   if(a==="left"||a==="right"){const n=K[ri].length,nc=(c+(a==="right"?1:-1)+n)%n;oskI=pos.findIndex(p=>p[0]===ri&&p[1]===nc)}
@@ -3535,7 +3557,10 @@ function key(e){if(!active){return}
   {const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.closest&&ae.closest(".bsx")){if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();device="key";input(e.key==="Enter"?"a":"b")}return}} /* (beta.14) typing into a box on a soundpage.js page (Rename) */
   if(focus==="edit"){device="key";if(e.key==="Enter"||e.key==="Tab"){e.preventDefault();const inp=E.list.querySelector(".bss-edit");if(inp&&edit)edit.value=inp.value;commitEdit()}else if(e.key==="Escape"){e.preventDefault();cancelEdit()}return}
   if(device!=="key"){device="key";oskSig=""}
-  const typingKey=e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&/[\w '.\-]/.test(e.key);
+  if(e.isComposing)return;
+  const typingKey=e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.isComposing&&/^[\p{L}\p{N}\p{M}\p{P}\p{S} ]$/u.test(e.key);
+  // "/" opens search where it is the shortcut; inside the search field it is an ordinary character
+  if(e.key==="/"&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!edit&&!grab&&focus!=="search"&&focus!=="osk"){e.preventDefault();openSearch(false);return}
   // typing into a setting with the on-screen keyboard up: switch to the real keyboard instead
   if(focus==="osk"&&edit){if(typingKey||e.key==="Backspace"){e.preventDefault();const r=edit.row,v=edit.value;edit=null;closeOsk();focus="page";startEdit(r,null,e.key==="Backspace"?v.slice(0,-1):v+e.key);return}}
   else if(studio&&studio.v==="pick"&&focus==="page"&&(e.key==="f"||e.key==="F")&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();input("flt");return} // F: the picker's filters (not a search)
@@ -3594,5 +3619,5 @@ window.Settings={show,close,key,input,prewarm,bindv,bindb,active:()=>active,isOp
   setTheme:id=>{if(!cfg)return;sp("ui.theme",id);applyTint();clearTimeout(themeT);shelf("setTheme",id);changed(null)},
   setUi:(k,v)=>{if(!cfg||!/^[A-Za-z]\w{0,40}$/.test(String(k)))return;sp("ui."+k,v);changed(null)},
   
-  _state:()=>({secI,sec:SECTIONS[secI]&&SECTIONS[secI].id,rowI,focus,sub:sub&&(sub.id||sub.kind),query,results:results&&results.length,device,osk:!!(E.osk&&E.osk.classList.contains("on")),edit:edit&&edit.value,row:curRow()&&curRow().label,needRescan,pending,studio:studio&&{v:studio.v,sys:studio.sys}})};
+  _state:()=>({secI,sec:SECTIONS[secI]&&SECTIONS[secI].id,rowI,focus,sub:sub&&(sub.id||sub.kind),query,results:results&&results.length,device,osk:!!(E.osk&&E.osk.classList.contains("on")),edit:edit&&edit.value,row:curRow()&&curRow().label,needRescan,pending,oskLayout:(oskLayoutNow()||{}).id,oskLayouts:oskLayouts().map(l=>l.id),studio:studio&&{v:studio.v,sys:studio.sys}})};
 })();
