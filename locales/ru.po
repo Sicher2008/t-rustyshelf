@@ -9268,3 +9268,21 @@ msgstr "Игры найдены · {name} ещё не найден"
 
 msgid "{name} not found"
 msgstr "{name} не найден"
+
+msgid "1 CPU core"
+msgstr "1 ядро процессора"
+
+msgid "2 CPU cores"
+msgstr "2 ядра процессора"
+
+msgid "3 CPU cores"
+msgstr "3 ядра процессора"
+
+msgid "4 CPU cores"
+msgstr "4 ядра процессора"
+
+msgid "replaced an incomplete manual ({pages} pages{blank})"
+msgstr "заменено неполное руководство ({pages} стр.{blank})"
+
+msgid ", {n} blank"
+msgstr ", пустых: {n}"

@@ -31,6 +31,9 @@ const NEEDED = [
   "archive.org couldn't run that search. Try other words.", 'Type what to look for.',
   'timed out', 'fetch failed', '{name} found', 'Games found · {name} not found yet',
   '{name} not found',
+  // Fix round 1, stage 2: countable performance reasons and the manual-collection log pieces.
+  '1 CPU core', '2 CPU cores', '3 CPU cores', '4 CPU cores',
+  'replaced an incomplete manual ({pages} pages{blank})', ', {n} blank',
 ];
 
 test('ru.po and pt.po carry the exact legacy choice fragments needed by the runtime', () => {
@@ -59,4 +62,17 @@ test('id 10 uses the prepositional Settings form and the status source uses expl
   assert.ok(setup.includes('__bsI18n.t("Games found · {name} not found yet",{name:e})'), 'found-games status must translate explicitly');
   assert.ok(setup.includes('__bsI18n.t("{name} not found",{name:e})'), 'not-found status must translate explicitly');
   assert.ok(setup.includes('__bsI18n.tr(` · ${n} game folder${n===1?"":"s"}`)'), 'folder suffix must still be localized');
+});
+
+test('performance reasons and the manual-collection log line use translatable pieces', () => {
+  const perf = fs.readFileSync(path.join(ROOT, 'renderer', 'perf.js'), 'utf8');
+  assert.ok(perf.includes("why.push(cores + ' CPU core' + (cores === 1 ? '' : 's'))"));
+  assert.equal((perf.match(/why\.push\(cores \+ ' cores'\)/g) || []).length, 0);
+  const manualcoll = fs.readFileSync(path.join(ROOT, 'main', 'manualcoll.js'), 'utf8');
+  assert.ok(manualcoll.includes("require('../shared/i18n')"));
+  assert.ok(manualcoll.includes("i18n.t('replaced an incomplete manual ({pages} pages{blank})'"));
+  assert.ok(manualcoll.includes("i18n.t(', {n} blank', { n: old.junk })"));
+  const ru = exactEntries('ru.po');
+  assert.equal(ru['2 CPU cores'], '2 ядра процессора');
+  assert.equal(ru[', {n} blank'], ', пустых: {n}');
 });

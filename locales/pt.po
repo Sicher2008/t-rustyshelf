@@ -9277,3 +9277,21 @@ msgstr "Jogos encontrados · {name} ainda não encontrado"
 
 msgid "{name} not found"
 msgstr "{name} não encontrado"
+
+msgid "1 CPU core"
+msgstr "1 núcleo da CPU"
+
+msgid "2 CPU cores"
+msgstr "2 núcleos da CPU"
+
+msgid "3 CPU cores"
+msgstr "3 núcleos da CPU"
+
+msgid "4 CPU cores"
+msgstr "4 núcleos da CPU"
+
+msgid "replaced an incomplete manual ({pages} pages{blank})"
+msgstr "substituiu um manual incompleto ({pages} pág.{blank})"
+
+msgid ", {n} blank"
+msgstr ", {n} em branco"
