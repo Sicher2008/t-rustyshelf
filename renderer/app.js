@@ -91,8 +91,9 @@ const save=()=>safe(()=>localStorage.setItem("trustyshelf-ui",JSON.stringify({sy
 // Settings → Shelf → Show game sizes (on unless turned off)
 const showSize=()=>!(cfgInfo&&cfgInfo.config&&cfgInfo.config.ui&&cfgInfo.config.ui.showSize===false);
 function fmtSize(b){if(!b)return"";const u=["B","KB","MB","GB","TB"];let i=0;while(b>=1024&&i<4){b/=1024;i++}return (i>=3?b.toFixed(1):Math.round(b))+" "+u[i]}
-function fmtDate(sec){if(!sec)return"Never";const d=new Date(sec*1000),days=Math.floor((Date.now()-d)/864e5);if(days<1)return"Today";if(days<2)return"Yesterday";if(days<7)return days+" days ago";return d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})}
-const fmtDay=sec=>fmtDate(sec).replace(/^(Today|Yesterday|Never)$/,w=>w.toLowerCase()); // the same, mid-sentence ("played today")
+function uiLocale(){try{const l=window.__bsI18n&&window.__bsI18n.language;return l==="ru"?"ru-RU":l==="pt"?"pt-BR":undefined}catch{return undefined}}
+function fmtDate(sec){if(!sec)return __bsI18n.t("Never");const d=new Date(sec*1000),days=Math.floor((Date.now()-d)/864e5);if(days<1)return __bsI18n.t("Today");if(days<2)return __bsI18n.t("Yesterday");if(days<7)return __bsI18n.tn("{n} day ago","{n} days ago",days,{n:days});return d.toLocaleDateString(uiLocale(),{year:"numeric",month:"short",day:"numeric"})}
+function fmtDay(sec){if(!sec)return __bsI18n.t("never");const d=new Date(sec*1000),days=Math.floor((Date.now()-d)/864e5);if(days<1)return __bsI18n.t("today");if(days<2)return __bsI18n.t("yesterday");return fmtDate(sec)} // the same, mid-sentence ("played today")
 function quote(p){return /\s/.test(p)?`"${p}"`:p}
 function argsPreview(tpl,rom){return (tpl||"").replace(/\{rom\}/g,rom||"")}
 
@@ -541,7 +542,7 @@ function mount(s){
   if(g.installed===false)slot.classList.add("notinst"); // (an Epic game the account owns but isn't installed: greyed, Play offers to install it)
   if(g.romm&&g.romm.cloud)slot.classList.add("cloud"); /* (upstream beta.12) a RomM game not on this device yet: Play downloads it */
   slot.querySelectorAll(".spine-band").forEach(band=>{band.style.background=os.spineBand.bg;band.style.color=os.spineBand.fg;band.textContent=g.kind==="emulator"?"EMU":g.kind==="setup"?"ADD":os.spineBand.label});
-  slot.querySelectorAll(".spine-title").forEach(t=>t.textContent=g.title);
+  slot.querySelectorAll(".spine-title").forEach(t=>{t.setAttribute("data-no-tr","");t.textContent=g.title});
   // (beta.10) Android: the spine's small copy sized like the front's (thumb), not the 1024 px display copy, on every case made
   if(g.art&&g.art.spine){const su=ANDROID?thumb(g.art.spine,bh*OS):g.art.spine;slot.querySelectorAll(".f-left,.f-right").forEach(face=>{const sp=new Image();sp.className="spine-img";sp.alt="";sp.draggable=false;sp.decoding="async";sp.src=su;sp.onerror=()=>sp.remove();face.appendChild(sp)})}
   slot.style.setProperty("--glow",hsl(g.hue,90,62));
@@ -796,10 +797,10 @@ function metaFor(g){
 function updateInfo(){pvBackSchedule();
   bsSelectSoon();
   const g=curGame(),info=$("info");
-  if(!g){const es=emptyShelf();$("gTitle").textContent=filterBy&&filterBy!=="all"?"No games match this filter":"No games here yet";$("gMeta").innerHTML=filterBy&&filterBy!=="all"?`<span>${showPad()?"Hold "+padWord("menu"):"Press G"} to change the filter</span>`:"";
+  if(!g){const es=emptyShelf();$("gTitle").removeAttribute("data-no-tr");$("gTitle").textContent=filterBy&&filterBy!=="all"?"No games match this filter":"No games here yet";$("gMeta").innerHTML=filterBy&&filterBy!=="all"?`<span>${showPad()?"Hold "+padWord("menu"):"Press G"} to change the filter</span>`:"";
     if(es&&!(filterBy&&filterBy!=="all")){const b=document.createElement("button");b.type="button";b.className="empty-set";b.textContent=es.kind==="steam"?`Press ${okWord()} to open Steam settings`:`Press ${okWord()} to open ${es.name} settings and add a games folder`;b.addEventListener("click",()=>play());$("gMeta").appendChild(b)}
     renderHints();return}
-  $("gTitle").textContent=g.title;
+  $("gTitle").setAttribute("data-no-tr","");$("gTitle").textContent=g.title;
   const raw=rawItem(),meta=raw&&raw!==g?["Surprise pick · "+(raw.pick.sh||shelves[raw.pick.shelf]).name,...metaFor(g).slice(0,2),rerollWord()]:metaFor(g);
   const m=$("gMeta");m.innerHTML="";meta.forEach(t=>{const sp=document.createElement("span");sp.textContent=t;m.appendChild(sp)});
   const rise=[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],ro={duration:450,easing:"cubic-bezier(.22,.9,.25,1)"};
@@ -1157,6 +1158,9 @@ function coversReady(ms){
 }
 
 /* ---------- details ---------- */
+function playersText(v,range){const n=+v;if(!v)return "";if(range&&n>1)return __bsI18n.tn("1–{n} player","1–{n} players",n,{n:n});if(n===1)return __bsI18n.t("1 player");return __bsI18n.tn("{n} player","{n} players",Number.isFinite(n)?n:2,{n:v})}
+function pagesLabel(n){return __bsI18n.tn("{n} page","{n} pages",n,{n:n})}
+function pagePosLabel(i,n){return __bsI18n.t("Page {page} of {total}",{page:i,total:n})}
 function infoRows(g){
   const s=shelfFor(g);
   if(g.kind==="emulator")return [["Emulator",s.emulatorName],["Program",s.emulator||"Not set"]];
@@ -1170,13 +1174,13 @@ function infoRows(g){
   if(i.release||i.year)rows.push(["Released",fmtRelease(i.release,i.year)]);
   if(i.dev)rows.push(["Developer",i.dev]);if(i.pub&&i.pub!==i.dev)rows.push(["Publisher",i.pub]);
   if(i.genres)rows.push(["Genre",i.genres.replace(/;/g,", ")]);
-  if(i.players)rows.push(["Players",i.players+(i.coop==="true"?" (co-op)":"")]);
+  if(i.players)rows.push(["Players",playersText(i.players)+(i.coop==="true"?" "+__bsI18n.t("(co-op)"):"")]);
   if(i.esrb)rows.push(["Rating",i.esrb.replace(/ - .*$/,"")]);
   if(i.rating)rows.push(["Community score",i.rating+" / 5"]);
   rows.push(["Region",g.region||"Unknown"],["File",[(g.ext||"").toUpperCase(),showSize()?fmtSize(g.sizeBytes):""].filter(Boolean).join(" · ")+(g.discs&&g.discs.length>1?" · "+g.discs.length+" discs":"")],["Emulator",s.emulatorName]);
   return rows;
 }
-function fmtRelease(r,y){if(r){const d=new Date(r);if(!isNaN(d))return d.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})}return y||""}
+function fmtRelease(r,y){if(r){const d=new Date(r);if(!isNaN(d))return d.toLocaleDateString(uiLocale(),{year:"numeric",month:"long",day:"numeric"})}return y||""}
 function descFor(g){
   const s=cur();
   if((g.kind==="rom"||g.kind==="steam")&&g.info&&g.info.overview)return g.info.overview;
@@ -1192,7 +1196,7 @@ function descFor(g){
 function fillDetails(){
   const g=curGame(),s=shelfFor(g);if(!g)return;
   {const d=$("details"),k=String(g.id!=null?g.id:g.title);if(d.dataset.gid!==k){d.dataset.gid=k;d.scrollTop=0;dMenuClose(true);dTab("overview",true)}} /* (beta.7: another game starts on Overview, its More menu closed) */ // another game starts at its top (moving along the shelf kept the last one's scroll); a refill of the same game keeps your place
-  {const gs=cur().items.filter(isGame),gi=gs.indexOf(rawItem());$("dKicker").textContent=`${s.name}${cur()!==s?" · via "+cur().name:""}${gi>=0?` · ${gi+1} of ${gs.length}`:""}`} /* counts games only, as the shelf header does (not the Shuffle / emulator tiles) */$("dTitle").textContent=g.title;
+  {const gs=cur().items.filter(isGame),gi=gs.indexOf(rawItem());$("dKicker").textContent=`${s.name}${cur()!==s?__bsI18n.t(" · via {name}",{name:cur().name}):""}${gi>=0?__bsI18n.t(" · {i} of {n}",{i:gi+1,n:gs.length}):""}`} /* counts games only, as the shelf header does (not the Shuffle / emulator tiles) */$("dTitle").textContent=g.title;
   // (beta.7) the game's logo (LaunchBox's clear logo) in place of the plain title once it has loaded; the title stays for
   // screen readers and whenever there's no logo
   {const lg=$("dLogo"),head=lg.closest(".d-head"),u=g.kind==="rom"&&!ANDROID&&g.info&&g.info.logo||"";head.classList.remove("has-logo");lg.hidden=true;lg.onload=lg.onerror=null;
@@ -1203,7 +1207,7 @@ function fillDetails(){
   const front=frontUrl(g);$("dCover").src=thumb(front,420);$("dCover").style.aspectRatio=String(stOf(g).ratio||.71);{const hb=$("dHeroBg"),hsrc=(g.art&&(g.art.hero||g.art.front))||front;hb.style.backgroundImage=`url("${thumb(hsrc,g.art&&g.art.hero?768:256)}")`;if(window.bsPlatform&&bsPlatform.os==="android"&&hsrc)tinyBlur(hsrc,d=>{if(d&&curGame()===g&&!hb.closest(".shot"))hb.style.backgroundImage=`url("${d}")`})} /* Android: the 18×24 soft copy the shelf background already uses, so no live 28 px blur filter (android.css) */
   const i=g.info||{},chips=$("dChips");chips.innerHTML="";
   const chip=(t,cls)=>{if(!t)return;const c=document.createElement("span");c.className="chipx"+(cls?" "+cls:"");c.textContent=t;chips.append(c)};
-  if(g.kind==="rom"){chip(i.release?String(i.release).slice(0,4):i.year);chip(i.genres&&i.genres.split(";")[0].trim());chip(i.players?(i.players==="1"?"1 player":`${i.players} players`):null);chip(i.esrb?i.esrb.replace(/ - .*$/,""):null,"esrb");chip(i.rating?`★ ${(+i.rating).toFixed(1)}`:null,"score");chip(i.metacritic?`Metacritic ${i.metacritic}`:null,"score");if(g.compat)chip(`Xenia: ${g.compat}`,/playable|gameplay/i.test(g.compat)?"score":"esrb")}
+  if(g.kind==="rom"){chip(i.release?String(i.release).slice(0,4):i.year);chip(i.genres&&i.genres.split(";")[0].trim());chip(i.players?playersText(i.players):null);chip(i.esrb?i.esrb.replace(/ - .*$/,""):null,"esrb");chip(i.rating?`★ ${(+i.rating).toFixed(1)}`:null,"score");chip(i.metacritic?`Metacritic ${i.metacritic}`:null,"score");if(g.compat)chip(`Xenia: ${g.compat}`,/playable|gameplay/i.test(g.compat)?"score":"esrb")}
   else if(g.kind==="steam"){chip(g.platform&&g.platform!=="pc"?"Standalone executable":PC_SRC[g.source]||"Steam");chip(yearOf(g));chip(genreOf(g));chip(i.metacritic?`Metacritic ${i.metacritic}`:null,"score");chip(g.minutes?`${(g.minutes/60).toFixed(1)} h played`:"Not played yet")}
   else if(g.kind==="app")chip("Streaming app");else if(g.kind==="emulator")chip("Emulator");else if(g.kind==="random")chip("Shuffle");
   // your history with this game (launches / time / last played), kept by (T)rustyShelf
@@ -1227,7 +1231,7 @@ function fillDetails(){
   // what's on file for this game: the box (front, back, spine), the disc / cartridge label, the manual
   {const box=$("dArt"),row=$("dArtRow");row.innerHTML="";const a=g.art||{},show=g.kind==="rom";box.hidden=!show;$("dTabCopy").hidden=!show;
     if(show){const media=s?mediaWord(s.id):"Disc",man=Array.isArray(a.manual)?a.manual.length:0;
-      const items=[["Front cover",!!a.front],["Back cover",!!a.back],["Spine",!!a.spine],[media+" art",!!a.disc],["Manual",man>0,man?`${man} pages`:g.manualMiss?"none found online":""]]; /* (beta.9: manualMiss, the search looked and found none) */
+      const items=[["Front cover",!!a.front],["Back cover",!!a.back],["Spine",!!a.spine],[media+" art",!!a.disc],["Manual",man>0,man?pagesLabel(man):g.manualMiss?"none found online":""]]; /* (beta.9: manualMiss, the search looked and found none) */
       const full=a.front&&a.back&&a.spine;
       items.forEach(([l,ok,extra])=>{const c=document.createElement("span");c.className="d-art-chip"+(ok?" ok":"");c.textContent=(ok?"✓ ":"")+l+(extra?` · ${extra}`:"");row.appendChild(c)});
       const sum=document.createElement("div");sum.className="d-art-sum";sum.textContent=full&&a.disc&&man?`Complete: full box, ${lcWord(media)} and manual`:full?"Full box art"+(a.disc?"":` · no ${lcWord(media)} art`)+(man?"":g.manualMiss?" · no manual found online":" · no manual"):"Missing pictures can be fetched in Settings → Box art & manuals → Download missing art now";row.appendChild(sum)}}
@@ -1254,7 +1258,7 @@ function fillDetails(){
   {const b=$("dChooseManual");if(b){b.hidden=!(g.kind==="rom"&&api.manualStudio&&g.file);b.textContent=hasManual(g)?"Choose manual…":"Find a manual…";b.title=!hasManual(g)&&g.manualMiss?`(T)rustyShelf looked online on ${new Date(g.manualMiss).toLocaleDateString()} and found no manual for this game. Search or add one here.`:""}}
   {const b=$("dGameEmu");if(b){const own=g.kind==="rom"?gameEmu(g):"";b.hidden=!(g.kind==="rom"&&api.gameEmulator);b.textContent=own?(emuLabel(own).length>16?emuLabel(own).slice(0,15)+"…":emuLabel(own)):"Emulator";b.title=own?`Runs in ${own} (just this game). Press to change.`:`Runs in the shelf's ${s.emulatorName||"emulator"}. Press to pick a different build for just this game.`;b.classList.toggle("own",!!own)}}
   {const b1=$("dMoveEarlier"),b2=$("dMoveLater");if(b1&&b2){const ok=cur()&&cur().kind!=="home"&&isGame(g);b1.hidden=!ok;b2.hidden=!ok;}}
-  {const bs=$("dBoxSize");if(bs){const ok=isGame(g);bs.hidden=!ok;if(ok){const sc=(cfgInfo&&cfgInfo.config.ui.gameScale&&cfgInfo.config.ui.gameScale[g.id])||1;bs.textContent=`Box size: ${Math.round(sc*100)}%`}}}
+  {const bs=$("dBoxSize");if(bs){const ok=isGame(g);bs.hidden=!ok;if(ok){const sc=(cfgInfo&&cfgInfo.config.ui.gameScale&&cfgInfo.config.ui.gameScale[g.id])||1;bs.textContent=__bsI18n.t("Box size: {pct}%",{pct:Math.round(sc*100)})}}}
   if(DV2)dvFill(g); // (beta.12) the sections only the Windows Details has: Your play, Status, Favourite, Your copy, the placard
   renderHints(); // Y's prompt follows this game's trailer / achievements row (updateInfo drew the bar before this fill)
   pvSchedule(); // (beta.7) its video preview, after a rest
@@ -2157,7 +2161,7 @@ function rdImage(src,z){if(!src)return Promise.resolve(null);src=rdSrc(src,z);le
 function showSpread(anim){
   const L=$("rdLeft"),R=$("rdRight"),n=rd.pages.length;
   const left=rd.one||rd.i===0?null:rd.pages[rd.i],right=rd.one?rd.pages[rd.i]:rd.i===0?rd.pages[0]:rd.pages[rd.i+1];
-  $("rdCount").textContent=rd.i===0?`Cover · ${n} pages`:rd.one?`Page ${rd.i+1} of ${n}`:`Pages ${rd.i+1}${right?"–"+(rd.i+2):""} of ${n}`;$("ispStep").textContent=$("rdCount").textContent;
+  $("rdCount").textContent=rd.i===0?__bsI18n.t("Cover · {pages}",{pages:pagesLabel(n)}):rd.one?pagePosLabel(rd.i+1,n):right?__bsI18n.t("Pages {from}–{to} of {total}",{from:rd.i+1,to:rd.i+2,total:n}):pagePosLabel(rd.i+1,n);$("ispStep").textContent=$("rdCount").textContent;
   $("rdBook").classList.toggle("one",!!rd.one);
   // show at once (the browser keeps the old picture until the new one is ready); pre-warm the neighbours in the background
   // (beta.12) zoomed: the page drawn from a bigger copy once it has decoded, so small print stays sharp
@@ -3002,7 +3006,7 @@ function qsRows(){const ui=qsUi(),r=qsAch(),g=qsGame(),out=[];
   /* (beta.14) Look & sound: every theme four to a row (Windows: whether they keep moving while you scroll), then every
      sound and the music; LB / RB step the theme from anywhere in the menu */
   out.push({id:"cust",icon:QS_I.brush,lbl:"Look & sound",val:()=>`${qsName(QM_THEMES,qsThemeNow())} · ${qsSndNow(ui)==="off"?"Sounds off":qsName(QM_SOUNDS,qsSndNow(ui))}`,lines:()=>[
-    {k:"theme",l:"Theme · "+(showPad()?`${padWord("L1")} / ${padWord("R1")}`:"PgUp / PgDn")+" to change",sw:1,cls:"g4",opts:qsThemeTiles(),cur:qsThemeNow()},
+    {k:"theme",l:__bsI18n.t("Theme · {keys} to change",{keys:showPad()?`${padWord("L1")} / ${padWord("R1")}`:"PgUp / PgDn"}),sw:1,cls:"g4",opts:qsThemeTiles(),cur:qsThemeNow()},
     {k:"fxkeep",l:"Moving themes while you scroll",opts:[["on","Keep moving"],["off","Pause"]],cur:fxKeepOn()?"on":"off"},
     {k:"snd",l:"Sound",opts:QM_SOUNDS,cur:qsSndNow(ui)},
     ...(qsSndNow(ui)==="melody"&&window.Sound&&Sound.song?[{k:"song",l:"Song",opts:[["next",`${(Sound.song()||{}).name||"This song"} · Next ›`]]}]:[]),
@@ -3043,8 +3047,8 @@ function qsAndroidOrder(out,ui){const by=id=>out.find(x=>x.id===id),cust=by("cus
   out.length=0;out.push(...rows)}
 function qsRenderGame(){const box=qsEl.querySelector(".qm-game"),g=qsGame();box.hidden=!g;if(!g){box.innerHTML="";return}
   const h=HIST[g.id],sh=shelfFor(g)||{},cov=frontUrl(g),fav=isFav(g);
-  const meta=[h&&h.ms?fmtPlay(h.ms)+" played":"",h&&h.last?"last played "+fmtDay(h.last/1000):"Not played yet"].filter(Boolean).join(" · ");
-  box.innerHTML=`<div class="qm-gtop">${cov?`<img class="qm-cov" alt="" src="${qsEsc(thumb(cov,256))}">`:'<div class="qm-cov"></div>'}<div class="qm-gtx"><div class="qm-kick">${qsEsc(sh.name||"")}</div><div class="qm-gt">${qsEsc(g.title)}</div><div class="qm-gm">${qsEsc(meta)}</div></div></div>`}
+  const meta=[h&&h.ms?__bsI18n.t("{time} played",{time:fmtPlay(h.ms)}):"",h&&h.last?__bsI18n.t("last played {date}",{date:fmtDay(h.last/1000)}):__bsI18n.t("Not played yet")].filter(Boolean).join(" · ");
+  box.innerHTML=`<div class="qm-gtop">${cov?`<img class="qm-cov" alt="" src="${qsEsc(thumb(cov,256))}">`:'<div class="qm-cov"></div>'}<div class="qm-gtx"><div class="qm-kick">${qsEsc(sh.name||"")}</div><div class="qm-gt" data-no-tr>${qsEsc(g.title)}</div><div class="qm-gm">${qsEsc(meta)}</div></div></div>`}
 function qsRender(){const L=qsEl.querySelector(".qm-list");[...L.children].forEach(e=>{if(!e.classList.contains("qm-hl"))e.remove()});qm.rows=[];qsRenderGame();const g=qsGame();
   qsRows().forEach(r=>{
     if(r.sep){L.appendChild(Object.assign(document.createElement("div"),{className:"qm-sep"}));return}
@@ -3249,7 +3253,7 @@ function addLines(g){const ui=cfgInfo.config.ui,gid=String(g.id),fav=isFav(g),ow
   const shOn=T.filter(([id])=>(own&&own.id===id)||(Array.isArray(M[id])&&M[id].map(String).includes(gid))).map(([id])=>"sh:"+id);
   return [{k:"addto",l:"Favourites",opts:[["fav",fav?"✓ Favourites":"♡ Favourites"]],cur:fav?["fav"]:[]},
     {k:"addto",l:"My shelves",opts:[...cols.map(c=>["col:"+c.id,tk(colOn.includes("col:"+c.id),String(c.name||"Shelf"))]),["colnew","+ New shelf…"]],cur:colOn},
-    {k:"addto",l:"Console shelves · it stays on its own too",opts:T.map(([id,n])=>["sh:"+id,tk(shOn.includes("sh:"+id),own&&own.id===id?n+" · its own":n)]),cur:shOn}]}
+    {k:"addto",l:"Console shelves · it stays on its own too",opts:T.map(([id,n])=>["sh:"+id,tk(shOn.includes("sh:"+id),own&&own.id===id?__bsI18n.t("{name} · its own",{name:n}):n)]),cur:shOn}]}
 let addBusy=false;
 async function addPick(g,v){if(!addCan(g)||addBusy||!v)return;const ui=cfgInfo.config.ui,gid=String(g.id);
   if(v==="fav"){await toggleFav();qsSoft();return}
@@ -3390,7 +3394,7 @@ function reveal(tile,tileG,pk,on){
   const g=on?pk.game:tileG,sh=on?(pk.sh||shelves[pk.shelf]):cur(),style=STYLE[sh.id]||STYLE.media;
   tileG.revealed=on;
   tile.img.src=on?coverOf(sh,g):tileG.art.front;
-  tile.el.querySelectorAll(".spine-title").forEach(t=>t.textContent=g.title);
+  tile.el.querySelectorAll(".spine-title").forEach(t=>{t.setAttribute("data-no-tr","");t.textContent=g.title});
   tile.el.querySelectorAll(".spine-band").forEach(b=>{b.style.background=style.spineBand.bg;b.style.color=style.spineBand.fg;b.textContent=style.spineBand.label});
   tile.el.querySelectorAll(".spine-img").forEach(x=>x.remove());
   if(on&&g.art&&g.art.spine)tile.el.querySelectorAll(".f-left,.f-right").forEach(face=>{const sp=new Image();sp.className="spine-img";sp.alt="";sp.draggable=false;sp.src=g.art.spine;sp.onerror=()=>sp.remove();face.appendChild(sp)});
@@ -3642,7 +3646,7 @@ function rdrEl(){let el=document.getElementById("libReader");if(!el){el=document
   document.body.appendChild(el)}return el}
 const rdrSpread=s=>!rdr.dual?[s,-1]:s===0?[-1,0]:[2*s-1,2*s<rdr.n?2*s:-1];
 const rdrCount=()=>!rdr.dual?rdr.n:1+Math.ceil(Math.max(0,rdr.n-1)/2);
-function rdrLabel(){const [L,R]=rdrSpread(rdr.s);if(!rdr.dual)return `Page ${rdr.s+1} of ${rdr.n}`;return L<0?`Cover · ${rdr.n} pages`:R<0?`Page ${L+1} of ${rdr.n}`:`Pages ${L+1}–${R+1} of ${rdr.n}`}
+function rdrLabel(){const [L,R]=rdrSpread(rdr.s);if(!rdr.dual)return pagePosLabel(rdr.s+1,rdr.n);return L<0?__bsI18n.t("Cover · {pages}",{pages:pagesLabel(rdr.n)}):R<0?pagePosLabel(L+1,rdr.n):__bsI18n.t("Pages {from}–{to} of {total}",{from:L+1,to:R+1,total:rdr.n})}
 async function libOpen(d,insert){
   if(d&&d.kind==="movie"&&!insert){museumWatch(d);return}
   if(rdr.open)return;const el=rdrEl();rdr.open=true;rdr.item=d;rdr.s=0;rdr.zoom=1;rdr.px=rdr.py=0;rdr.n=0;rdr.cache.clear();const gen=++rdr.gen;
@@ -5000,7 +5004,7 @@ function gpuBack(){clearTimeout(gpuT);gpuT=0;if(mode!=="browse"||(window.BS_BUSY
 if(api&&api.onGpuBack)api.onGpuBack(()=>{gpuTries=0;clearTimeout(gpuT);gpuT=setTimeout(gpuBack,300)});
 $("dAchBtn").addEventListener("click",()=>achAct());
 let HIST={},shotSel=0;
-function fmtPlay(ms){const m=Math.round((ms||0)/60000);if(m<1)return "under a minute";if(m<60)return m+" min";const h=Math.floor(m/60);return h+" h"+(m%60?" "+(m%60)+" min":"")} // no trailing space on whole hours ("2 h played")
+function fmtPlay(ms){const m=Math.round((ms||0)/60000);if(m<1)return __bsI18n.t("under a minute");if(m<60)return __bsI18n.t("{n} min",{n:m});const h=Math.floor(m/60);return m%60?__bsI18n.t("{h} h {m} min",{h:h,m:m%60}):__bsI18n.t("{n} h",{n:h})} // no trailing space on whole hours ("2 h played")
 // Restore settings / Clear play history (main process): Home, recent sorts, plaques and Details read the new history
 if(api&&api.onHistoryChanged)api.onHistoryChanged(()=>loadHistory());
 // the page is zoomed up on screens taller than 1080 (main.js applyScale); the 3D views keep full sharpness with it
@@ -5332,7 +5336,7 @@ function paintInstBtn(g){const b=$("dInstall");if(!b)return;b.hidden=!instOk(g);
 // a mod named after its serial): Settings' Art match page searches the box art databases by name; the pick is kept with the game
 const artMatchOk=g=>!!(g&&g.kind==="rom"&&api.artMatchSearch&&api.artMatchSet&&window.Setup&&Setup.open);
 const gameArtName=g=>{const o=g&&cfgInfo&&cfgInfo.config.games&&cfgInfo.config.games[g.id];return (o&&o.artName)||""};
-function paintArtMatchBtn(g){const b=$("dArtMatch");if(!b)return;b.hidden=!artMatchOk(g);if(b.hidden)return;const n=gameArtName(g);b.textContent="Art match: "+(n?(n.length>28?n.slice(0,27)+"…":n):"automatic")}
+function paintArtMatchBtn(g){const b=$("dArtMatch");if(!b)return;b.hidden=!artMatchOk(g);if(b.hidden)return;const n=gameArtName(g);b.textContent=__bsI18n.t("Art match: {name}",{name:n?(n.length>28?n.slice(0,27)+"…":n):__bsI18n.t("automatic")})}
 (function(){const c=$("dActEnd");if(!c||$("dArtMatch"))return;const b=document.createElement("button");b.className="btn";b.type="button";b.id="dArtMatch";b.hidden=true;b.title="Which game this one's box art is looked up under: automatic (its own name), or a game you pick by name (for ROM hacks, translations and mods)";
   b.addEventListener("click",()=>{const g=curGame();if(!artMatchOk(g))return;const n=gameArtName(g);play_("panel");Setup.open({page:"artmatch",id:g.id,title:g.title,term:n||g.title,current:n})});
   c.before(b)})();
@@ -5466,7 +5470,7 @@ function dvFavPaint(){const b=$("dFav"),g=curGame();if(!b)return;const ok=!!g&&i
   b.setAttribute("aria-label",on?"Remove from favorites":"Add to favorites");b.title=on?"In your favorites (H takes it out)":"Add to your favorites (H)"}
 // the Status chip: Not started (nothing set), Playing, Finished, Abandoned; pressed, it steps on to the next one
 function dvStatusPaint(g){const b=$("dvStatus");if(!b)return;const e=DV_STATUS.find(x=>x[0]===statusOf(g))||DV_STATUS[0];b.dataset.v=e[0];b.firstChild.textContent=e[1];
-  b.setAttribute("aria-label",`Status: ${e[1]}. Press for the next one`);b.title=`Status: ${e[1]} (press for the next one)`}
+  const st=__bsI18n.tr(e[1]);b.setAttribute("aria-label",__bsI18n.t("Status: {status}. Press for the next one",{status:st}));b.title=__bsI18n.t("Status: {status} (press for the next one)",{status:st})}
 function dvCycleStatus(g){if(!g||!isGame(g)||mode!=="details")return;const i=Math.max(0,DV_STATUS.findIndex(x=>x[0]===(statusOf(g)||"notstarted"))),nx=DV_STATUS[(i+1)%DV_STATUS.length][0];dvSetStatus(g,nx==="notstarted"?"":nx)}
 // Status, saved per game in the settings (main: game:status); "" clears it (Not started)
 async function dvSetStatus(g,v){if(!g||!isGame(g)||!api.gameStatus)return;v=v||"";const c=cfgInfo&&cfgInfo.config;
@@ -5480,10 +5484,10 @@ const dvAgo=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<1?"today":d<2?
 // Media: the box, spine, disc and manual as they are on file (decoded first, only while Media shows)
 function dvArt(g){if(!g||g.kind!=="rom")return;const a=g.art||{},s=shelfFor(g),st=stOf(g),man=Array.isArray(a.manual)?a.manual:[],same=dv.gid===String(g.id);dv.gid=String(g.id);
   const no="No scan yet",O={front:[!!a.front,a.front?"On file":no,frontUrl(g)],back:[!!a.back,a.back?"On file":no,a.back],spine:[!!a.spine,a.spine?"On file":no,a.spine],
-    disc:[!!a.disc,a.disc?"On file":no,a.disc],manual:[man.length>0,man.length?`${man.length} pages`:g.manualMiss?"None found online":"Not yet",man[0]]};
+    disc:[!!a.disc,a.disc?"On file":no,a.disc],manual:[man.length>0,man.length?pagesLabel(man.length):g.manualMiss?"None found online":"Not yet",man[0]]};
   for(const k of Object.keys(O)){const [ok,txt,u]=O[k],o=dv.obj[k],pic=o.querySelector(".dv-art i"),sm=o.querySelector("small");
     o.classList.toggle("miss",!ok);sm.textContent=txt;sm.classList.toggle("ok",ok);if(k==="disc")o.querySelector("b").textContent=s?mediaWord(s.id):"Disc";
-    if(k==="spine"){const sb=st.spineBand||{};pic.style.setProperty("--sb",sb.bg||"#2c2c35");pic.style.setProperty("--sf",sb.fg||"#c3c3cf");pic.textContent=a.spine?"":g.title}
+    if(k==="spine"){const sb=st.spineBand||{};pic.style.setProperty("--sb",sb.bg||"#2c2c35");pic.style.setProperty("--sf",sb.fg||"#c3c3cf");pic.textContent=a.spine?"":g.title;pic.setAttribute("data-no-tr","")}
     const want=typeof u==="string"&&u?thumb(u,k==="spine"||k==="disc"?160:220):"";if(!same)pic.style.backgroundImage="";pic.dataset.want=want;
     dvPic(want,x=>{if(pic.dataset.want===x)pic.style.backgroundImage=x?dvUrl(x):""})}
   const ba=$("dBoxArt");$("dvArtBtn").hidden=!ba||ba.hidden}
@@ -5491,10 +5495,10 @@ function dvArt(g){if(!g||g.kind!=="rom")return;const a=g.art||{},s=shelfFor(g),s
 function dvCopy(g){const R=dv.crow,a=g.art||{},s=shelfFor(g)||{},man=Array.isArray(a.manual)?a.manual:[];
   const set=(k,v,ok)=>{const r=R[k];r.hidden=!v;const t=r.querySelector(".t");t.textContent=v||"";t.classList.toggle("ok",!!ok)};
   const btn=(k,show,label)=>{const b=$("dvC-"+k);if(!b)return;b.hidden=!show;if(label)b.textContent=label};
-  const fn=String(g.file||"").split(/[\\/]/).pop();set("file",fn);
+  const fn=String(g.file||"").split(/[\\/]/).pop();set("file",fn);{const ft=R.file&&R.file.querySelector(".t");if(ft)ft.setAttribute("data-no-tr","")}
   set("size",[fmtSize(g.sizeBytes),g.discs&&g.discs.length>1?g.discs.length+" discs":""].filter(Boolean).join(" · "));
   const rev=(fn.match(/\((Rev[ ._-]?[\w.]+|v\d[\w.]*)\)/i)||[])[1]||"";set("ver",[g.region,rev.replace(/^rev[ ._-]?/i,"Rev ")].filter(Boolean).join(" · "));
-  const own=gameEmu(g),ge=$("dGameEmu");set("emu",own?emuLabel(own):`${s.emulatorName||"Emulator"}, the shelf's`);btn("emu",!!ge&&!ge.hidden);
+  const own=gameEmu(g),ge=$("dGameEmu");set("emu",own?emuLabel(own):__bsI18n.t("{name}, the shelf's",{name:s.emulatorName||__bsI18n.t("Emulator")}));btn("emu",!!ge&&!ge.hidden);
   const cm=$("dChooseManual");set("man",man.length?`${man.length} pages`:g.manualMiss?"None found online":"Not found yet",man.length>0);btn("man",man.length>0||(!!cm&&!cm.hidden),man.length?"Open":"Find");
   const parts=[a.front&&"front",a.back&&"back",a.spine&&"spine",a.disc&&lcWord(s.id?mediaWord(s.id):"Disc")].filter(Boolean),w=parts.length>1?parts.slice(0,-1).join(", ")+" and "+parts[parts.length-1]:parts[0]||"";
   set("art",w?w[0].toUpperCase()+w.slice(1):"No scan yet",parts.length===4);const ba=$("dBoxArt");btn("art",!!ba&&!ba.hidden);
@@ -5540,20 +5544,20 @@ function dvFill(g){const d=$("details");if(!d.classList.contains("dv2")||!g)retu
   const pu=post?thumb(post,512):"";if(dv.poster!==pu){dv.poster=pu;$("dMediaIn").style.backgroundImage="";dvPic(pu,u=>{if(dv.poster===u)$("dMediaIn").style.backgroundImage=u?dvUrl(u):""})}
   $("dvVid").classList.toggle("dv-empty",!pu);$("dvNone").textContent=$("dTrailer").hidden?"No trailer or screenshots yet":"Trailer";$("dvVid").hidden=!game;
   // the header: where you are, one line of facts (only the ones it has), the chips
-  $("dKicker").textContent=`${s.name||"(T)rustyShelf"}  ›  Details`;
-  const h=HIST[g.id]||{},ms=h.ms||(g.kind==="steam"&&g.minutes?g.minutes*60000:0),np=+i.players,pl=i.players?(np>1?`1–${np} players`:np===1?"1 player":`${i.players} players`):"";
-  {const F=game?[yearOf(g),i.dev,genreOf(g),rom?pl:"",ms?fmtPlay(ms)+" played":""].filter(Boolean):[],fe=$("dvFacts");fe.textContent="";
+  $("dKicker").textContent=`${s.name||"(T)rustyShelf"}  ›  ${__bsI18n.t("Details")}`;
+  const h=HIST[g.id]||{},ms=h.ms||(g.kind==="steam"&&g.minutes?g.minutes*60000:0),pl=i.players?playersText(i.players,true):"";
+  {const F=game?[yearOf(g),i.dev,genreOf(g),rom?pl:"",ms?__bsI18n.t("{time} played",{time:fmtPlay(ms)}):""].filter(Boolean):[],fe=$("dvFacts");fe.textContent="";
     F.forEach((t,k)=>{if(k){const x=dvMk("i");x.textContent="·";x.setAttribute("aria-hidden","true");fe.append(x)}const e=dvMk("span");e.textContent=String(t);fe.append(e)});fe.hidden=!F.length}
   if(game){const ch=$("dChips");ch.textContent="";const chip=(t,cls)=>{if(!t)return;const c=dvMk("span","chipx"+(cls?" "+cls:""));c.textContent=t;ch.append(c)};
     ch.append(dv.st);if(g.kind==="steam")chip(PC_SRC[g.source]||"Steam");
-    chip([rom&&i.rating?`★ ${(+i.rating).toFixed(1)}`:"",i.metacritic?`Critics ${i.metacritic}`:""].filter(Boolean).join(" · "),"score");
+    chip([rom&&i.rating?`★ ${(+i.rating).toFixed(1)}`:"",i.metacritic?__bsI18n.t("Critics {score}",{score:i.metacritic}):""].filter(Boolean).join(" · "),"score");
     if(rom)ch.append(dv.achChip);
-    const age=rom&&i.esrb?String(i.esrb).replace(/ - .*$/,"").trim():"";chip(age?(age.length<=4?"Rated "+age:age):"","esrb");
+    const age=rom&&i.esrb?String(i.esrb).replace(/ - .*$/,"").trim():"";chip(age?(age.length<=4?__bsI18n.t("Rated {rating}",{rating:age}):age):"","esrb");
     if(rom&&g.compat)chip(`Xenia: ${g.compat}`,/playable|gameplay/i.test(g.compat)?"score":"")} /* (other tiles keep fillDetails' own chips) */
   // Overview's facts, Playnite-style: a row per fact the game has (a PC game keeps fillDetails' list)
   if(rom){const grid=$("dGrid");grid.textContent="";
     [["Developer",i.dev],["Publisher",i.pub&&i.pub!==i.dev?i.pub:""],["Released",i.release||i.year?fmtRelease(i.release,i.year):""],["Genre",i.genres?String(i.genres).replace(/;/g,", "):""],["Series",i.series],
-      ["Players",pl?pl+(i.coop==="true"?", co-op":""):""],["Region",g.region],["Last played",h.last?fmtDate(h.last/1000):""],["Time played",ms?fmtPlay(ms):""],["Launches",h.count?String(h.count):""],["How long to beat",i.hltb]]
+      ["Players",pl?pl+(i.coop==="true"?__bsI18n.t(", co-op"):""):""],["Region",g.region],["Last played",h.last?fmtDate(h.last/1000):""],["Time played",ms?fmtPlay(ms):""],["Launches",h.count?String(h.count):""],["How long to beat",i.hltb]]
       .forEach(([k,v])=>{if(v==null||String(v).trim()==="")return;const r=dvMk("div"),dt=dvMk("dt"),dd=dvMk("dd");dt.textContent=k;dd.textContent=String(v);dd.title=String(v);r.append(dt,dd);grid.append(r)});
     const si=$("dSecInfo");if(si)si.hidden=!grid.childElementCount}
   // More's pills say what they do (fillDetails names some of them for the Thor's own Details)

@@ -125,7 +125,7 @@
 
   function fill(out, m) {
     if (core && typeof core.formatLegacyTemplate === 'function') {
-      return core.formatLegacyTemplate(out, m, tr, function (forms, n) {
+      return core.formatLegacyTemplate(out, m, trGroup, function (forms, n) {
         return engine && typeof engine.pickPlural === 'function' ? engine.pickPlural(forms, n) : forms[forms.length - 1];
       });
     }
@@ -146,7 +146,7 @@
           var one = v === p.a ? 0 : v === p.b ? 1 : (v === '' || v === '1' ? 0 : 1);
           s += p.o[one];
         }
-      } else s += tr(v);
+      } else s += trGroup(v);
     }
     return s;
   }
@@ -174,7 +174,7 @@
     if (!text || typeof text !== 'string' || !hasDictionary) return text;
     var key = normalizeKey(text);
     if (!key || !/[A-Za-z]/.test(key)) return text;
-    if (protectedTexts.has(key) || done.has(key)) return text;
+    if (done.has(key)) return text;
     var hit = exactMemo.get(key);
     if (hit === undefined) {
       hit = exact.get(key);
@@ -189,13 +189,23 @@
     return lead + hit + tail;
   }
 
+  // Translates a captured template group: game titles stay untouched even when a legacy
+  // template's wildcard captures one (exact PO lookups for UI labels are handled in tr()).
+  function trGroup(text) {
+    if (!text || typeof text !== 'string' || !hasDictionary) return text;
+    var key = normalizeKey(text);
+    if (!key || !/[A-Za-z]/.test(key) || protectedTexts.has(key)) return text;
+    return tr(text);
+  }
+
   function tr(text) {
     if (!text || typeof text !== 'string' || !hasDictionary) return text;
     var key = normalizeKey(text);
-    if (!key || !/[A-Za-z]/.test(key) || protectedTexts.has(key) || done.has(key)) return text;
+    if (!key || !/[A-Za-z]/.test(key) || done.has(key)) return text;
     var hit = memo.get(key);
     if (hit === undefined) {
       hit = exact.get(key);
+      if (hit === undefined && protectedTexts.has(key)) hit = null;
       if (hit === undefined) {
         var best = null, bestLen = -1;
         for (var i = 0; i < tpls.length; i++) {
@@ -377,13 +387,13 @@
       var C = CanvasRenderingContext2D.prototype;
       ['fillText', 'strokeText', 'measureText'].forEach(function (f) {
         var orig = C[f];
-        C[f] = function (text) { if (typeof text === 'string') arguments[0] = tr(text); return orig.apply(this, arguments); };
+        C[f] = function (text) { if (typeof text === 'string' && !protectedTexts.has(normalizeKey(text))) arguments[0] = tr(text); return orig.apply(this, arguments); };
       });
       if (window.OffscreenCanvasRenderingContext2D) {
         var O = OffscreenCanvasRenderingContext2D.prototype;
         ['fillText', 'strokeText', 'measureText'].forEach(function (f) {
           var orig = O[f];
-          O[f] = function (text) { if (typeof text === 'string') arguments[0] = tr(text); return orig.apply(this, arguments); };
+          O[f] = function (text) { if (typeof text === 'string' && !protectedTexts.has(normalizeKey(text))) arguments[0] = tr(text); return orig.apply(this, arguments); };
         });
       }
     } catch (e) { /* no canvas */ }

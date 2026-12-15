@@ -1150,7 +1150,7 @@ async function mgStart(){
 let secMemo=null;const secDrop=()=>{secMemo=null};
 function sec(){if(secMemo)return secMemo;secMemo=secBuild();Promise.resolve().then(secDrop);return secMemo}
 function secBuild(){
-  if(results)return {g:"Search",id:"search",name:query?`Results for “${query}”`:"Search",lead:query?`${resultTotal>results.length?`Showing ${results.length} of ${resultTotal}`:`${__bsI18n.tn("{n} setting found", "{n} settings found", results.length, {n: results.length})}`}. ${word("A","Enter","Click")} opens one on its own page.`:"Type a word, like “shadows”, “volume” or “overscan”.",rows:results};
+  if(results)return {g:"Search",id:"search",name:query?`Results for “${query}”`:"Search",lead:query?`${resultTotal>results.length?`Showing ${results.length} of ${resultTotal}`:`${__bsI18n.tn("{n} setting found", "{n} settings found", results.length, {n: results.length})}`}. ${__bsI18n.t("{word} opens one on its own page.", { word: word("A","Enter","Click") })}`:"Type a word, like “shadows”, “volume” or “overscan”.",rows:results};
   if(sub)return subPage(sub);
   return expand(SECTIONS[secI])}
 function subPage(s){if(s.kind==="cpage"){const P=cpOf(s.id),o=SECTIONS[secI]||{};return {g:o.g,id:o.id,ic:o.ic,name:P?P.title:"",lead:P&&P.lead||"",rows:[]}}if(s.kind==="console")return consolePage(s.id);if(s.kind==="conadv")return conAdvPage(s.id);if(s.kind==="svc")return svcPage(s.id);
@@ -1158,7 +1158,7 @@ function subPage(s){if(s.kind==="cpage"){const P=cpOf(s.id),o=SECTIONS[secI]||{}
 // a sub-page's own name, and where B goes from it (the hint and the crumb name it): the page it was opened from
 function subName(s){const c=()=>(consoleList().find(x=>x.id===s.id)||{name:s.id}).name;if(s.kind==="cpage")return (cpOf(s.id)||{}).title||"";return s.kind==="console"?c():s.kind==="conadv"?"Emulator & advanced":s.kind==="svc"?SVC_N[s.id]||s.id:s.kind==="more"?(MORE[s.id]||{}).name||"":"Console order"}
 function subUpName(s){if(!s)return "";if(artAcct&&s===artAcct.page)return "Art Studio";if(s.up)return subName(s.up);if(s.kind==="console"||s.kind==="conadv")return RG_SUB?"Library":"Consoles"; /* (beta.14: the tab is Library on Windows / Linux) */if(s.kind==="svc")return "Accounts";if(s.kind==="order")return "Shelf";return (SECTIONS[secI]||{}).name||""}
-function crumbOf(s){const L=[];let x=s;for(;x.up;x=x.up)L.unshift(subName(x.up));L.unshift(x.kind==="svc"?"Accounts & services":subUpName(x));L.push(subName(s));return L.join("  ›  ")}
+function crumbOf(s){const L=[];let x=s;for(;x.up;x=x.up)L.unshift(subName(x.up));L.unshift(x.kind==="svc"?"Accounts & services":subUpName(x));L.push(subName(s));return L.map(part=>__bsI18n.tr(part)).join("  ›  ")}
 function expand(s){const rows=[];s.rows.forEach(r=>{if(r.t==="dyn")rows.push(...r.fn());else rows.push(r)});if(s.extra)rows.push(...s.extra());return {...s,rows}}
 const rowsOf=s=>s.rows.filter(r=>r.t!=="head"&&shown(r));
 const curRow=()=>focus==="page"||focus==="edit"||(focus==="osk"&&edit)?rowsOf(sec())[rowI]:null;
@@ -2348,7 +2348,7 @@ function gamesBuild(st){const c=conOf(st.sys),e=sGames[st.sys],T=gTop(st),mw=MED
   sEls.hl=document.createElement("div");sEls.hl.className="bsa-thl";sEls.hl.style.cssText=`width:${gg.tw}px;height:${gg.th}px`;sEls.grid.prepend(sEls.hl)}
 function tileHtml(g,gg){const fz=isFrozen(g);
   // a locked game: the padlock on its cover and every chip in the lock colour (a missing part stays missing, locked too)
-  return `<div class="in${fz?" fz":""}"><div class="cv" style="height:${gg.cvH}px"></div>${fz?`<div class="lock" title="Locked">${LOCK_SVG}</div>`:""}<div class="t">${esc(g.title)}</div><div class="slots">${PARTS.map(p=>{const cls=slCls(g,p);return `<span class="sl ${cls}">${partIcon(p,studio&&studio.sys)}<b>${SL_MARK[cls]||"✓"}</b></span>`}).join("")}</div></div>`}
+  return `<div class="in${fz?" fz":""}"><div class="cv" style="height:${gg.cvH}px"></div>${fz?`<div class="lock" title="Locked">${LOCK_SVG}</div>`:""}<div class="t" data-no-tr>${esc(g.title)}</div><div class="slots">${PARTS.map(p=>{const cls=slCls(g,p);return `<span class="sl ${cls}">${partIcon(p,studio&&studio.sys)}<b>${SL_MARK[cls]||"✓"}</b></span>`}).join("")}</div></div>`}
 function slCls(g,p){const have=g.art&&g.art[p],fz=isFrozen(g);return !have?(fz?"miss lk":"miss"):fz||lockOf(g,p)?"lk":g.low&&g.low[p]?"lo":""}
 // the strip under the grid: the highlighted game's full name and each part in words
 function giPaint(st,g){const el=sEls.gi;if(!el)return;const mw=MEDIA_WORD(st.sys);
@@ -2717,7 +2717,7 @@ function pickUpdate(st){const g=gameOf(st.sys,st.file),c=sCands[ck(st.sys,st.fil
     const lk=lockOf(g,st.part),best=!st.pcGame&&!fltOn()&&st.view!=="sets"&&L.length>1&&L[0]&&!L[0].act&&!L[0].inUse?L[0]:null;sEls.cards.forEach(d=>{const x=d._x,u=d.querySelector(".use"),t=x.inUse?(lk&&lk.look==="exact"&&lk.key===x.key?"In use · your pick":"In use"):x===best?"Best match":"";if(u.textContent!==t){u.textContent=t;u.classList.toggle("on",!!t);u.classList.toggle("best",x===best&&!x.inUse)}})}
   pickPreview()}
 const hue=s=>[...String(s||"")].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360;
-const spinePh=g=>`<div class="bsa-ph spine" style="background:hsl(${hue(g.title)},38%,22%)"><span>${esc(g.title)}</span></div>`;
+const spinePh=g=>`<div class="bsa-ph spine" style="background:hsl(${hue(g.title)},38%,22%)"><span data-no-tr>${esc(g.title)}</span></div>`;
 // the neighbours strip: up to three games before this one and two after, as they stand on the shelf; this game's spine
 // shows the version under the cursor while you're choosing a spine
 function nbPaint(st,x){const P=sEls.P;if(!P||!P.nb)return;const e=sGames[st.sys],L=e&&e.list||[],f=String(st.file).toLowerCase(),k=L.findIndex(g=>String(g.file).toLowerCase()===f);
@@ -3016,7 +3016,7 @@ function mgBuild(st){const e=mGames[st.sys];
   const gg=gGeo();sEls.grid.style.height=Math.ceil(L.length/gg.cols)*gg.rowH+"px";if(st.i>=L.length)st.i=L.length-1;if(!st.zone)st.zone="grid";
   sEls.hl=document.createElement("div");sEls.hl.className="bsa-thl";sEls.hl.style.cssText=`width:${gg.tw}px;height:${gg.th}px`;sEls.grid.prepend(sEls.hl)}
 function mgTileHtml(g,gg){const s=M_ST[g.status]||M_ST.have;
-  return `<div class="in${g.locked?" fz":""}"><div class="cv" style="height:${gg.cvH}px"></div>${g.locked?`<div class="lock" title="Locked">${LOCK_SVG}</div>`:""}<div class="t">${esc(g.title)}</div><div class="slots"><span class="sl ${s[0]}">${s[1]}${g.pages&&g.status!=="missing"?` · ${g.pages} p`:""}</span>${g.locked?'<span class="sl lk">Locked</span>':""}</div></div>`}
+  return `<div class="in${g.locked?" fz":""}"><div class="cv" style="height:${gg.cvH}px"></div>${g.locked?`<div class="lock" title="Locked">${LOCK_SVG}</div>`:""}<div class="t" data-no-tr>${esc(g.title)}</div><div class="slots"><span class="sl ${s[0]}">${s[1]}${g.pages&&g.status!=="missing"?` · ${g.pages} p`:""}</span>${g.locked?'<span class="sl lk">Locked</span>':""}</div></div>`}
 function mgTileFill(d,g,gg){const h=mgTileHtml(g,gg),u=g.page||g.cover;if(d._h===h&&d._u===u)return;if(d._h!==h){d._h=h;d.innerHTML=h}d._u=u;slot(d.querySelector(".cv"),u,phTitle(g.title))}
 function mgRow(st,L,gg,r){for(let i=r*gg.cols;i<Math.min(L.length,(r+1)*gg.cols);i++){if(sEls.tiles.has(i))continue;const g=L[i],d=document.createElement("div");d.className="bsa-tile"+(i===sEls.selI?" sel":"");d.style.width=gg.tw+"px";d.style.transform=`translate(${(i%gg.cols)*(gg.tw+gg.gap)}px,${r*gg.rowH}px)`;
     mgTileFill(d,g,gg);d.onmouseenter=()=>{if(device==="mouse"&&!(studio.zone==="grid"&&studio.i===i)){studio.zone="grid";studio.i=i;render()}};d.onclick=()=>{studio.zone="grid";studio.i=i;mgInput("a")};
@@ -3337,7 +3337,7 @@ const sameRow=(a,b)=>a===b||!!(a&&b&&a.path&&a.t===b.t&&a.path===b.path);
 function renderPage(){
   const s=sec(),pageKey=(results?"r":secI)+"|"+(sub?sub.kind+(sub.id||""):""),shownRows=s.rows.filter(shown);
   const sig=pageKey+"|"+(results?query:"")+"|"+shownRows.map(r=>r.t+":"+(r.label||(typeof r.text==="string"?r.text:"")||"")).join("\u0001")+"|"+(edit?focus+":"+edit.row.label:"");
-  E.crumb.textContent=results?"Search":sub?crumbOf(sub):s.g;if(E.title.textContent!==s.name)E.title.textContent=s.name;E.lead.textContent=s.lead||"";
+  E.crumb.textContent=results?__bsI18n.t("Search"):sub?crumbOf(sub):__bsI18n.tr(s.g);if(E.title.textContent!==s.name)E.title.textContent=s.name;E.lead.textContent=s.lead||"";
   let jump=false;
   if(sig!==listSig){const newPage=pageKey!==listPage;listSig=sig;listPage=pageKey;rowEls=[];gridEl=null;jump=newPage;const list=E.list;list.innerHTML="";
     E.hl=document.createElement("div");E.hl.className="bss-hl jump";list.append(E.hl);let k=0;
@@ -3455,7 +3455,7 @@ function renderHints(){const r=curRow(),L=[],R2=[];const H=(ks,label,a,cls)=>`<d
   if(E.hints._h!==html){E.hints._h=html;E.hints.innerHTML=html;E.hints.querySelectorAll(".h[data-a]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();device="mouse";input(e.dataset.a)})}}
 function render(){secDrop();if(!root||!isOpen)return;E.root.classList.toggle("studio",!!studio);if(!studio)E.title.removeAttribute("data-game");
   E.root.classList.toggle("tgrid",tgrid); /* (beta.14) the open theme grid's highlight (settings.css) */
-  {const cp=cpNow();E.root.classList.toggle("cpage",!!cp);if(cp){renderSide();const s=sec();E.crumb.textContent=sub?crumbOf(sub):s.g||"Settings";if(E.title.textContent!==s.name)E.title.textContent=s.name;E.lead.textContent="";
+  {const cp=cpNow();E.root.classList.toggle("cpage",!!cp);if(cp){renderSide();const s=sec();E.crumb.textContent=sub?crumbOf(sub):__bsI18n.tr(s.g||"Settings");if(E.title.textContent!==s.name)E.title.textContent=s.name;E.lead.textContent="";
     try{cp.render(E.cp,CP_CTX,focus==="page")}catch(e){console.warn("settings page",e)}renderOsk();renderHints();E.mus.classList.remove("on");return}else if(E.cp&&E.cp._on){E.cp._on=false;E.cp.innerHTML="";E.cp._h="";const P=window.BS_SETPAGES;if(P)for(const k in P)try{P[k].hide&&P[k].hide()}catch{}}}
   if(focus==="page"&&!studio){const n=rowsOf(sec()).length;if(rowI>n-1)rowI=Math.max(0,n-1)} // (beta.8) the focused row went (the last hidden game shown again, the last collection deleted): focus the row now last, never nothing
   if(studio){renderSide();renderStudio();renderOsk();renderHints();E.mus.classList.remove("on");return}

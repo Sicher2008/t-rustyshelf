@@ -11656,3 +11656,345 @@ msgid_plural " · {n} game folders"
 msgstr[0] " · {n} папка с играми"
 msgstr[1] " · {n} папки с играми"
 msgstr[2] " · {n} папок с играми"
+
+msgid "{n} game on your shelves"
+msgid_plural "{n} games on your shelves"
+msgstr[0] "{n} игра на ваших полках"
+msgstr[1] "{n} игры на ваших полках"
+msgstr[2] "{n} игр на ваших полках"
+
+msgid "{n} game"
+msgid_plural "{n} games"
+msgstr[0] "{n} игра"
+msgstr[1] "{n} игры"
+msgstr[2] "{n} игр"
+
+msgid "{n} player"
+msgid_plural "{n} players"
+msgstr[0] "{n} игрок"
+msgstr[1] "{n} игрока"
+msgstr[2] "{n} игроков"
+
+msgid "1–{n} player"
+msgid_plural "1–{n} players"
+msgstr[0] "1–{n} игрок"
+msgstr[1] "1–{n} игрока"
+msgstr[2] "1–{n} игроков"
+
+msgid "{n} page"
+msgid_plural "{n} pages"
+msgstr[0] "{n} страница"
+msgstr[1] "{n} страницы"
+msgstr[2] "{n} страниц"
+
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} день назад"
+msgstr[1] "{n} дня назад"
+msgstr[2] "{n} дней назад"
+
+msgid "Go to game"
+msgstr "Перейти к игре"
+
+msgid "Letters · Results"
+msgstr "Буквы · Результаты"
+
+msgid "Close (Esc)"
+msgstr "Закрыть (Esc)"
+
+msgid "Game title"
+msgstr "Название игры"
+
+msgid "Keyboard layout"
+msgstr "Раскладка клавиатуры"
+
+msgid "Type on the bottom screen"
+msgstr "Введите на нижнем экране"
+
+msgid "Type a few letters of a title. Every shelf is searched."
+msgstr "Введите несколько букв названия. Поиск идёт по всем полкам."
+
+msgid "There are no games on your shelves yet."
+msgstr "На ваших полках пока нет игр."
+
+msgid " · Hidden: choose to unhide"
+msgstr " · Скрыто: выберите, чтобы вернуть"
+
+msgid "The first {n} of {total} matches"
+msgstr "Первые {n} из {total} совпадений"
+
+msgid "Nothing called “{q}” on your shelves."
+msgstr "Ничего с названием «{q}» на ваших полках."
+
+msgid " · {n} hidden"
+msgstr " · {n} скрыто"
+
+msgid "{n} min"
+msgstr "{n} мин"
+
+msgid "{n} h"
+msgstr "{n} ч"
+
+msgid "{h} h {m} min"
+msgstr "{h} ч {m} мин"
+
+msgid "never"
+msgstr "никогда"
+
+msgid "today"
+msgstr "сегодня"
+
+msgid "yesterday"
+msgstr "вчера"
+
+msgid "{time} played"
+msgstr "В игре {time}"
+
+msgid "last played {date}"
+msgstr "последний запуск: {date}"
+
+msgid " · via {name}"
+msgstr " · через {name}"
+
+msgid " · {i} of {n}"
+msgstr " · {i} из {n}"
+
+msgid ", co-op"
+msgstr ", кооператив"
+
+msgid "Status: {status}. Press for the next one"
+msgstr "Статус: {status}. Нажмите для следующего"
+
+msgid "Status: {status} (press for the next one)"
+msgstr "Статус: {status} (нажмите для следующего)"
+
+msgid "Time played"
+msgstr "Время в игре"
+
+msgid "Series"
+msgstr "Серия"
+
+msgid "How long to beat"
+msgstr "Сколько проходить"
+
+msgid "Critics {score}"
+msgstr "Критики {score}"
+
+msgid "Rated {rating}"
+msgstr "Рейтинг {rating}"
+
+msgid "Art match: {name}"
+msgstr "Совпадение обложки: {name}"
+
+msgid "automatic"
+msgstr "автоматически"
+
+msgid "Box size: {pct}%"
+msgstr "Размер коробки: {pct}%"
+
+msgid "Inspect the case"
+msgstr "Осмотреть коробку"
+
+msgid "Add to another shelf…"
+msgstr "Добавить на другую полку…"
+
+msgid "Add to one of My shelves"
+msgstr "Добавить на одну из моих полок"
+
+msgid "Add to My shelves"
+msgstr "Добавить на мои полки"
+
+msgid "Hide from the shelf"
+msgstr "Скрыть с полки"
+
+msgid "Rename on the shelf"
+msgstr "Переименовать на полке"
+
+msgid "Choose emulator"
+msgstr "Выбрать эмулятор"
+
+msgid "Change trailer"
+msgstr "Сменить трейлер"
+
+msgid "Move earlier (←)"
+msgstr "Переместить раньше (←)"
+
+msgid "Move later (→)"
+msgstr "Переместить позже (→)"
+
+msgid "More screenshots: connect IGDB (free)"
+msgstr "Больше скриншотов: подключите IGDB (бесплатно)"
+
+msgid "Change in Art Studio"
+msgstr "Изменить в Арт-студии"
+
+msgid "Not connected. Sign in to RetroAchievements in Settings · Accounts & services, and this game's achievements show here."
+msgstr "Не подключено. Войдите в RetroAchievements в разделе «Настройки · Аккаунты», и здесь появятся достижения этой игры."
+
+msgid "No trailer or screenshots yet"
+msgstr "Трейлера и скриншотов пока нет"
+
+msgid "Screenshots"
+msgstr "Скриншоты"
+
+msgid "No scan yet"
+msgstr "Сканов пока нет"
+
+msgid "On file"
+msgstr "В наличии"
+
+msgid "None found online"
+msgstr "Не найдено в интернете"
+
+msgid "{name}, the shelf's"
+msgstr "{name}, с полки"
+
+msgid "Pick this game's trailer: a gameplay clip, an official trailer, a YouTube link of your own, or none"
+msgstr "Выбрать трейлер игры: геймплейный ролик, официальный трейлер, своя ссылка YouTube или ничего"
+
+msgid "More: the manual, the case, the emulator, box art, rename, My shelves, hide"
+msgstr "Ещё: руководство, коробка, эмулятор, обложка, переименование, мои полки, скрытие"
+
+msgid "Put this game on another shelf too (it stays on its own), on one of My shelves or in Favourites"
+msgstr "Добавить игру ещё и на другую полку (на своей она остаётся): на одну из моих полок или в избранное"
+
+msgid "Put this game on shelves of your own (Settings → Library → My shelves makes and names them)"
+msgstr "Добавить игру на ваши собственные полки (создать и назвать их можно в «Настройки → Библиотека → Мои полки»)"
+
+msgid "Hide this game or shelf tile (undo it in Settings → Hidden games & tiles)"
+msgstr "Скрыть эту игру или плитку полки (отменить можно в «Настройки → Скрытые игры и плитки»)"
+
+msgid "Which game this one's box art is looked up under: automatic (its own name), or a game you pick by name (for ROM hacks, translations and mods)"
+msgstr "По какой игре ищется обложка для этой: автоматически (по её собственному названию) или по выбранной вручную игре (для ROM-хаков, переводов и модов)"
+
+msgid "Add to your favorites (H)"
+msgstr "Добавить в избранное (H)"
+
+msgid "Remove from favorites"
+msgstr "Убрать из избранного"
+
+msgid "Add to favorites"
+msgstr "Добавить в избранное"
+
+msgid "In your favorites (H takes it out)"
+msgstr "В избранном (H убирает)"
+
+msgid "Adjust this game's box scale"
+msgstr "Настроить размер коробки этой игры"
+
+msgid "Move this game earlier on the shelf (shortcut: [ or Shift+Left)"
+msgstr "Переместить игру раньше на полке (клавиши: [ или Shift+Left)"
+
+msgid "Move this game later on the shelf (shortcut: ] or Shift+Right)"
+msgstr "Переместить игру позже на полке (клавиши: ] или Shift+Right)"
+
+msgid "Details sections"
+msgstr "Разделы подробностей"
+
+msgid "Sound on (LT / RT: volume · Y: full screen)"
+msgstr "Звук включён (LT / RT: громкость · Y: полный экран)"
+
+msgid "Turn the trailer's sound on"
+msgstr "Включить звук трейлера"
+
+msgid "Sound on or off"
+msgstr "Звук включён или выключен"
+
+msgid "Trailer volume"
+msgstr "Громкость трейлера"
+
+msgid "Turn sound on"
+msgstr "Включить звук"
+
+msgid "Pause the trailer"
+msgstr "Остановить трейлер"
+
+msgid "Pause (Y: full screen)"
+msgstr "Пауза (Y: полный экран)"
+
+msgid "Open box"
+msgstr "Открыть коробку"
+
+msgid "One page"
+msgstr "Одна страница"
+
+msgid "Two pages"
+msgstr "Две страницы"
+
+msgid "Zoom"
+msgstr "Увеличить"
+
+msgid "Pinch or double tap to zoom"
+msgstr "Щипок или двойное касание — увеличить"
+
+msgid "Zoom · move with R"
+msgstr "Увеличить · двигать R"
+
+msgid "Zoom · move with ↑ ↓"
+msgstr "Увеличить · двигать ↑ ↓"
+
+msgid "Cover · {pages}"
+msgstr "Обложка · {pages}"
+
+msgid "Page {page} of {total}"
+msgstr "Страница {page} из {total}"
+
+msgid "Pages {from}–{to} of {total}"
+msgstr "Страницы {from}–{to} из {total}"
+
+msgid "Search every shelf"
+msgstr "Поиск по всем полкам"
+
+msgid "Soundtracks"
+msgstr "Саундтреки"
+
+msgid "Find game music"
+msgstr "Найти музыку игр"
+
+msgid "Add to…"
+msgstr "Добавить…"
+
+msgid "3D & logos"
+msgstr "3D и логотипы"
+
+msgid "Sounds off"
+msgstr "Звук выключен"
+
+msgid "Theme · {keys} to change"
+msgstr "Тема · переключение: {keys}"
+
+msgid "Moving themes while you scroll"
+msgstr "Движение тем при прокрутке"
+
+msgid "Keep moving"
+msgstr "Продолжать движение"
+
+msgid "Favourites"
+msgstr "Избранное"
+
+msgid "♡ Favourites"
+msgstr "♡ Избранное"
+
+msgid "✓ Favourites"
+msgstr "✓ Избранное"
+
+msgid "Console shelves · it stays on its own too"
+msgstr "Полки консолей · игра остаётся и на своей"
+
+msgid "+ New shelf…"
+msgstr "+ Новая полка…"
+
+msgid "{name} · its own"
+msgstr "{name} · своя полка"
+
+msgid "PC"
+msgstr "ПК"
+
+msgid "{word} opens one on its own page."
+msgstr "{word} открывает её на отдельной странице."
+
+msgid "Choice"
+msgstr "Выбор"
+
+msgid "1 player"
+msgstr "1 игрок"

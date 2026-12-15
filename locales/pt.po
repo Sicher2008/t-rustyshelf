@@ -11663,3 +11663,339 @@ msgid " · {n} game folder"
 msgid_plural " · {n} game folders"
 msgstr[0] " · {n} pasta de jogos"
 msgstr[1] " · {n} pastas de jogos"
+
+msgid "{n} game on your shelves"
+msgid_plural "{n} games on your shelves"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} game"
+msgid_plural "{n} games"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} player"
+msgid_plural "{n} players"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "1–{n} player"
+msgid_plural "1–{n} players"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} page"
+msgid_plural "{n} pages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Go to game"
+msgstr ""
+
+msgid "Letters · Results"
+msgstr ""
+
+msgid "Close (Esc)"
+msgstr ""
+
+msgid "Game title"
+msgstr ""
+
+msgid "Keyboard layout"
+msgstr ""
+
+msgid "Type on the bottom screen"
+msgstr ""
+
+msgid "Type a few letters of a title. Every shelf is searched."
+msgstr ""
+
+msgid "There are no games on your shelves yet."
+msgstr ""
+
+msgid " · Hidden: choose to unhide"
+msgstr ""
+
+msgid "The first {n} of {total} matches"
+msgstr ""
+
+msgid "Nothing called “{q}” on your shelves."
+msgstr ""
+
+msgid " · {n} hidden"
+msgstr ""
+
+msgid "{n} min"
+msgstr ""
+
+msgid "{n} h"
+msgstr ""
+
+msgid "{h} h {m} min"
+msgstr ""
+
+msgid "never"
+msgstr ""
+
+msgid "today"
+msgstr ""
+
+msgid "yesterday"
+msgstr ""
+
+msgid "{time} played"
+msgstr ""
+
+msgid "last played {date}"
+msgstr ""
+
+msgid " · via {name}"
+msgstr ""
+
+msgid " · {i} of {n}"
+msgstr ""
+
+msgid ", co-op"
+msgstr ""
+
+msgid "Status: {status}. Press for the next one"
+msgstr ""
+
+msgid "Status: {status} (press for the next one)"
+msgstr ""
+
+msgid "Time played"
+msgstr ""
+
+msgid "Series"
+msgstr ""
+
+msgid "How long to beat"
+msgstr ""
+
+msgid "Critics {score}"
+msgstr ""
+
+msgid "Rated {rating}"
+msgstr ""
+
+msgid "Art match: {name}"
+msgstr ""
+
+msgid "automatic"
+msgstr ""
+
+msgid "Box size: {pct}%"
+msgstr ""
+
+msgid "Inspect the case"
+msgstr ""
+
+msgid "Add to another shelf…"
+msgstr ""
+
+msgid "Add to one of My shelves"
+msgstr ""
+
+msgid "Add to My shelves"
+msgstr ""
+
+msgid "Hide from the shelf"
+msgstr ""
+
+msgid "Rename on the shelf"
+msgstr ""
+
+msgid "Choose emulator"
+msgstr ""
+
+msgid "Change trailer"
+msgstr ""
+
+msgid "Move earlier (←)"
+msgstr ""
+
+msgid "Move later (→)"
+msgstr ""
+
+msgid "More screenshots: connect IGDB (free)"
+msgstr ""
+
+msgid "Change in Art Studio"
+msgstr ""
+
+msgid "Not connected. Sign in to RetroAchievements in Settings · Accounts & services, and this game's achievements show here."
+msgstr ""
+
+msgid "No trailer or screenshots yet"
+msgstr ""
+
+msgid "Screenshots"
+msgstr ""
+
+msgid "No scan yet"
+msgstr ""
+
+msgid "On file"
+msgstr ""
+
+msgid "None found online"
+msgstr ""
+
+msgid "{name}, the shelf's"
+msgstr ""
+
+msgid "Pick this game's trailer: a gameplay clip, an official trailer, a YouTube link of your own, or none"
+msgstr ""
+
+msgid "More: the manual, the case, the emulator, box art, rename, My shelves, hide"
+msgstr ""
+
+msgid "Put this game on another shelf too (it stays on its own), on one of My shelves or in Favourites"
+msgstr ""
+
+msgid "Put this game on shelves of your own (Settings → Library → My shelves makes and names them)"
+msgstr ""
+
+msgid "Hide this game or shelf tile (undo it in Settings → Hidden games & tiles)"
+msgstr ""
+
+msgid "Which game this one's box art is looked up under: automatic (its own name), or a game you pick by name (for ROM hacks, translations and mods)"
+msgstr ""
+
+msgid "Add to your favorites (H)"
+msgstr ""
+
+msgid "Remove from favorites"
+msgstr ""
+
+msgid "Add to favorites"
+msgstr ""
+
+msgid "In your favorites (H takes it out)"
+msgstr ""
+
+msgid "Adjust this game's box scale"
+msgstr ""
+
+msgid "Move this game earlier on the shelf (shortcut: [ or Shift+Left)"
+msgstr ""
+
+msgid "Move this game later on the shelf (shortcut: ] or Shift+Right)"
+msgstr ""
+
+msgid "Details sections"
+msgstr ""
+
+msgid "Sound on (LT / RT: volume · Y: full screen)"
+msgstr ""
+
+msgid "Turn the trailer's sound on"
+msgstr ""
+
+msgid "Sound on or off"
+msgstr ""
+
+msgid "Trailer volume"
+msgstr ""
+
+msgid "Turn sound on"
+msgstr ""
+
+msgid "Pause the trailer"
+msgstr ""
+
+msgid "Pause (Y: full screen)"
+msgstr ""
+
+msgid "Open box"
+msgstr ""
+
+msgid "One page"
+msgstr ""
+
+msgid "Two pages"
+msgstr ""
+
+msgid "Zoom"
+msgstr ""
+
+msgid "Pinch or double tap to zoom"
+msgstr ""
+
+msgid "Zoom · move with R"
+msgstr ""
+
+msgid "Zoom · move with ↑ ↓"
+msgstr ""
+
+msgid "Cover · {pages}"
+msgstr ""
+
+msgid "Page {page} of {total}"
+msgstr ""
+
+msgid "Pages {from}–{to} of {total}"
+msgstr ""
+
+msgid "Search every shelf"
+msgstr ""
+
+msgid "Soundtracks"
+msgstr ""
+
+msgid "Find game music"
+msgstr ""
+
+msgid "Add to…"
+msgstr ""
+
+msgid "3D & logos"
+msgstr ""
+
+msgid "Sounds off"
+msgstr ""
+
+msgid "Theme · {keys} to change"
+msgstr ""
+
+msgid "Moving themes while you scroll"
+msgstr ""
+
+msgid "Keep moving"
+msgstr ""
+
+msgid "Favourites"
+msgstr ""
+
+msgid "♡ Favourites"
+msgstr ""
+
+msgid "✓ Favourites"
+msgstr ""
+
+msgid "Console shelves · it stays on its own too"
+msgstr ""
+
+msgid "+ New shelf…"
+msgstr ""
+
+msgid "{name} · its own"
+msgstr ""
+
+msgid "PC"
+msgstr ""
+
+msgid "{word} opens one on its own page."
+msgstr ""
+
+msgid "Choice"
+msgstr ""
+
+msgid "1 player"
+msgstr ""

@@ -128,24 +128,26 @@ test('renderer ru uses full-string templates only, protected titles stay untouch
   assert.equal(api.tn('{n} change', '{n} changes', 5, { n: 5 }), '5 изменений');
 
   api.setProtectedTexts(['Puzzle', 'Game of the Year', 'Half-Life 2: Episode One of Two', '  Super   Mario   Odyssey  ', 42, '']);
-  assert.equal(api.tr('Puzzle'), 'Puzzle');
-  assert.equal(api.trExact('Puzzle'), 'Puzzle');
-  assert.equal(api.tr('Game of the Year'), 'Game of the Year');
+  // Exact PO labels still translate (UI labels such as Sound/Puzzle); title elements are data-no-tr in the DOM.
+  assert.equal(api.tr('Puzzle'), 'Головоломка');
+  assert.equal(api.trExact('Puzzle'), 'Головоломка');
+  assert.equal(api.tr('Game of the Year'), 'Игра года');
+  // No exact entry: templates never rewrite a protected title.
   assert.equal(api.tr('Half-Life 2: Episode One of Two'), 'Half-Life 2: Episode One of Two');
   assert.equal(api.tr('Super Mario Odyssey'), 'Super Mario Odyssey');
   assert.equal(api.tr('Super  Mario   Odyssey'), 'Super  Mario   Odyssey');
   assert.equal(api.tr('Letter'), 'Буква');
   api.addProtectedTitles(['Letter']);
-  assert.equal(api.tr('Letter'), 'Letter');
-  assert.equal(api.trExact('Letter'), 'Letter');
+  assert.equal(api.tr('Letter'), 'Буква');
+  assert.equal(api.trExact('Letter'), 'Буква');
 
   api.setProtectedTexts(['Puzzle']);
   assert.equal(api.tr('Letter'), 'Буква');
   api.setProtectedTexts(['Letter', 'Puzzle']);
 
   assert.equal(api.setLanguage('pt'), 'pt');
-  assert.equal(api.tr('Letter'), 'Letter');
-  assert.equal(api.tr('Puzzle'), 'Puzzle');
+  assert.equal(api.tr('Letter'), 'Letra');
+  assert.equal(api.tr('Puzzle'), 'Quebra-cabeça');
   assert.equal(api.tr('Half-Life 2: Episode One of Two'), 'Half-Life 2: Episode One of Two');
   assert.equal(api.tr('Play'), 'Jogar');
   assert.equal(api.tr('1 game.'), '1 jogo.');
@@ -154,13 +156,13 @@ test('renderer ru uses full-string templates only, protected titles stay untouch
   assert.equal(api.tr('Letter'), 'Letter');
   assert.equal(api.tr('Half-Life 2: Episode One of Two'), 'Half-Life 2: Episode One of Two');
   assert.equal(api.setLanguage('ru'), 'ru');
-  assert.equal(api.tr('Letter'), 'Letter');
-  assert.equal(api.tr('Puzzle'), 'Puzzle');
+  assert.equal(api.tr('Letter'), 'Буква');
+  assert.equal(api.tr('Puzzle'), 'Головоломка');
   assert.equal(api.tr('Half-Life 2: Episode One of Two'), 'Half-Life 2: Episode One of Two');
   assert.equal(api.tr('Play'), 'Играть');
 });
 
-test('protected fixture titles never change under ru full-string templates or pt legacy templates', () => {
+test('protected titles stay out of templates and template captures while exact UI labels translate', () => {
   const titles = [
     'Puzzle', 'Letter', 'Shuffle', 'Favorite', 'Favorited', '♥ Favorite', '♥ favorite',
     'Super Mario Odyssey', 'The Legend of Zelda: Breath of the Wild', 'Game of the Year',
@@ -172,23 +174,24 @@ test('protected fixture titles never change under ru full-string templates or pt
       { id: 900, en: 'Uninstall <0>', ru: 'Удалить <0>' },
     ]),
   );
+  const exactUI = {
+    Puzzle: 'Головоломка',
+    Letter: 'Буква',
+    Shuffle: 'Случайная',
+    Favorite: 'В избранное',
+    Favorited: 'В избранном',
+    '♥ Favorite': '♥ В избранное',
+    '♥ favorite': '♥ в избранное',
+    'Game of the Year': 'Игра года',
+    'Super Mario Odyssey': 'Супер Марио Одиссея',
+    '1 games': '1 игра',
+  };
   const ruCatalog = {
     language: 'ru',
     htmlLang: 'ru',
     pluralMap: RU_PLURAL_MAP,
     messages: {},
-    d: {
-      Puzzle: 'Головоломка',
-      Letter: 'Буква',
-      Shuffle: 'Случайная',
-      Favorite: 'В избранное',
-      Favorited: 'В избранном',
-      '♥ Favorite': '♥ В избранное',
-      '♥ favorite': '♥ в избранное',
-      'Game of the Year': 'Игра года',
-      'Super Mario Odyssey': 'Супер Марио Одиссея',
-      '1 games': '1 игра',
-    },
+    d: exactUI,
     t: compiled,
   };
   const ptCatalog = {
@@ -203,23 +206,38 @@ test('protected fixture titles never change under ru full-string templates or pt
   // The generic extra template would rewrite a title containing " of " if it were not protected.
   assert.equal(api.tr('Alpha of Beta'), 'Alpha из Beta');
   api.setProtectedTexts(titles);
-  for (const title of titles) {
-    assert.equal(api.tr(title), title, 'ru changed protected title ' + JSON.stringify(title));
+  // Titles that collide with an exact UI label translate as UI text; their DOM nodes are data-no-tr instead.
+  assert.equal(api.tr('Puzzle'), 'Головоломка');
+  assert.equal(api.tr('Game of the Year'), 'Игра года');
+  // Titles with no exact entry never go through templates (whole or recursive capture).
+  assert.equal(api.tr('1 games'), '1 игра');
+  assert.equal(api.tr('Super Mario Odyssey'), 'Супер Марио Одиссея');
+  for (const title of [
+    'The Legend of Zelda: Breath of the Wild',
+    'Half-Life 2: Episode One of Two', '5 games', '  Padded   Title  ',
+  ]) {
+    assert.equal(api.tr(title), title, 'ru template changed protected title ' + JSON.stringify(title));
     assert.equal(api.trExact(title), title, 'ru trExact changed protected title ' + JSON.stringify(title));
   }
+  // A wrapper template may translate its own text but a captured protected title stays untouched.
   assert.equal(api.tr('Uninstall Game of the Year'), 'Удалить Game of the Year');
+  assert.equal(api.tr('Uninstall Puzzle'), 'Удалить Puzzle');
   assert.equal(api.tr('Uninstall Half-Life 2: Episode One of Two'), 'Удалить Half-Life 2: Episode One of Two');
+  assert.equal(api.tr('Uninstall Alpha'), 'Удалить Alpha');
   api.setLanguage('pt');
-  for (const title of titles) {
+  for (const title of ['Super Mario Odyssey', 'Half-Life 2: Episode One of Two', '  Padded   Title  ']) {
     assert.equal(api.tr(title), title, 'pt changed protected title ' + JSON.stringify(title));
   }
+  assert.equal(api.tr('Puzzle'), 'Quebra-cabeça');
   assert.equal(api.tr('1 game.'), '1 jogo.');
   assert.equal(api.tr('3 games.'), '3 jogos.');
   api.setLanguage('en');
   api.setLanguage('ru');
-  for (const title of titles) {
+  for (const title of ['Half-Life 2: Episode One of Two', '  Padded   Title  ']) {
     assert.equal(api.tr(title), title, 'ru after live switch changed protected title ' + JSON.stringify(title));
   }
+  assert.equal(api.tr('Super Mario Odyssey'), 'Супер Марио Одиссея');
+  assert.equal(api.tr('Puzzle'), 'Головоломка');
 });
 
 test('ru/pt PO follow-up corrections, plural entries, source migrations and app title guard are in place', () => {

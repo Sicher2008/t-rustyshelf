@@ -16,10 +16,10 @@ const RU_PLURAL_FORMS =
   'nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);';
 // Snapshot counts: 2567 legacy exact strings + 10 Task 4 strings + 15 fixed choice/status strings + 6 dynamic pieces +
 // 729 Settings exact entries (Task 5b) + 53 mixed-string fix entries (Task 5b fix round 1) + 4 hold-exit strings +
-// 2 plural entries ({n} change, · {n} game folder) = 3386 entries.
-const ENTRY_COUNT = 3386;
+// 6 new plural entries (remaining UI) = 3494 entries.
+const ENTRY_COUNT = 3494;
 const LEGACY_EXACT_COUNT = 2567;
-const PLURAL_COUNT = 3;
+const PLURAL_COUNT = 9;
 const CONTEXT_COUNT = 2;
 const CONTEXT_SEP = '\u0004';
 const PLACEHOLDER_RE = /\{[A-Za-z0-9_]+\}|\$\d+|%\d*[sd]|<\/?[A-Za-z][^>]*>/g;
@@ -93,11 +93,17 @@ test('ru.po keeps the Russian header and three plural forms', () => {
   assert.match(raw, /"Language: ru\\n"/);
 
   const plurals = entriesOf(parsed).filter((item) => typeof item.entry.msgid_plural === 'string');
-  assert.equal(plurals.length, 3);
+  assert.equal(plurals.length, 9);
   const expectedPlurals = new Map([
     ['{n} setting found', '{n} settings found'],
     ['{n} change', '{n} changes'],
     [' · {n} game folder', ' · {n} game folders'],
+    ['{n} game on your shelves', '{n} games on your shelves'],
+    ['{n} game', '{n} games'],
+    ['{n} player', '{n} players'],
+    ['1–{n} player', '1–{n} players'],
+    ['{n} page', '{n} pages'],
+    ['{n} day ago', '{n} days ago'],
   ]);
   for (const item of plurals) {
     const entry = item.entry;
@@ -124,6 +130,16 @@ test('ru.po keeps the Russian header and three plural forms', () => {
     ' · {n} папки с играми',
     ' · {n} папок с играми',
   ]);
+  assert.deepEqual(byMsgid.get('{n} game on your shelves'), [
+    '{n} игра на ваших полках',
+    '{n} игры на ваших полках',
+    '{n} игр на ваших полках',
+  ]);
+  assert.deepEqual(byMsgid.get('{n} game'), ['{n} игра', '{n} игры', '{n} игр']);
+  assert.deepEqual(byMsgid.get('{n} player'), ['{n} игрок', '{n} игрока', '{n} игроков']);
+  assert.deepEqual(byMsgid.get('1–{n} player'), ['1–{n} игрок', '1–{n} игрока', '1–{n} игроков']);
+  assert.deepEqual(byMsgid.get('{n} page'), ['{n} страница', '{n} страницы', '{n} страниц']);
+  assert.deepEqual(byMsgid.get('{n} day ago'), ['{n} день назад', '{n} дня назад', '{n} дней назад']);
 });
 
 test('every ru.po entry has a non-empty Russian msgstr', () => {

@@ -125,7 +125,7 @@
       let L = []; try { L = B().games() || []; } catch {}
       for (const g of L) { g.n = norm(g.title); g.c = g.n.replace(/ /g, ''); }
       const on = L.filter(g => !g.hidden).length, hid = L.length - on;
-      S.list = L; E.count.textContent = L.length ? on + (on === 1 ? ' game' : ' games') + ' on your shelves' + (hid ? ` · ${hid} hidden` : '') : '';
+      S.list = L; E.count.textContent = L.length ? __bsI18n.tn("{n} game on your shelves", "{n} games on your shelves", on, { n: on }) + (hid ? __bsI18n.t(" · {n} hidden", { n: hid }) : '') : '';
       update();
     };
     run(0);
@@ -139,7 +139,7 @@
       // (decoded off the main thread, and only once the row is near the part of the list in view)
       const im = new Image(); im.decoding = 'async'; im.loading = 'lazy'; im.alt = ''; im.draggable = false;
       im.onload = () => { th.classList.add('has'); }; im.onerror = () => { im.remove(); }; im.src = u; th.append(im); }
-    $('span', 'fg-t', b).textContent = g.title; $('span', 'fg-s', b).textContent = g.hidden ? g.sys + ' · Hidden: choose to unhide' : g.sys;
+    const tt = $('span', 'fg-t', b); tt.setAttribute('data-no-tr', ''); tt.textContent = g.title; $('span', 'fg-s', b).textContent = g.hidden ? g.sys + __bsI18n.t(' · Hidden: choose to unhide') : g.sys;
     if (g.hidden) b.classList.add('hid'); // (beta.14) a hidden game: dimmed, and choosing it brings it back to its shelf
     return b;
   }
@@ -148,8 +148,8 @@
     S.res.forEach((g, i) => { let r = S.rows.get(g.id); if (!r) { r = row(g); S.rows.set(g.id, r); } r.dataset.i = i; out.push(r); });
     E.list.replaceChildren(...out); E.list.scrollTop = 0; E.list.scrollLeft = 0;
     const typed = !!norm(S.q), n = S.res.length;
-    E.cap.textContent = !S.list ? '' : !typed ? (n ? 'Recently played' : '') : !n ? '' : S.total > n ? `The first ${n} of ${S.total} matches` : n === 1 ? '1 game' : n + ' games';
-    E.empty.textContent = !S.list ? '' : n ? '' : typed ? `Nothing called “${S.q.trim()}” on your shelves.` : S.list.length ? 'Type a few letters of a title. Every shelf is searched.' : 'There are no games on your shelves yet.';
+    E.cap.textContent = !S.list ? '' : !typed ? (n ? __bsI18n.t('Recently played') : '') : !n ? '' : S.total > n ? __bsI18n.t('The first {n} of {total} matches', { n: n, total: S.total }) : __bsI18n.tn('{n} game', '{n} games', n, { n: n });
+    E.empty.textContent = !S.list ? '' : n ? '' : typed ? __bsI18n.t('Nothing called “{q}” on your shelves.', { q: S.q.trim() }) : S.list.length ? __bsI18n.t('Type a few letters of a title. Every shelf is searched.') : __bsI18n.t('There are no games on your shelves yet.');
     E.empty.hidden = !!n || !S.list; E.clr.hidden = !S.q;
     paintSel();
   }

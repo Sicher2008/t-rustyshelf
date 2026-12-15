@@ -4,33 +4,182 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Project-Id-Version: TrustyShelf\n"
 
+#: renderer/find.js:142
+msgid " · Hidden: choose to unhide"
+msgstr ""
+
+#: renderer/app.js:1199
+msgid " · via {name}"
+msgstr ""
+
+#: renderer/app.js:1199
+msgid " · {i} of {n}"
+msgstr ""
+
 #: renderer/setup.js:435
 msgid " · {n} game folder"
 msgid_plural " · {n} game folders"
 msgstr[0] ""
 
+#: renderer/find.js:128
+msgid " · {n} hidden"
+msgstr ""
+
+#: renderer/app.js:1177
+msgid "(co-op)"
+msgstr ""
+
+#: renderer/app.js:5560
+msgid ", co-op"
+msgstr ""
+
 #: main/manualcoll.js:314
 msgid ", {n} blank"
+msgstr ""
+
+#: renderer/app.js:1161
+msgid "1 player"
+msgstr ""
+
+#: renderer/app.js:1161
+msgid "1–{n} player"
+msgid_plural "1–{n} players"
+msgstr[0] ""
+
+#: renderer/app.js:5339
+msgid "Art match: {name}"
+msgstr ""
+
+#: renderer/app.js:1261
+msgid "Box size: {pct}%"
+msgstr ""
+
+#: renderer/app.js:2164 renderer/app.js:3649
+msgid "Cover · {pages}"
+msgstr ""
+
+#: renderer/app.js:5553
+msgid "Critics {score}"
+msgstr ""
+
+#: renderer/app.js:5547
+msgid "Details"
+msgstr ""
+
+#: renderer/app.js:5501
+msgid "Emulator"
 msgstr ""
 
 #: renderer/setup.js:435
 msgid "Games found · {name} not found yet"
 msgstr ""
 
-#: renderer/app.js:2012
+#: renderer/app.js:95
+msgid "Never"
+msgstr ""
+
+#: renderer/app.js:2016
 msgid "No description yet. Download box art and info in Settings to fill this page."
+msgstr ""
+
+#: renderer/app.js:3050
+msgid "Not played yet"
+msgstr ""
+
+#: renderer/find.js:152
+msgid "Nothing called “{q}” on your shelves."
+msgstr ""
+
+#: renderer/app.js:1163
+msgid "Page {page} of {total}"
+msgstr ""
+
+#: renderer/app.js:2164 renderer/app.js:3649
+msgid "Pages {from}–{to} of {total}"
+msgstr ""
+
+#: renderer/app.js:5555
+msgid "Rated {rating}"
+msgstr ""
+
+#: renderer/find.js:151
+msgid "Recently played"
+msgstr ""
+
+#: renderer/settings.js:3340
+msgid "Search"
 msgstr ""
 
 #: renderer/settings.js:1384
 msgid "Show removed emulators ({n})"
 msgstr ""
 
-#: renderer/app.js:2016
+#: renderer/app.js:5473
+msgid "Status: {status} (press for the next one)"
+msgstr ""
+
+#: renderer/app.js:5473
+msgid "Status: {status}. Press for the next one"
+msgstr ""
+
+#: renderer/find.js:151
+msgid "The first {n} of {total} matches"
+msgstr ""
+
+#: renderer/app.js:3009
+msgid "Theme · {keys} to change"
+msgstr ""
+
+#: renderer/find.js:152
+msgid "There are no games on your shelves yet."
+msgstr ""
+
+#: renderer/app.js:2020
 msgid "This game shipped without a printed manual; its controls and guide are inside the game."
+msgstr ""
+
+#: renderer/app.js:95
+msgid "Today"
+msgstr ""
+
+#: renderer/find.js:152
+msgid "Type a few letters of a title. Every shelf is searched."
+msgstr ""
+
+#: renderer/app.js:95
+msgid "Yesterday"
+msgstr ""
+
+#: renderer/app.js:5339
+msgid "automatic"
+msgstr ""
+
+#: renderer/app.js:3050
+msgid "last played {date}"
+msgstr ""
+
+#: renderer/app.js:96
+msgid "never"
 msgstr ""
 
 #: main/manualcoll.js:314
 msgid "replaced an incomplete manual ({pages} pages{blank})"
+msgstr ""
+
+#: renderer/app.js:96
+msgid "today"
+msgstr ""
+
+#: renderer/app.js:5007
+msgid "under a minute"
+msgstr ""
+
+#: renderer/app.js:96
+msgid "yesterday"
+msgstr ""
+
+#: renderer/app.js:5007
+msgid "{h} h {m} min"
 msgstr ""
 
 #: renderer/setup.js:435
@@ -41,9 +190,22 @@ msgstr ""
 msgid "{name} not found"
 msgstr ""
 
+#: renderer/app.js:3256
+msgid "{name} · its own"
+msgstr ""
+
+#: renderer/app.js:5501
+msgid "{name}, the shelf's"
+msgstr ""
+
 #: renderer/settings.js:1801
 msgid "{n} change"
 msgid_plural "{n} changes"
+msgstr[0] ""
+
+#: renderer/app.js:95
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
 msgstr[0] ""
 
 #: renderer/settings.js:1308
@@ -54,10 +216,46 @@ msgstr ""
 msgid "{n} found · umu-run not found: Proton runs on its own"
 msgstr ""
 
+#: renderer/find.js:151
+msgid "{n} game"
+msgid_plural "{n} games"
+msgstr[0] ""
+
+#: renderer/find.js:128
+msgid "{n} game on your shelves"
+msgid_plural "{n} games on your shelves"
+msgstr[0] ""
+
+#: renderer/app.js:5007
+msgid "{n} h"
+msgstr ""
+
+#: renderer/app.js:5007
+msgid "{n} min"
+msgstr ""
+
+#: renderer/app.js:1162
+msgid "{n} page"
+msgid_plural "{n} pages"
+msgstr[0] ""
+
+#: renderer/app.js:1161
+msgid "{n} player"
+msgid_plural "{n} players"
+msgstr[0] ""
+
 #: renderer/settings.js:1153
 msgid "{n} setting found"
 msgid_plural "{n} settings found"
 msgstr[0] ""
+
+#: renderer/app.js:3050 renderer/app.js:5549
+msgid "{time} played"
+msgstr ""
+
+#: renderer/settings.js:1153
+msgid "{word} opens one on its own page."
+msgstr ""
 
 #: renderer/settings.js:2105
 msgctxt "case-part"
