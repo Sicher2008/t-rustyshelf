@@ -9286,3 +9286,2190 @@ msgstr "заменено неполное руководство ({pages} стр
 
 msgid ", {n} blank"
 msgstr ", пустых: {n}"
+
+msgid "Aurora"
+msgstr "Аврора"
+
+msgid "A Switch emulator runs Switch games: Eden, Citron or Ryujinx (other yuzu forks work too). Point to its program (eden.exe, citron.exe, Ryujinx.exe, or its AppImage on Linux)."
+msgstr "Эмулятор Switch запускает игры Switch: Eden, Citron или Ryujinx (другие форки yuzu тоже подходят). Укажите его программу (eden.exe, citron.exe, Ryujinx.exe или её AppImage в Linux)."
+
+msgid "A Switch 2 emulator runs Switch 2 games: Eglantine or any fork of it (Lichii, Orchid…). Point to its program (eglantine.exe, lichii.exe…, or its AppImage on Linux); every build is found, and Builds picks which one plays. Unpacked game folders work (exefs + romfs, or base + updates: the newest update is started), and .nsp / .xci."
+msgstr "Эмулятор Switch 2 запускает игры Switch 2: Eglantine или любой его форк (Lichii, Orchid…). Укажите его программу (eglantine.exe, lichii.exe… или её AppImage в Linux); находятся все сборки, а «Сборки» выбирают, какая из них играет. Распакованные папки с играми работают (exefs + romfs или база + обновления: запускается самое новое обновление), а также .nsp / .xci."
+
+msgid "Vita3K runs PS Vita games. Install them in Vita3K first (drop a .vpk or .pkg on it): the shelf lists its installed games (ux0\\app) and starts them straight in. Vita3K needs the PS Vita firmware installed once."
+msgstr "Vita3K запускает игры PS Vita. Сначала установите их в Vita3K (перетащите на него .vpk или .pkg): полка перечисляет установленные игры (ux0\\app) и запускает их сразу. Vita3K нужна один раз установленная прошивка PS Vita."
+
+msgid "MAME runs Game.com games: .bin or .tgc cartridges. Put the Game.com's own system file, gamecom.zip (from a MAME BIOS set), in MAME's roms folder first."
+msgstr "MAME запускает игры Game.com: картриджи .bin или .tgc. Сначала положите собственный системный файл Game.com — gamecom.zip (из набора BIOS MAME) — в папку roms у MAME."
+
+msgid "Classic wall"
+msgstr "Классическая стена"
+
+msgid "Rooms by maker"
+msgstr "Комнаты по производителям"
+
+msgid "Rooms by genre"
+msgstr "Комнаты по жанрам"
+
+msgid "Tube set"
+msgstr "Кинескопный телевизор"
+
+msgid "Flat panel"
+msgstr "Плоская панель"
+
+msgid "Oak"
+msgstr "Дуб"
+
+msgid "Each console's own"
+msgstr "У каждой консоли свой"
+
+msgid "Dark blue"
+msgstr "Тёмно-синий"
+
+msgid "Blue"
+msgstr "Синий"
+
+msgid "Grey"
+msgstr "Серый"
+
+msgid "Red"
+msgstr "Красный"
+
+msgid "Purple"
+msgstr "Фиолетовый"
+
+msgid "Gold"
+msgstr "Золотой"
+
+msgid "Aero"
+msgstr "Аэро"
+
+msgid "Disc-era"
+msgstr "Эпоха дисков"
+
+msgid "Living room"
+msgstr "Гостиная"
+
+msgid "8-bit"
+msgstr "8-бит"
+
+msgid "Marimba"
+msgstr "Маримба"
+
+msgid "Harp"
+msgstr "Арфа"
+
+msgid "Neon"
+msgstr "Неон"
+
+msgid "Bubble"
+msgstr "Пузыри"
+
+msgid "Same as everywhere"
+msgstr "Как везде"
+
+msgid "Add from a folder"
+msgstr "Добавить из папки"
+
+msgid "A folder of sound files."
+msgstr "Папка со звуковыми файлами."
+
+msgid "Add from files"
+msgstr "Добавить из файлов"
+
+msgid "One or more sound files."
+msgstr "Один или несколько звуковых файлов."
+
+msgid "Add from a ZIP"
+msgstr "Добавить из ZIP"
+
+msgid "A ZIP of sound files."
+msgstr "ZIP-архив со звуковыми файлами."
+
+msgid "Your custom sounds"
+msgstr "Свои звуки"
+
+msgid "Share"
+msgstr "Share"
+
+msgid "Plus"
+msgstr "Plus"
+
+msgid "Minus"
+msgstr "Minus"
+
+msgid "Consoles"
+msgstr "Консоли"
+
+msgid "RetroArch location"
+msgstr "Расположение RetroArch"
+
+msgid "Portable emulators kept anywhere (another drive, a USB stick): choose the folder they're in and (T)rustyShelf looks through it, four folders deep, for every emulator it knows. Each console with no emulator set gets the one found; the ones already set are left as they are."
+msgstr "Портативные эмуляторы, хранящиеся где угодно (на другом диске, USB-флешке): выберите папку, где они лежат, и (T)rustyShelf просмотрит её на четыре папки вглубь в поисках каждого известного ему эмулятора. Каждая консоль без заданного эмулятора получит найденный; уже заданные останутся как есть."
+
+msgid "Starts your games through RocketLauncher, the launcher HyperSpin uses: its fade screens, bezels, pause menu and the emulator you picked in RocketLauncherUI. (T)rustyShelf waits while you play, counts the time and comes back when RocketLauncher closes. Off unless you turn it on below; your emulators stay set up."
+msgstr "Запускает ваши игры через RocketLauncher — лаунчер, который использует HyperSpin: его экраны перехода, рамки (безелы), меню паузы и эмулятор, выбранный вами в RocketLauncherUI. (T)rustyShelf ждёт, пока вы играете, засекает время и возвращается, когда RocketLauncher закрывается. Выкл., пока вы не включите это ниже; ваши эмуляторы остаются настроенными."
+
+msgid "Only the consoles I choose"
+msgstr "Только выбранные мной консоли"
+
+msgid "Start games through RocketLauncher"
+msgstr "Запускать игры через RocketLauncher"
+
+msgid "Every console: each console RocketLauncher has a system for starts through it, the rest keep their emulator. Only the consoles I choose: pick on each console's page. Off: (T)rustyShelf starts your emulators itself."
+msgstr "Все консоли: каждая консоль, для которой у RocketLauncher есть система, запускается через него, остальные сохраняют свой эмулятор. «Только выбранные мной консоли»: выберите на странице каждой консоли. Выкл.: (T)rustyShelf сам запускает ваши эмуляторы."
+
+msgid "Its default"
+msgstr "По умолчанию"
+
+msgid "Front end RocketLauncher is told"
+msgstr "Фронтенд для RocketLauncher"
+
+msgid "Whose settings and media RocketLauncher uses for its fade and pause screens. Its default: the front end set in RocketLauncherUI."
+msgstr "Чьи настройки и медиа использует RocketLauncher для своих экранов перехода и паузы. «По умолчанию»: фронтенд, заданный в RocketLauncherUI."
+
+msgid "Your Steam games, your Epic library and your PC games folder on the PC shelf. Windows games play through Wine / Proton."
+msgstr "Ваши игры Steam, ваша библиотека Epic и папка ПК-игр на полке ПК. Игры Windows запускаются через Wine / Proton."
+
+msgid "The games your stores have installed (Steam, Epic, GOG and more), on a shelf of their own. Playnite, decomps and ports: Custom games."
+msgstr "Игры, установленные вашими магазинами (Steam, Epic, GOG и другие), на отдельной полке. Playnite, декомпиляции и порты — «Свои игры»."
+
+msgid "Each PC game shows the box of its newest console release (PS5, Xbox Series X|S, PS4, Xbox One or Switch), with a Steam band where the console's logo was. Made in the background from the box art database (box art downloads build it the first time). A cover you chose always comes first; games with no console release keep their own art."
+msgstr "Каждая ПК-игра показывает коробку своего самого нового консольного релиза (PS5, Xbox Series X|S, PS4, Xbox One или Switch) с полосой Steam на месте логотипа консоли. Создаётся в фоне из базы обложек (загрузка обложек создаёт её впервые). Выбранная вами обложка всегда важнее; игры без консольного релиза сохраняют свой арт."
+
+msgid "Console box color"
+msgstr "Цвет коробки консоли"
+
+msgid "The case colour of PC games shown in their console box. Each console's own keeps the PlayStation blue, Xbox green and Switch red; any other choice gives every PC game that one colour. Box color per console, below, sets one console's on its own."
+msgstr "Цвет корпуса ПК-игр, показанных в консольной коробке. «У каждой консоли свой» сохраняет синий PlayStation, зелёный Xbox и красный Switch; любой другой вариант даёт всем ПК-играм один цвет. «Цвет коробки для каждой консоли» ниже задаёт цвет одной консоли отдельно."
+
+msgid "Each console's PC games in a colour of your choice. Same as above follows Console box color."
+msgstr "ПК-игры каждой консоли в выбранном вами цвете. «Как выше» следует «Цвету коробки консоли»."
+
+msgid "One case colour for the PC games in a given console's box (PS5, PS4, Xbox Series X|S, Xbox One, Switch)."
+msgstr "Один цвет корпуса для ПК-игр в коробке заданной консоли (PS5, PS4, Xbox Series X|S, Xbox One, Switch)."
+
+msgid "Same as above"
+msgstr "Как выше"
+
+msgid "The folder that contains steam.exe. Found automatically; change it only if Steam lives somewhere unusual."
+msgstr "Папка, содержащая steam.exe. Находится автоматически; меняйте, только если Steam установлен в необычном месте."
+
+msgid "Adds every game on your Epic account to the PC shelf. The ones not installed are greyed: Play installs them. (T)rustyShelf starts them through Wine / Proton, signed in to your Epic account."
+msgstr "Добавляет все игры вашего аккаунта Epic на полку ПК. Неустановленные отображаются серыми: «Играть» устанавливает их. (T)rustyShelf запускает их через Wine / Proton, с входом в ваш аккаунт Epic."
+
+msgid "Adds Genshin Impact, Honkai: Star Rail, Zenless Zone Zero and Honkai Impact 3rd, as HoYoPlay lists them, to the PC shelf. (T)rustyShelf starts the game itself, so HoYoPlay doesn't have to run; a game that needs administrator rights gets Windows' usual prompt. Updates stay in HoYoPlay."
+msgstr "Добавляет Genshin Impact, Honkai: Star Rail, Zenless Zone Zero и Honkai Impact 3rd в том виде, как их перечисляет HoYoPlay, на полку ПК. (T)rustyShelf запускает саму игру, поэтому HoYoPlay может быть не запущен; игре, которой нужны права администратора, достаётся обычный запрос Windows. Обновления остаются в HoYoPlay."
+
+msgid "Storage"
+msgstr "Хранилище"
+
+msgid "The PC games that are installed (Steam, Epic, GOG, HoYoPlay and the PC games folder) with the room they take, on each drive, biggest first."
+msgstr "Установленные ПК-игры (Steam, Epic, GOG, HoYoPlay и папка ПК-игр) с занимаемым местом, по каждому диску, от самых больших."
+
+msgid "Every installed PC game with its size, by drive, and how much room each drive has."
+msgstr "Каждая установленная ПК-игра с её размером, по дискам, и сколько места на каждом диске."
+
+msgid "Disk space per drive"
+msgstr "Место на диске по дискам"
+
+msgid "Games from Playnite or Quiver Launcher, decomps and recomps (Ship of Harkinian, Zelda 64 Recompiled…), PC ports and any other program go on the Custom shelf. This opens Custom games, where every way to bring them in is."
+msgstr "Игры из Playnite или Quiver Launcher, декомпиляции и рекомпиляции (Ship of Harkinian, Zelda 64 Recompiled…), ПК-порты и любые другие программы идут на полку «Свои». Здесь открываются «Свои игры», где есть все способы их добавить."
+
+msgid "Recomps, PC ports and any other program. Each goes on the Custom shelf, or on PC or a console's shelf if you choose its Platform. Quiver Launcher's games stay on Custom."
+msgstr "Рекомпиляции, ПК-порты и любые другие программы. Каждая идёт на полку «Свои» или на полку ПК либо консоли, если вы выберете её «Платформу». Игры Quiver Launcher остаются в «Своих»."
+
+msgid "Apps"
+msgstr "Приложения"
+
+msgid "While a game runs, your Discord profile says \"Playing <title>\". It needs a Discord application id (below): make one free at discord.com/developers, and paste its id."
+msgstr "Пока запущена игра, ваш профиль Discord показывает \"Играет в <title>\". Нужен ID приложения Discord (ниже): создайте бесплатное на discord.com/developers и вставьте его ID."
+
+msgid "Discord application ID"
+msgstr "ID приложения Discord"
+
+msgid "The number from your Discord application's page (General Information). Nothing is sent anywhere else: (T)rustyShelf only talks to the Discord app on this computer."
+msgstr "Число со страницы вашего Discord-приложения (General Information). Больше никуда ничего не отправляется: (T)rustyShelf общается только с приложением Discord на этом компьютере."
+
+msgid "Box scale"
+msgstr "Масштаб коробок"
+
+msgid "Scale of the 3D game boxes on your shelves."
+msgstr "Масштаб 3D-коробок игр на ваших полках."
+
+msgid "Adjust box height and width to your liking."
+msgstr "Настройте высоту и ширину коробок по вкусу."
+
+msgid "Auto-hide navigation shortcuts"
+msgstr "Автоскрытие подсказок навигации"
+
+msgid "Fade out the bottom shortcut hints after a few seconds of inactivity. Pressing any button or moving the mouse brings them back."
+msgstr "Плавно скрывать нижние подсказки сочетаний после нескольких секунд бездействия. Нажатие любой кнопки или движение мыши возвращает их."
+
+msgid "The colour and mood behind your shelves. This page takes on each theme's colour as you move through them; close Settings to see it on your shelf."
+msgstr "Цвет и настроение за вашими полками. Эта страница принимает цвет каждой темы, когда вы переходите от темы к теме; закройте «Настройки», чтобы увидеть это на полке."
+
+msgid "Keep themes moving while you scroll"
+msgstr "Не останавливать темы при прокрутке"
+
+msgid "On: a moving theme (Nebula, Rainy Night, Event Horizon and the rest) keeps going while the shelf slides. Off: it pauses until you stop, which keeps scrolling smoothest on a slower PC. At the Handheld or Low performance level, or with Reduce motion, themes stay still anyway."
+msgstr "Вкл.: движущаяся тема («Туманность», «Дождливая ночь», «Горизонт событий» и остальные) продолжает идти, пока полка скользит. Выкл.: она замирает, пока вы не остановитесь, — так прокрутка остаётся максимально плавной на медленном ПК. При уровне производительности «Портативный» или «Низкий», а также при «Уменьшить движение» темы всё равно стоят на месте."
+
+msgid "Looks"
+msgstr "Виды"
+
+msgid "A look keeps the settings that make the shelf look and sound the way it does. Applying one sets them all and reloads the screen."
+msgstr "Вид хранит настройки, которые делают полку такой, как она выглядит и звучит. Применение вида задаёт их все и перезагружает экран."
+
+msgid "Save the look you have now (theme, size, clock, order, filter and sound) under a name, and switch back to it later."
+msgstr "Сохраните текущий вид (тему, размер, часы, порядок, фильтр и звук) под именем и позже возвращайтесь к нему."
+
+msgid "Save the look you have now"
+msgstr "Сохранить текущий вид"
+
+msgid "24-hour clock"
+msgstr "24-часовые часы"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "Larger"
+msgstr "Крупнее"
+
+msgid "Largest"
+msgstr "Самый крупный"
+
+msgid "Text size"
+msgstr "Размер текста"
+
+msgid "How big the text and everything else is. Automatic goes by your screen's size and Android's font size."
+msgstr "Насколько большой текст и всё остальное. «Автоматически» определяется по размеру экрана и системному размеру шрифта Android."
+
+msgid "Resizing…"
+msgstr "Изменение размера…"
+
+msgid "Seamless play"
+msgstr "Бесшовная игра"
+
+msgid "Screen & TV"
+msgstr "Экран и ТВ"
+
+msgid "Which screen, fullscreen and fitting the picture to your TV."
+msgstr "Какой экран, полноэкранный режим и подгонка изображения под ваш ТВ."
+
+msgid "Full screen"
+msgstr "Полный экран"
+
+msgid "Window"
+msgstr "Окно"
+
+msgid "Screen mode"
+msgstr "Режим экрана"
+
+msgid "Full screen: like a console; a fullscreen game keeps the taskbar out of sight, and the Windows key or alt-tab bring it up. Window: (T)rustyShelf in a window you can move and size (it opens where you left it) and the taskbar always there, so you can click away any time. F11, or the quick menu, switches too."
+msgstr "Полный экран: как на консоли; полноэкранная игра держит панель задач вне поля зрения, а клавиша Windows или alt-tab её показывают. Окно: (T)rustyShelf в окне, которое можно двигать и менять по размеру (оно открывается там, где вы его оставили), и панель задач всегда на месте, так что можно уйти кликом в любой момент. F11 или быстрое меню тоже переключают."
+
+msgid "Hide the taskbar while games start and close"
+msgstr "Скрывать панель задач при запуске и закрытии игр"
+
+msgid "No taskbar flashing over the loading screen: it's hidden while a game starts and closes. While you play, a fullscreen game keeps it out of sight, and the Windows key or alt-tab bring it up."
+msgstr "Никаких мельканий панели задач поверх экрана загрузки: она скрыта, пока игра запускается и закрывается. Пока вы играете, полноэкранная игра держит её вне поля зрения, а клавиша Windows или alt-tab её показывают."
+
+msgid "Box shine"
+msgstr "Блик обложки"
+
+msgid "The shine that glides over the box front when you stop on a game. Less leaves it to the landed game; Off turns it off completely."
+msgstr "Блик, скользящий по лицевой стороне коробки, когда вы останавливаетесь на игре. «Меньше» оставляет его только игре, на которой вы остановились; «Выкл.» отключает полностью."
+
+msgid "How much (T)rustyShelf asks of your graphics card, and how much moves."
+msgstr "Сколько (T)rustyShelf требует от вашей видеокарты и сколько всего движется."
+
+msgid "Follow"
+msgstr "Как в"
+
+msgid "On tones down the startup ripple, the museum walk-in and the moving theme backgrounds (the shelf still slides)."
+msgstr "Вкл. смягчает пульсацию при запуске, проход по музею и движущиеся фоны тем (полка всё равно листается)."
+
+msgid "Less often"
+msgstr "Реже"
+
+msgid "The light that sweeps across a box when you stop on it. Less often: only once you stay on a box for a moment."
+msgstr "Свет, который пробегает по коробке, когда вы на ней останавливаетесь. «Реже»: только если вы задержитесь на коробке на мгновение."
+
+msgid "Volume"
+msgstr "Громкость"
+
+msgid "Aero: soft, pure and airy; each console's shelf plays in its own key. Melody: a soft piano; moving along the shelf plays the next note of a song. Music box: small steel tines. Disc-era: glassy, late-90s. Handheld: small and chirpy. Living room: warm and round. Your custom sounds are at the end of the list."
+msgstr "«Аэро»: мягкий, чистый и воздушный; полка каждой консоли играет в своей тональности. «Мелодия»: мягкое пианино; движение по полке играет следующую ноту песни. «Музыкальная шкатулка»: маленькие стальные язычки. «Эпоха дисков»: стеклянный, конца 90-х. «Портативная»: маленький и щебечущий. «Гостиная»: тёплый и округлый. Ваши звуки — в конце списка."
+
+msgid "Each console can play its own sound; the rest use the one above."
+msgstr "У каждой консоли может быть свой звук; остальные используют звук выше."
+
+msgid "Give a console its own sound."
+msgstr "Задать консоли собственный звук."
+
+msgid "All the same"
+msgstr "У всех одинаковый"
+
+msgid "Custom sounds"
+msgstr "Свои звуки"
+
+msgid "Sound files you've taken from a game (WAV, OGG, MP3 or FLAC). Name them for what they do (move or cursor, select or open, back or cancel, error) and (T)rustyShelf plays each at its moment; anything missing plays Aero's."
+msgstr "Звуковые файлы, взятые из игры (WAV, OGG, MP3 или FLAC). Назовите их по действию (перемещение или курсор, выбор или открытие, назад или отмена, ошибка) — и (T)rustyShelf сыграет каждый в свой момент; всё отсутствующее играет «Аэро»."
+
+msgid "Add sounds from a game's files to the list."
+msgstr "Добавить звуки из файлов игры в список."
+
+msgid "Tide"
+msgstr "Прилив"
+
+msgid "Dusk"
+msgstr "Сумерки"
+
+msgid "Pixel"
+msgstr "Пиксель"
+
+msgid "Zen"
+msgstr "Дзен"
+
+msgid "Quiet ambient music under the shelf, like a console's home screen. Drift: airy and warm. Night: darker and slower. Glow: a slow music-box lullaby. Tide: slow and deep, like waves. Dusk: a lo-fi evening with electric piano. Aurora: bright, high and glittering. Pixel: a quiet square-wave tune. Zen: a low drone and the odd harp string. It fades out when a game starts."
+msgstr "Тихая фоновая музыка под полкой, как домашний экран консоли. «Дрейф»: лёгкая и тёплая. «Ночь»: темнее и медленнее. «Свечение»: медленная колыбельная музыкальной шкатулки. «Прилив»: медленный и глубокий, как волны. «Сумерки»: лоу-фай вечер с электропианино. «Аврора»: яркая, высокая и искрящаяся. «Пиксель»: тихая мелодия квадратной волны. «Дзен»: низкий гул и редкие струны арфы. Она затихает, когда запускается игра."
+
+msgid "Your music"
+msgstr "Ваша музыка"
+
+msgid "Power On"
+msgstr "Включение"
+
+msgid "Orbit"
+msgstr "Орбита"
+
+msgid "Bloom"
+msgstr "Цветение"
+
+msgid "Boot sound volume"
+msgstr "Громкость звука запуска"
+
+msgid "How loud the boot sound plays, on its own: lower it without making the menu sounds quieter. It still follows the overall Volume."
+msgstr "Насколько громко звучит звук запуска сам по себе: уменьшите его, не приглушая звуки меню. Он всё равно следует общей «Громкости»."
+
+msgid "How long a console's boot screen stays up before the game starts (the built-in one; a console's own boot video plays to its end)."
+msgstr "Как долго экран запуска консоли остаётся до начала игры (встроенный; собственное видео запуска консоли проигрывается до конца)."
+
+msgid "A one-minute look at the basics: consoles, Details, Inspect, the quick menu, the Art Studio and where to add games."
+msgstr "За одну минуту о главном: консоли, «Подробности», «Осмотр», быстрое меню, «Студия обложек» и где добавлять игры."
+
+msgid "My shelves"
+msgstr "Мои полки"
+
+msgid "Each one is a shelf beside Home. Make one here (a name, then search your games), or press My shelves in any game's Details."
+msgstr "Каждая из них — полка рядом с «Главной». Создайте здесь (название, затем поиск ваших игр) или нажмите «Мои полки» в «Подробностях» любой игры."
+
+msgid "Shelves you make yourself, mixing games from any console: make one, name it, search for games to put on it."
+msgstr "Полки, которые вы создаёте сами, смешивая игры с любых консолей: создайте полку, назовите её, найдите игры, чтобы поместить на неё."
+
+msgid "Make one"
+msgstr "Создать"
+
+msgid "All games shelf"
+msgstr "Полка всех игр"
+
+msgid "A tab with your complete collection in alphabetical order, each game in its authentic box."
+msgstr "Вкладка со всей вашей коллекцией в алфавитном порядке, каждая игра — в своей подлинной коробке."
+
+msgid "Shows how much room each game takes on your drive, under its name and in Details: a console game's file, a PC game's install."
+msgstr "Показывает, сколько места занимает каждая игра на диске, под её названием и в «Подробностях»: файл консольной игры, установка ПК-игры."
+
+msgid "From every shelf"
+msgstr "Со всех полок"
+
+msgid "From this shelf"
+msgstr "С этой полки"
+
+msgid "The Surprise me case at the front of each shelf picks a random game: from all your consoles, or only the shelf you're on. Off takes the case away."
+msgstr "Коробка «Удиви меня» в начале каждой полки выбирает случайную игру: со всех ваших консолей или только с полки, на которой вы находитесь. «Выкл.» убирает коробку."
+
+msgid "Emulator case"
+msgstr "Коробка эмулятора"
+
+msgid "The Open Dolphin (or other emulator) case at the front of each console's shelf, which starts the emulator on its own. Off takes it away."
+msgstr "Коробка «Открыть Dolphin» (или другой эмулятор) в начале полки каждой консоли запускает эмулятор сама по себе. «Выкл.» убирает её."
+
+msgid "1 min"
+msgstr "1 мин"
+
+msgid "2 min"
+msgstr "2 мин"
+
+msgid "3 min"
+msgstr "3 мин"
+
+msgid "5 min"
+msgstr "5 мин"
+
+msgid "10 min"
+msgstr "10 мин"
+
+msgid "20 min"
+msgstr "20 мин"
+
+msgid "30 min"
+msgstr "30 мин"
+
+msgid "60 min"
+msgstr "60 мин"
+
+msgid "Slow"
+msgstr "Медленно"
+
+msgid "Attract mode pace"
+msgstr "Темп режима витрины"
+
+msgid "How long each box stays before the shelf moves on: about 7 seconds, 4 seconds or 2½ seconds."
+msgstr "Как долго каждая коробка остаётся, прежде чем полка двинется дальше: около 7 секунд, 4 секунды или 2½ секунды."
+
+msgid "Attract mode visits other consoles"
+msgstr "Режим витрины переходит к другим консолям"
+
+msgid "At the end of a shelf it wanders on to the next console. Off: it stays on the shelf it started on."
+msgstr "В конце полки он переходит на следующую консоль. Выкл.: остаётся на полке, с которой начал."
+
+msgid "Try attract mode"
+msgstr "Попробовать режим витрины"
+
+msgid "Settings closes and attract mode starts at once; any button, key or mouse movement stops it."
+msgstr "«Настройки» закрываются, и режим витрины запускается сразу; любая кнопка, клавиша или движение мыши останавливает его."
+
+msgid "Your collection's room. Changes preview live behind this page; all of them can also be changed inside the museum (Y)."
+msgstr "Комната вашей коллекции. Изменения предпросматриваются вживую за этой страницей; все их также можно менять внутри музея (Y)."
+
+msgid "Rooms"
+msgstr "Комнаты"
+
+msgid "Organization"
+msgstr "Организация"
+
+msgid "The Classic wall is one shelving wall. By maker groups the shelves into Nintendo, Sony and friends with an arcade, computers and a reading room; by genre does the same by game genre. Takes effect the next time the museum opens."
+msgstr "«Классическая стена» — одна стена со стеллажом. «Комнаты по производителям» группируют полки по разделам Nintendo, Sony и других производителей — с аркадой, компьютерами и читальным залом; «Комнаты по жанрам» делают то же по жанрам игр. Действует при следующем открытии музея."
+
+msgid "The whole room's light at once, cross-faded as you change it. Classic is the original look; Neon night lights each shelf in its console's colour; Lights out leaves only the TV and the shelves' own glow."
+msgstr "Свет всей комнаты сразу, с плавным переходом при смене. «Классика» — исходный вид; «Неоновая ночь» подсвечивает каждую полку цветом её консоли; «Свет выключен» оставляет только ТВ и собственное свечение полок."
+
+msgid "Body"
+msgstr "Корпус"
+
+msgid "The set's own design: a deep tube set, a 70s wood console with dials, or a modern flat panel. Works on any stand."
+msgstr "Собственный дизайн телевизора: глубокий кинескопный телевизор, деревянный телевизор 70-х с ручками или современная плоская панель. Работает на любой подставке."
+
+msgid "What's on when you switch it on. At the TV, up and down change the channel too; Shuffle all mixes the other three."
+msgstr "Что показывают, когда вы его включаете. У телевизора вверх и вниз тоже переключают канал; «Перемешать всё» смешивает три остальных."
+
+msgid "Sound from the set"
+msgstr "Звук от телевизора"
+
+msgid "Stereo and distance from where the TV stands: its sound sits with the set. Off: plain volume."
+msgstr "Стерео и расстояние от места, где стоит телевизор: звук привязан к самому телевизору. Выкл.: обычная громкость."
+
+msgid "Xbox (A B X Y)"
+msgstr "Xbox (A B X Y)"
+
+msgid "Nintendo (B A Y X)"
+msgstr "Nintendo (B A Y X)"
+
+msgid "Which button selects. Match my controller: A on the right with a Switch pad, as on a Switch; the bottom button with Xbox and PlayStation pads."
+msgstr "Какая кнопка выбирает. «Как у моего контроллера»: A справа на геймпаде Switch, как на Switch; нижняя кнопка — на геймпадах Xbox и PlayStation."
+
+msgid "PlayStation pad does nothing?"
+msgstr "Геймпад PlayStation не работает?"
+
+msgid "While Steam is open, Steam Input can take a DualSense or DualShock 4 for itself, and then (T)rustyShelf gets nothing from it. In Steam, open Settings → Controller and turn off Steam Input for PlayStation controllers, or close Steam while you use the shelf. If you start (T)rustyShelf from Steam (added as a non-Steam game), turn Steam Input off in its controller settings there instead."
+msgstr "Пока Steam открыт, Steam Input может забрать себе DualSense или DualShock 4, и тогда (T)rustyShelf от него ничего не получает. В Steam откройте «Настройки» → «Контроллер» и отключите Steam Input для контроллеров PlayStation или закройте Steam, пока пользуетесь полкой. Если вы запускаете (T)rustyShelf из Steam (добавив его как игру, не входящую в Steam), отключите Steam Input в настройках контроллера этой игры."
+
+msgid "How"
+msgstr "Как"
+
+msgid "Steam → Settings → Controller: turn off Steam Input for PlayStation controllers, or close Steam"
+msgstr "Steam → Настройки → Контроллер: отключите Steam Input для контроллеров PlayStation или закройте Steam"
+
+msgid "Choose a console or a PC game to edit its artwork."
+msgstr "Выберите консоль или ПК-игру, чтобы отредактировать её оформление."
+
+msgid "Choose how each console's box art looks or edit an individual game's artwork."
+msgstr "Выберите, как выглядят обложки каждой консоли, или отредактируйте оформление отдельной игры."
+
+msgid "Choose a PC game to open its Art Studio."
+msgstr "Выберите ПК-игру, чтобы открыть её «Студию обложек»."
+
+msgid "Choose the artwork for a PC game's box or disc."
+msgstr "Выберите оформление для коробки или диска ПК-игры."
+
+msgid "Downloads the LaunchBox game database again (about 110 MB) and rebuilds (T)rustyShelf's index of it, so newer picture types (reconstructed fronts and backs, new scans) show up in Art Studio. Your box art isn't touched; the old index keeps working until the new one is ready."
+msgstr "Снова скачивает базу игр LaunchBox (около 110 МБ) и перестраивает индекс (T)rustyShelf по ней, чтобы в «Студии обложек» появились новые типы изображений (восстановленные лицевые и задние стороны, новые сканы). Ваши обложки не затрагиваются; старый индекс продолжает работать, пока новый не готов."
+
+msgid "Covers, backs, spines and discs for new games, in the background, the way each console's shelf style asks. Searching sends game titles to LaunchBox, libretro, GameTDB and GamesDatabase.org; no accounts needed. With a SteamGridDB key, PC games with no cover get a poster from SteamGridDB too (their titles are sent there)."
+msgstr "Обложки, задние стороны, корешки и диски для новых игр — в фоне, как требует стиль полки каждой консоли. При поиске названия игр отправляются в LaunchBox, libretro, GameTDB и GamesDatabase.org; аккаунты не нужны. С ключом SteamGridDB ПК-игры без обложки тоже получат постер из SteamGridDB (их названия отправляются туда)."
+
+msgid "Covers, backs, spines and discs for new games, in the background. Searching sends game titles to LaunchBox, libretro, GameTDB and GamesDatabase.org; no accounts needed. With a SteamGridDB key, PC games with no cover get a poster from SteamGridDB too (their titles are sent there)."
+msgstr "Обложки, задние стороны, корешки и диски для новых игр — в фоне. При поиске названия игр отправляются в LaunchBox, libretro, GameTDB и GamesDatabase.org; аккаунты не нужны. С ключом SteamGridDB ПК-игры без обложки тоже получат постер из SteamGridDB (их названия отправляются туда)."
+
+msgid "One press: a box art download that stopped part way (cancelled, an update, the app closed) picks up where it was, with the same consoles and parts. With nothing to resume, every console still missing covers, backs, spines or discs gets them. Pictures you already have are kept."
+msgstr "Одно нажатие: загрузка обложек, остановленная на полпути (отменена, обновление, приложение закрыто), продолжается с того же места, с теми же консолями и частями. Если продолжать нечего, обложки, задние стороны, корешки или диски получат все консоли, у которых их ещё нет. Уже имеющиеся картинки сохраняются."
+
+msgid "Get"
+msgstr "Получить"
+
+msgid "Resume box art download"
+msgstr "Продолжить загрузку обложек"
+
+msgid "Checking what you have"
+msgstr "Проверка, что уже есть"
+
+msgid "Hidden games & tiles"
+msgstr "Скрытые игры и плитки"
+
+msgid "Games and shelf tiles (Open emulator, Surprise me) you hid from their Details panel. Bring any of them back here."
+msgstr "Игры и плитки полок («Открыть эмулятор», «Удиви меня»), которые вы скрыли через панель «Подробности». Любую из них можно вернуть здесь."
+
+msgid "Saves the first 20 seconds of a console game's YouTube trailer as a small clip, so it plays behind the shelf and in Details just like a Steam trailer. Made the first time you rest on a game, never in bulk, and kept in (T)rustyShelf's data folder (the Steam and console clips share 400 MB; the oldest go first). With a ScreenScraper account, a real gameplay clip comes first; with an IGDB key, the game's official trailer next. Videos that look like another game's (a demo disc, a top 10) are skipped, and Change trailer in a game's Details picks one yourself."
+msgstr "Сохраняет первые 20 секунд YouTube-трейлера консольной игры как небольшой клип, чтобы он играл за полкой и в «Подробностях», как трейлер Steam. Создаётся при первом наведении на игру, никогда не массово, и хранится в папке данных (T)rustyShelf (клипы Steam и консольные делят 400 МБ; самые старые удаляются первыми). С аккаунтом ScreenScraper сначала берётся настоящий игровой клип; с ключом IGDB — затем официальный трейлер игры. Видео, похожие на другую игру (демо-диск, топ-10), пропускаются, а «Сменить трейлер» в «Подробностях» игры позволяет выбрать один вручную."
+
+msgid "1 second"
+msgstr "1 секунда"
+
+msgid "1.5 seconds"
+msgstr "1,5 секунды"
+
+msgid "2 seconds"
+msgstr "2 секунды"
+
+msgid "3 seconds"
+msgstr "3 секунды"
+
+msgid "5 seconds"
+msgstr "5 секунд"
+
+msgid "8 seconds"
+msgstr "8 секунд"
+
+msgid "10 seconds"
+msgstr "10 секунд"
+
+msgid "15 seconds"
+msgstr "15 секунд"
+
+msgid "More screenshots, missing game info and official trailers in each game's Details. Free with a Twitch developer account: the page walks you through it."
+msgstr "Больше скриншотов, недостающие сведения об играх и официальные трейлеры в «Подробностях» каждой игры. Бесплатно с аккаунтом разработчика Twitch: страница проведёт вас по шагам."
+
+msgid "Your RomM server's games on your shelves: (T)rustyShelf's full box art and manuals for them, and a game not on this device yet is downloaded when you press Play."
+msgstr "Игры вашего сервера RomM на ваших полках: (T)rustyShelf даёт для них полные обложки и руководства, а игра, которой ещё нет на этом устройстве, скачивается при нажатии «Играть»."
+
+msgid "Runs a small web page on your home network for paired phones. Only phones that scanned the code (or typed the PIN) can use it; nothing is reachable from the internet. Windows may ask the first time whether to allow (T)rustyShelf on your network: choose Private networks."
+msgstr "Запускает небольшую веб-страницу в вашей домашней сети для привязанных телефонов. Пользоваться ею могут только телефоны, которые отсканировали код (или ввели PIN); из интернета ничего недоступно. Windows может при первом запуске спросить, разрешить ли (T)rustyShelf доступ к вашей сети: выберите «Частные сети»."
+
+msgid "Start (T)rustyShelf at login"
+msgstr "Запускать (T)rustyShelf при входе"
+
+msgid "Makes the Home button open (T)rustyShelf, like a console. Android asks you to pick the Home app on its own screen; pick (T)rustyShelf there (or your old launcher to undo it)."
+msgstr "Заставляет кнопку «Главная» открывать (T)rustyShelf, как на консоли. Android сам попросит выбрать приложение «Главная» на отдельном экране; выберите там (T)rustyShelf (или старый лаунчер, чтобы отменить это)."
+
+msgid "Keep the PC awake during long jobs"
+msgstr "Не давать ПК засыпать во время долгих задач"
+
+msgid "While box art downloads, Export or Import everything runs, Add games reads a folder or the box art database is rebuilt, the PC doesn't go to sleep. The screen can still turn off. It goes back to normal as soon as the job ends."
+msgstr "Пока загружаются обложки, идёт «Экспорт всего» или «Импорт всего», «Добавление игр» читает папку или перестраивается база обложек, ПК не засыпает. Экран по-прежнему может выключиться. Как только задача закончится, всё станет как обычно."
+
+msgid "Saves your settings, favourites and play history to a file you can restore later or on a new device. Keys and passwords aren't included."
+msgstr "Сохраняет ваши настройки, избранное и историю игр в файл, который можно восстановить позже или на новом устройстве. Ключи и пароли в него не входят."
+
+msgid "Saves your settings, favourites, play history, Art Studio and manual picks, and your sound and theme choices to a file you can restore later or on a new PC."
+msgstr "Сохраняет ваши настройки, избранное, историю игр, выбор в «Студии обложек» и руководствах, а также выбранные звуки и темы в файл, который можно восстановить позже или на новом ПК."
+
+msgid "Include keys and passwords"
+msgstr "Включать ключи и пароли"
+
+msgid "Puts your API keys and passwords in the next backup as plain text, so they work on another PC too. Anyone with that file can use them: keep it private. Off, they stay locked to your account on this PC and have to be entered again elsewhere."
+msgstr "Добавляет ваши ключи API и пароли в следующую резервную копию открытым текстом, чтобы они работали и на другом ПК. Любой, у кого есть этот файл, сможет ими воспользоваться: храните его в тайне. Если выключено, они остаются привязанными к вашей учётной записи на этом ПК, и на другом устройстве их придётся ввести заново."
+
+msgid "Your next backup includes your keys and passwords as plain text. Keep that file private."
+msgstr "В следующую резервную копию войдут ваши ключи и пароли открытым текстом. Храните этот файл в тайне."
+
+msgid "Loads a backup file. Keys and passwords in it are used; otherwise your current ones stay. Picks come back the next time (T)rustyShelf starts."
+msgstr "Загружает файл резервной копии. Ключи и пароли из него используются; если их там нет, остаются ваши текущие. Ваш выбор вернётся при следующем запуске (T)rustyShelf."
+
+msgid "Export everything"
+msgstr "Экспортировать всё"
+
+msgid "Your settings, favourites and play history, everything (T)rustyShelf downloaded (box art, manuals, the box art database) and the art kept next to your games, copied into a folder you choose. Take it to another PC and use Import everything there. Sign-ins aren't included. Choose the same folder again later and the earlier export is updated: only what's new or changed is copied."
+msgstr "Ваши настройки, избранное и история игр, всё, что скачал (T)rustyShelf (обложки, руководства, база обложек), и изображения, хранящиеся рядом с вашими играми, копируются в выбранную вами папку. Перенесите её на другой ПК и там выберите «Импортировать всё». Входы в аккаунты не включаются. Если позже выбрать ту же папку ещё раз, прежний экспорт обновится: скопируется только новое и изменившееся."
+
+msgid "Exporting…"
+msgstr "Экспорт…"
+
+msgid "Export"
+msgstr "Экспорт"
+
+msgid "Pause or resume"
+msgstr "Пауза или продолжение"
+
+msgid "Press again to cancel"
+msgstr "Нажмите ещё раз, чтобы отменить"
+
+msgid "Import everything"
+msgstr "Импортировать всё"
+
+msgid "Copies an export into this (T)rustyShelf: its settings and downloads replace these (your current settings are kept beside them as a backup file), art goes back next to your games, then (T)rustyShelf starts again. Account keys may need entering again."
+msgstr "Копирует экспорт в этот (T)rustyShelf: его настройки и загрузки заменяют текущие (ваши текущие настройки сохраняются рядом как файл резервной копии), изображения возвращаются рядом с вашими играми, после чего (T)rustyShelf запускается заново. Ключи аккаунтов может потребоваться ввести заново."
+
+msgid "Importing…"
+msgstr "Импорт…"
+
+msgid "Scrolls the shelf by itself for about 45 seconds, switching effects off one at a time, and writes how smooth each was to the log. Leave the controller alone while it runs; Esc stops it."
+msgstr "Сама прокручивает полку около 45 секунд, по очереди отключая эффекты, и записывает в журнал, насколько плавно каждый из них работал. Не трогайте контроллер, пока идёт тест; Esc останавливает его."
+
+msgid "Run"
+msgstr "Запустить"
+
+msgid "(T)rustyShelf"
+msgstr "(T)rustyShelf"
+
+msgid ". A console-style front end for your emulators, Steam and media apps."
+msgstr ". Консольная оболочка для ваших эмуляторов, Steam и медиаприложений."
+
+msgid "What changed in each version of (T)rustyShelf. Choose a version to see its changes."
+msgstr "Что изменилось в каждой версии (T)rustyShelf. Выберите версию, чтобы увидеть её изменения."
+
+msgid "Looks on the beta page for a newer (T)rustyShelf. Update now downloads it, keeps a safety copy of your settings and restarts into it; your settings, games and data folder stay as they are. Press again while it downloads to cancel."
+msgstr "Ищет на странице бета-версии более новый (T)rustyShelf. «Обновить сейчас» скачивает обновление, сохраняет резервную копию ваших настроек и перезапускает (T)rustyShelf в новой версии; ваши настройки, игры и папка данных остаются как были. Нажмите ещё раз во время загрузки, чтобы отменить."
+
+msgid "Undo the update's settings changes"
+msgstr "Отменить изменения настроек после обновления"
+
+msgid "Puts back your settings, favourites, play history and picks from the safety copy made just before (T)rustyShelf updated to this version. (T)rustyShelf restarts to do it."
+msgstr "Возвращает ваши настройки, избранное, историю игр и выбор из резервной копии, созданной непосредственно перед тем, как (T)rustyShelf обновился до этой версии. Для этого (T)rustyShelf перезапускается."
+
+msgid "Press again: (T)rustyShelf restarts with your settings from before the update"
+msgstr "Нажмите ещё раз: (T)rustyShelf перезапустится с настройками, которые были до обновления"
+
+msgid "Settings you set once, or rarely need."
+msgstr "Настройки, которые задают один раз или редко используют."
+
+msgid "Everything else on this tab: settings you set once, or rarely need."
+msgstr "Всё остальное на этой вкладке: настройки, которые задают один раз или редко используют."
+
+msgid "Steam, Epic, GOG, Ubisoft, EA and Xbox: which stores' games go on the PC shelf."
+msgstr "Steam, Epic, GOG, Ubisoft, EA и Xbox: игры каких магазинов попадают на полку ПК."
+
+msgid "Decomps and recomps, PC ports, Playnite and Quiver Launcher games, any program: the Custom shelf."
+msgstr "Декомпиляции и рекомпиляции, ПК-порты, игры Playnite и Quiver Launcher, любые программы — полка «Свои»."
+
+msgid "Media apps"
+msgstr "Медиа-приложения"
+
+msgid "Stremio and Nuvio on the Media shelf."
+msgstr "Stremio и Nuvio на полке «Медиа»."
+
+msgid "Your consoles, their emulators and your games: where (T)rustyShelf finds them and what goes on the shelves."
+msgstr "Ваши консоли, их эмуляторы и ваши игры: где (T)rustyShelf их находит и что попадает на полки."
+
+msgid "Motion & effects"
+msgstr "Движение и эффекты"
+
+msgid "Which games have a video, console trailer clips, and folders of your own videos."
+msgstr "У каких игр есть видео, фрагменты трейлеров консолей и папки с вашими собственными видео."
+
+msgid "Look"
+msgstr "Вид"
+
+msgid "How (T)rustyShelf looks and moves: theme, size, clock, effects and video previews."
+msgstr "Как (T)rustyShelf выглядит и движется: тема, размер, часы, эффекты и видеопревью."
+
+msgid "Interface sounds, menu music and songs."
+msgstr "Звуки интерфейса, музыка меню и песни."
+
+msgid "Reading"
+msgstr "Чтение"
+
+msgid "The museum's reading corner: your magazines and strategy guides, and finding more on the Internet Archive."
+msgstr "Уголок чтения музея: ваши журналы и руководства по стратегиям, а также поиск новых на Internet Archive."
+
+msgid "Box art & media"
+msgstr "Обложки и медиа"
+
+msgid "Covers, manuals and magazines: where they come from and when they download."
+msgstr "Обложки, руководства и журналы: откуда они берутся и когда скачиваются."
+
+msgid "Emulator setup"
+msgstr "Настройка эмуляторов"
+
+msgid "(T)rustyShelf sets each emulator up the way the shelf works best: your controller as player 1, the Home menu's hotkeys, one BIOS folder. Everything is backed up first; each console's own page has Undo."
+msgstr "(T)rustyShelf настраивает каждый эмулятор так, как лучше всего работает с полкой: ваш контроллер как игрок 1, горячие клавиши меню «Главная», одна папка BIOS. Сначала всё резервируется; на отдельной странице каждой консоли есть «Отменить»."
+
+msgid "Your controller, the Home menu's hotkeys and a BIOS folder set up in each emulator, all at once."
+msgstr "Ваш контроллер, горячие клавиши меню «Главная» и папка BIOS — всё настраивается в каждом эмуляторе сразу."
+
+msgid "Leaving a game"
+msgstr "Выход из игры"
+
+msgid "Your phone as a remote and keyboard: browse, start a game, read its manual."
+msgstr "Ваш телефон как пульт и клавиатура: просматривайте игры, запускайте игру, читайте её руководство."
+
+msgid "Your controller, setting up emulators, and how to leave a game."
+msgstr "Ваш контроллер, настройка эмуляторов и выход из игры."
+
+msgid "When nobody has touched anything for a while, the shelf drifts through your games on its own. Any button stops it."
+msgstr "Когда долго никто ничего не трогает, полка сама неторопливо листает ваши игры. Любая кнопка останавливает её."
+
+msgid "After a few idle minutes the shelf browses by itself, like a store display."
+msgstr "Через несколько минут без ввода полка сама листает игры, как витрина магазина."
+
+msgid "Shelf & museum"
+msgstr "Полка и музей"
+
+msgid "What the shelf does by itself, and the museum room."
+msgstr "Что полка делает сама и что есть в комнате музея."
+
+msgid "Kid mode"
+msgstr "Детский режим"
+
+msgid "Kid mode keeps Settings, hiding, renaming, box art and Exit behind a PIN, and shows only the shelves you tick. Playing, Details, manuals and the museum work as usual."
+msgstr "Детский режим прячет Настройки, скрытие, переименование, обложки и Выход за PIN и показывает только отмеченные вами полки. Игры, Подробности, руководства и музей работают как обычно."
+
+msgid "A PIN for Settings, and only the shelves you choose."
+msgstr "PIN для Настроек и только выбранные вами полки."
+
+msgid "Help"
+msgstr "Справка"
+
+msgid "Updates, help, and your settings themselves."
+msgstr "Обновления, справка и сами ваши настройки."
+
+msgid "Fix"
+msgstr "Исправить"
+
+msgid "Add the folder its games are in"
+msgstr "Добавить папку с её играми"
+
+msgid "Choose the emulator that plays it"
+msgstr "Выбрать эмулятор, который её запускает"
+
+msgid "Copied from your own console into its BIOS folder"
+msgstr "Скопировано с вашей консоли в её папку BIOS"
+
+msgid "Controller, Home menu hotkeys and a BIOS folder in one go"
+msgstr "Контроллер, горячие клавиши меню «Главная» и папка BIOS за один раз"
+
+msgid "An account stopped working"
+msgstr "Аккаунт перестал работать"
+
+msgid "Connect IGDB for more screenshots and game info"
+msgstr "Подключить IGDB для дополнительных скриншотов и информации об играх"
+
+msgid "Free with a Twitch developer account, about 5 minutes"
+msgstr "Бесплатно с аккаунтом разработчика Twitch, около 5 минут"
+
+msgid "No emulator here can be set up yet"
+msgstr "Пока ни один эмулятор здесь нельзя настроить"
+
+msgid "(T)rustyShelf sets up RetroArch, Dolphin, DuckStation, PCSX2 and PPSSPP. Choose one for a console in Library first."
+msgstr "(T)rustyShelf настраивает RetroArch, Dolphin, DuckStation, PCSX2 и PPSSPP. Сначала выберите один из них для консоли в Библиотеке."
+
+msgid "Sets up every emulator below that isn't set up yet, with each console's usual switches. Your files are backed up first; each console's own page has Undo."
+msgstr "Настраивает каждый эмулятор ниже, который ещё не настроен, со стандартными настройками для каждой консоли. Сначала ваши файлы резервируются; на отдельной странице каждой консоли есть «Отменить»."
+
+msgid "Setting up…"
+msgstr "Настройка…"
+
+msgid "Couldn't set them up"
+msgstr "Не удалось их настроить"
+
+msgid "Nothing left to set up"
+msgstr "Настраивать больше нечего"
+
+msgid "Other emulators"
+msgstr "Другие эмуляторы"
+
+msgid "Eden, Cemu, Azahar, RPCS3, Xenia and the rest keep the controls you set in them."
+msgstr "Eden, Cemu, Azahar, RPCS3, Xenia и остальные сохраняют управление, которое вы задали в них."
+
+msgid "Kid mode is on. Enter the PIN to change settings."
+msgstr "Детский режим включён. Введите PIN, чтобы изменить настройки."
+
+msgid "The PIN chosen when Kid mode was turned on."
+msgstr "PIN, заданный при включении детского режима."
+
+msgid "Enter the PIN"
+msgstr "Введите PIN"
+
+msgid "Forgot the PIN?"
+msgstr "Забыли PIN?"
+
+msgid "Close (T)rustyShelf, open config.json in its data folder and delete the \"kid\" part; Kid mode is off when it starts again"
+msgstr "Закройте (T)rustyShelf, откройте config.json в папке его данных и удалите часть \"kid\"; при следующем запуске детский режим будет выключен."
+
+msgid "That's not the PIN"
+msgstr "Неверный PIN"
+
+msgid "Only the shelves ticked below show, and Settings, hiding, renaming, box art and Exit need the PIN. Playing, Details, manuals and the museum work as usual."
+msgstr "Показываются только отмеченные ниже полки, а для Настроек, скрытия, переименования, обложек и Выхода нужен PIN. Игры, Подробности, руководства и музей работают как обычно."
+
+msgid "Choose a PIN first, just below"
+msgstr "Сначала задайте PIN чуть ниже"
+
+msgid "4 to 8 digits. (T)rustyShelf keeps only a scrambled copy, never the PIN itself."
+msgstr "4–8 цифр. (T)rustyShelf хранит только нечитаемую копию, а не сам PIN."
+
+msgid "Type it"
+msgstr "Введите PIN"
+
+msgid "Set · press to change it"
+msgstr "Задан · нажмите, чтобы изменить"
+
+msgid "Choose one before turning Kid mode on"
+msgstr "Задайте PIN перед включением детского режима"
+
+msgid "A PIN is 4 to 8 digits"
+msgstr "PIN состоит из 4–8 цифр"
+
+msgid "PIN changed"
+msgstr "PIN изменён"
+
+msgid "PIN set: now turn Kid mode on"
+msgstr "PIN задан: теперь включите детский режим"
+
+msgid "Shelves kids can see"
+msgstr "Полки, доступные детям"
+
+msgid "Close (T)rustyShelf, open config.json in its data folder and delete the \"kid\" part"
+msgstr "Закройте (T)rustyShelf, откройте config.json в папке его данных и удалите часть \"kid\""
+
+msgid "Achievements unlock inside each emulator, with its own pop-up as you play. Sign in once per emulator (not per console): RetroArch covers every console you play in it, Dolphin covers GameCube and Wii."
+msgstr "Достижения открываются внутри каждого эмулятора, с его собственным всплывающим окном во время игры. Войдите один раз в каждый эмулятор (а не для каждой консоли): RetroArch охватывает все консоли, в которых вы играете через него, Dolphin — GameCube и Wii."
+
+msgid "Your emulators"
+msgstr "Ваши эмуляторы"
+
+msgid "Your progress in (T)rustyShelf (optional)"
+msgstr "Ваш прогресс в (T)rustyShelf (необязательно)"
+
+msgid "Progress on each game's details, and a summary after you play. Needs your username and web API key below; the pop-ups in your games don't."
+msgstr "Прогресс в подробностях каждой игры и сводка после игры. Нужны имя пользователя и ключ Web API ниже; для всплывающих окон в играх они не нужны."
+
+msgid "Hardcore"
+msgstr "Хардкор"
+
+msgid "Softcore"
+msgstr "Софткор"
+
+msgid "Points shown"
+msgstr "Показывать очки"
+
+msgid "Which of your RetroAchievements points the top corner and the Quick menu show: hardcore or softcore."
+msgstr "Какие ваши очки RetroAchievements показываются в верхнем углу и в Быстром меню: хардкор или софткор."
+
+msgid "Test connection"
+msgstr "Проверить соединение"
+
+msgid "Your own RomM server's games join your shelves, with (T)rustyShelf's full box art, manuals and achievements. A game that isn't on this device yet has a cloud on its case and is downloaded into its console's games folder when you press Play."
+msgstr "Игры с вашего собственного сервера RomM добавляются на ваши полки вместе с полными обложками, руководствами и достижениями (T)rustyShelf. У игры, которой ещё нет на этом устройстве, на коробке есть значок облака, и при нажатии «Играть» она скачивается в папку игр своей консоли."
+
+msgid "Server address"
+msgstr "Адрес сервера"
+
+msgid "Pair (T)rustyShelf with RomM"
+msgstr "Сопрячь (T)rustyShelf с RomM"
+
+msgid "Shows a QR code: scan it with your phone, sign in to RomM there and approve (T)rustyShelf. No password is typed here, and RomM keeps (T)rustyShelf signed in. Needs RomM 5.0 or newer (older: Pair with a code, below)."
+msgstr "Показывает QR-код: отсканируйте его телефоном, войдите там в RomM и подтвердите (T)rustyShelf. Пароль здесь не вводится, и RomM сохраняет вход (T)rustyShelf. Нужен RomM 5.0 или новее (для старых версий: «Сопряжение по коду» ниже)."
+
+msgid "Pair again"
+msgstr "Сопрячь снова"
+
+msgid "Pair with a code"
+msgstr "Сопряжение по коду"
+
+msgid "In RomM: your profile → Client API tokens → Pair, then type the 8-digit code here (RomM 4.8 and newer)."
+msgstr "В RomM: ваш профиль → Client API tokens → Pair, затем введите здесь 8-значный код (RomM 4.8 и новее)."
+
+msgid "8-digit code"
+msgstr "8-значный код"
+
+msgid "Test the connection"
+msgstr "Проверить соединение"
+
+msgid "Checks the address and the pairing."
+msgstr "Проверяет адрес и сопряжение."
+
+msgid "Look for new games now"
+msgstr "Искать новые игры сейчас"
+
+msgid "(T)rustyShelf checks RomM for new and changed games by itself a little after it starts; this does it now."
+msgstr "(T)rustyShelf сам проверяет RomM на новые и изменённые игры вскоре после запуска; здесь это можно сделать сейчас."
+
+msgid "Sync"
+msgstr "Синхронизировать"
+
+msgid "Off: only RomM games you've already downloaded show on the shelves."
+msgstr "Выкл.: на полках показываются только уже скачанные игры из RomM."
+
+msgid "Skip the HTTPS certificate check"
+msgstr "Не проверять сертификат HTTPS"
+
+msgid "Only for a home server with its own (self-signed) certificate. Leave off otherwise."
+msgstr "Только для домашнего сервера с собственным (самоподписанным) сертификатом. В остальных случаях не включать."
+
+msgid "Sign out of RomM"
+msgstr "Выйти из RomM"
+
+msgid "Forgets the pairing and RomM's list of games on this device. Games you downloaded stay where they are."
+msgstr "Забывает сопряжение и список игр RomM на этом устройстве. Скачанные игры остаются на месте."
+
+msgid "Sign out"
+msgstr "Выйти"
+
+msgid "Signed out of RomM"
+msgstr "Выход из RomM выполнен"
+
+msgid "Key"
+msgstr "Ключ"
+
+msgid "Test the key"
+msgstr "Проверить ключ"
+
+msgid "The big game database behind many launchers makes each game's Details fuller. Optional and free: everything works without it."
+msgstr "Большая база игр, на которой работают многие лаунчеры, делает «Подробности» каждой игры полнее. Необязательно и бесплатно: всё работает и без неё."
+
+msgid "(T)rustyShelf now looks your console games up on IGDB in the background, one at a time and never while you play: a game with fewer than 10 screenshots is topped up, and a missing description, genres, developer or release date is filled in (what LaunchBox already has stays). Opening a game's Details looks it up straight away. Each game is looked up once and kept."
+msgstr "Теперь (T)rustyShelf ищет ваши консольные игры в IGDB в фоне, по одной и никогда во время игры: игра, у которой меньше 10 скриншотов, дополняется ими, а отсутствующие описание, жанры, разработчик или дата выхода заполняются (то, что уже есть в LaunchBox, остаётся). При открытии «Подробностей» игры она запрашивается сразу. Каждая игра запрашивается один раз, результат сохраняется."
+
+msgid "What you get"
+msgstr "Что вы получите"
+
+msgid "More screenshots"
+msgstr "Больше скриншотов"
+
+msgid "Up to 10 a game"
+msgstr "До 10 на игру"
+
+msgid "A game with only a few screenshots in Details' Media gets more from IGDB, downloaded once and kept."
+msgstr "Игра, у которой в «Подробностях» → «Медиа» всего несколько скриншотов, получит ещё из IGDB; они скачиваются один раз и сохраняются."
+
+msgid "Game info filled in where it's missing"
+msgstr "Информация об игре заполняется, где её не хватает"
+
+msgid "Description, genres, developer, release date"
+msgstr "Описание, жанры, разработчик, дата выхода"
+
+msgid "Only what LaunchBox's database doesn't have for a game: nothing it has is replaced."
+msgstr "Только то, чего нет у игры в базе LaunchBox: ничего из имеющегося не заменяется."
+
+msgid "Official trailers"
+msgstr "Официальные трейлеры"
+
+msgid "The game's own trailer in Details"
+msgstr "Собственный трейлер игры в «Подробностях»"
+
+msgid "IGDB lists the official trailers for many games."
+msgstr "IGDB хранит официальные трейлеры многих игр."
+
+msgid "Free"
+msgstr "Бесплатно"
+
+msgid "With a Twitch developer account"
+msgstr "С аккаунтом разработчика Twitch"
+
+msgid "IGDB is run by Twitch. Its key is free: you register a small \"application\" on Twitch's developer site and copy two codes from it."
+msgstr "IGDB принадлежит Twitch. Ключ бесплатный: зарегистрируйте небольшое \"приложение\" на сайте разработчиков Twitch и скопируйте из него два кода."
+
+msgid "About 5 minutes"
+msgstr "Около 5 минут"
+
+msgid "2. Register your application"
+msgstr "2. Зарегистрируйте приложение"
+
+msgid "Applications → Register Your Application"
+msgstr "Applications → Register Your Application"
+
+msgid "In the console, open Applications and press Register Your Application, then fill it in as below and press Create."
+msgstr "В консоли откройте Applications, нажмите Register Your Application, затем заполните форму как ниже и нажмите Create."
+
+msgid "Anything, like (T)rustyShelf"
+msgstr "Что угодно, например (T)rustyShelf"
+
+msgid "Any name Twitch accepts. Only you see it."
+msgstr "Любое имя, которое примет Twitch. Его видите только вы."
+
+msgid "OAuth Redirect URL"
+msgstr "URL перенаправления OAuth"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Application Integration"
+msgstr "Application Integration"
+
+msgid "Pick Application Integration from the list."
+msgstr "Выберите Application Integration из списка."
+
+msgid "Client type"
+msgstr "Тип клиента"
+
+msgid "Confidential"
+msgstr "Confidential"
+
+msgid "Choose Confidential."
+msgstr "Выберите Confidential."
+
+msgid "3. Copy the Client ID and a New Secret"
+msgstr "3. Скопируйте Client ID и нажмите New Secret"
+
+msgid "Manage your application"
+msgstr "Manage your application"
+
+msgid "Back in Applications, press Manage beside it. Copy the Client ID, then press New Secret and copy the secret too (Twitch shows it only once)."
+msgstr "Вернитесь в Applications и нажмите Manage рядом с приложением. Скопируйте Client ID, затем нажмите New Secret и скопируйте секрет тоже (Twitch показывает его только один раз)."
+
+msgid "4. Paste both here"
+msgstr "4. Вставьте оба значения сюда"
+
+msgid "Client ID"
+msgstr "Client ID"
+
+msgid "Your Twitch app's Client ID. Stored encrypted."
+msgstr "Client ID вашего приложения Twitch. Хранится в зашифрованном виде."
+
+msgid "Client Secret"
+msgstr "Client Secret"
+
+msgid "Your Twitch app's Client Secret. Stored encrypted, sent only to Twitch."
+msgstr "Client Secret вашего приложения Twitch. Хранится в зашифрованном виде и отправляется только в Twitch."
+
+msgid "5. Test"
+msgstr "5. Проверка"
+
+msgid "Asks Twitch for an IGDB token with these. Once it works, (T)rustyShelf starts looking for screenshots and game info for your games."
+msgstr "Запрашивает у Twitch токен IGDB с этими данными. Когда это заработает, (T)rustyShelf начнёт искать для ваших игр скриншоты и информацию о них."
+
+msgid "Community-made posters for your games, offered in Art Studio next to the real box scans (Pick exact on the Front; the HD shelf style may use them), and, with automatic box art on, a poster for PC games, ports and recomps that have no cover (their titles are sent to SteamGridDB). Optional."
+msgstr "Созданные сообществом постеры для ваших игр, доступные в Студии обложек рядом с настоящими сканами коробок («Точный выбор» на вкладке «Передняя»; стиль полки HD может их использовать), а при включённом автоматическом скачивании обложек — постер для игр для ПК, портов и рекомпиляций, у которых нет обложки (их названия отправляются в SteamGridDB). Необязательно."
+
+msgid "Only if ScreenScraper gave you a developer login of your own (devid, often your username). If left blank, your username above is used."
+msgstr "Только если ScreenScraper выдал вам собственный логин разработчика (devid, часто это ваше имя пользователя). Если оставить поле пустым, используется имя пользователя выше."
+
+msgid "Your developer ID or username"
+msgstr "Ваш ID разработчика или имя пользователя"
+
+msgid "Test the account"
+msgstr "Проверить аккаунт"
+
+msgid "1. Open Dolphin. 2. Config → Achievements. 3. Log in with your RetroAchievements username and password, then tick Enable. 4. Close Dolphin. (T)rustyShelf checks again when you come back."
+msgstr "1. Откройте Dolphin. 2. Config → Achievements. 3. Войдите с именем пользователя и паролем RetroAchievements, затем отметьте Enable. 4. Закройте Dolphin. (T)rustyShelf проверит снова, когда вы вернётесь."
+
+msgid "1. Open PPSSPP. 2. Settings → Tools → RetroAchievements. 3. Log in with your RetroAchievements account. 4. Close PPSSPP. (T)rustyShelf checks again when you come back."
+msgstr "1. Откройте PPSSPP. 2. Settings → Tools → RetroAchievements. 3. Войдите в свой аккаунт RetroAchievements. 4. Закройте PPSSPP. (T)rustyShelf проверит снова, когда вы вернётесь."
+
+msgid "1. Open PCSX2. 2. Settings → Achievements. 3. Tick Enable Achievements, then press Login. 4. Close PCSX2. (T)rustyShelf checks again when you come back."
+msgstr "1. Откройте PCSX2. 2. Settings → Achievements. 3. Отметьте Enable Achievements, затем нажмите Login. 4. Закройте PCSX2. (T)rustyShelf проверит снова, когда вы вернётесь."
+
+msgid "1. Open DuckStation. 2. Settings → Achievements. 3. Tick Enable Achievements, then press Login. 4. Close DuckStation. (T)rustyShelf checks again when you come back."
+msgstr "1. Откройте DuckStation. 2. Settings → Achievements. 3. Отметьте Enable Achievements, затем нажмите Login. 4. Закройте DuckStation. (T)rustyShelf проверит снова, когда вы вернётесь."
+
+msgid "1. Open RetroArch. 2. Settings → Achievements: turn Achievements on. 3. Enter your RetroAchievements username and password there. 4. Close RetroArch. (T)rustyShelf checks again when you come back. One sign-in covers every console you play in RetroArch."
+msgstr "1. Откройте RetroArch. 2. Settings → Achievements: включите Achievements. 3. Введите там имя пользователя и пароль RetroAchievements. 4. Закройте RetroArch. (T)rustyShelf проверит снова, когда вы вернётесь. Один вход действует для всех консолей, в которых вы играете через RetroArch."
+
+msgid "PS3 trophies are the games' own, saved by RPCS3 on this PC: there's nothing to sign in to. They show on a game's details once you've played it in RPCS3."
+msgstr "Трофеи PS3 принадлежат самим играм и сохраняются RPCS3 на этом ПК: входить никуда не нужно. Они показываются в подробностях игры после того, как вы сыграете в неё в RPCS3."
+
+msgid "Xbox 360 achievements are the games' own, saved by Xenia for its profile (no RetroAchievements account). 1. Open Xenia. 2. Profiles: create a profile (it stays on this PC) and sign in with it. 3. Close Xenia. (T)rustyShelf checks again when you come back."
+msgstr "Достижения Xbox 360 принадлежат самим играм, Xenia сохраняет их для своего профиля (аккаунт RetroAchievements не нужен). 1. Откройте Xenia. 2. Profiles: создайте профиль (он остаётся на этом ПК) и войдите через него. 3. Закройте Xenia. (T)rustyShelf проверит снова, когда вы вернётесь."
+
+msgid "1. Open Flycast. 2. Settings → Achievements. 3. Tick Enabled, enter your username and password, then press Login. 4. Close Flycast. (T)rustyShelf checks again when you come back."
+msgstr "1. Откройте Flycast. 2. Settings → Achievements. 3. Отметьте Enabled, введите имя пользователя и пароль, затем нажмите Login. 4. Закройте Flycast. (T)rustyShelf проверит снова, когда вы вернётесь."
+
+msgid "Press it again and (T)rustyShelf switches Xenia's pop-ups on for you (close Xenia first)."
+msgstr "Нажмите ещё раз, и (T)rustyShelf включит всплывающие окна Xenia за вас (сначала закройте Xenia)."
+
+msgid "Press it again and (T)rustyShelf switches RPCS3's trophy pop-ups on for you (close RPCS3 first)."
+msgstr "Нажмите ещё раз, и (T)rustyShelf включит всплывающие окна трофеев RPCS3 за вас (сначала закройте RPCS3)."
+
+msgid "In RetroArch: Settings → Achievements → Visibility → turn Unlock Notifications on."
+msgstr "В RetroArch: Settings → Achievements → Visibility → включите Unlock Notifications."
+
+msgid "In PCSX2: Settings → Achievements → tick Show Notifications."
+msgstr "В PCSX2: Settings → Achievements → отметьте Show Notifications."
+
+msgid "In DuckStation: Settings → Achievements → tick Show Notifications."
+msgstr "В DuckStation: Settings → Achievements → отметьте Show Notifications."
+
+msgid "Signed in · pop-ups off"
+msgstr "Вход выполнен · всплывающие окна отключены"
+
+msgid "Profile signed in"
+msgstr "Вход в профиль выполнен"
+
+msgid "Ready · no sign-in needed"
+msgstr "Готово · вход не нужен"
+
+msgid "No achievements in this emulator"
+msgstr "В этом эмуляторе нет достижений"
+
+msgid "Xbox 360 games' own achievements unlock in Xenia, with its pop-up, and show on each game's details."
+msgstr "Собственные достижения игр Xbox 360 открываются в Xenia с её всплывающим окном и показываются в подробностях каждой игры."
+
+msgid "PS3 games' own trophies unlock in RPCS3, with its pop-up, and show on each game's details."
+msgstr "Собственные трофеи игр PS3 открываются в RPCS3 с её всплывающим окном и показываются в подробностях каждой игры."
+
+msgid "Hide a game or shelf tile from its Details panel (Hide). It shows up here so you can bring it back."
+msgstr "Скройте игру или плитку полки в её панели «Подробности» (кнопка «Скрыть»). Скрытое появится здесь, чтобы его можно было вернуть."
+
+msgid "Item"
+msgstr "Элемент"
+
+msgid "Not paired yet"
+msgstr "Ещё не сопряжено"
+
+msgid "Paired"
+msgstr "Сопряжено"
+
+msgid "Pairing stopped"
+msgstr "Сопряжение остановлено"
+
+msgid "This RomM is older than 5.0: pair with a code instead (below)."
+msgstr "Эта версия RomM старше 5.0: сопрягитесь по коду ниже."
+
+msgid "RomM didn't answer:"
+msgstr "RomM не ответил:"
+
+msgid "Paired. Your RomM games are on their way to the shelves."
+msgstr "Сопряжено. Ваши игры из RomM уже отправляются на полки."
+
+msgid "Pairing was turned down in RomM."
+msgstr "В RomM отклонили сопряжение."
+
+msgid "The code ran out: press Pair for a new one."
+msgstr "Срок действия кода истёк: нажмите «Сопрячь», чтобы получить новый."
+
+msgid "Pairing stopped:"
+msgstr "Сопряжение остановлено:"
+
+msgid "RomM didn't accept that code"
+msgstr "RomM не принял этот код"
+
+msgid "· RomM"
+msgstr "· RomM"
+
+msgid "Not paired, or the pairing was removed"
+msgstr "Не сопряжено или сопряжение удалено"
+
+msgid "Not reachable:"
+msgstr "Недоступно:"
+
+msgid "RomM:"
+msgstr "RomM:"
+
+msgid "Not found · press to find it or choose it"
+msgstr "Не найдено · нажмите, чтобы найти или выбрать"
+
+msgid "RocketLauncher has no system by this name"
+msgstr "В RocketLauncher нет системы с таким названием"
+
+msgid "No emulator set for it in RocketLauncherUI"
+msgstr "Для неё не задан эмулятор в RocketLauncherUI"
+
+msgid "Matches"
+msgstr "Совпадает"
+
+msgid "Not one RocketLauncher uses · it's sent the full path"
+msgstr "Не входит в папки RocketLauncher · передаётся полный путь"
+
+msgid "That isn't RocketLauncher.exe (not RocketLauncherUI.exe)"
+msgstr "Это не RocketLauncher.exe (не RocketLauncherUI.exe)"
+
+msgid "RocketLauncher wasn't found"
+msgstr "RocketLauncher не найден"
+
+msgid "RocketLauncher found in"
+msgstr "RocketLauncher найден в"
+
+msgid "Turn this shelf off without losing its settings. Its programs go back to the Custom shelf meanwhile."
+msgstr "Отключите эту полку, не теряя её настроек. Её программы пока вернутся на полку «Свои»."
+
+msgid "Add or assign a game"
+msgstr "Добавить или назначить игру"
+
+msgid "Shared RetroArch"
+msgstr "Общий RetroArch"
+
+msgid "Emulators (forks)"
+msgstr "Эмуляторы (форки)"
+
+msgid "Your Switch 2 emulators (Eglantine and its forks): add one, remove one, or choose which one Play starts. The same list Play shows."
+msgstr "Ваши эмуляторы Switch 2 (Eglantine и его форки): добавьте или удалите эмулятор либо выберите, какой из них запускает Play. Тот же список, что показывает Play."
+
+msgid "The same list Play shows. Ask each time shows it at Play; choose one to always start in it. A game's own choice (Details → Emulator) still comes first."
+msgstr "Тот же список, что показывает Play. «Спрашивать каждый раз» показывает его при нажатии Play; выберите один, чтобы всегда запускать в нём. Собственный выбор игры (Подробности → Эмулятор) всё равно имеет приоритет."
+
+msgid "Looking for emulators…"
+msgstr "Поиск эмуляторов…"
+
+msgid "None yet · add one here"
+msgstr "Пока нет · добавьте здесь"
+
+msgid "Start games with"
+msgstr "Запускать игры через"
+
+msgid "RocketLauncher: Play hands the game to RocketLauncher, which brings its fade screen, bezel and pause menu and starts the emulator set up for this system in RocketLauncherUI. Emulator: (T)rustyShelf starts"
+msgstr "RocketLauncher: Play передаёт игру RocketLauncher, который показывает свой экран затухания, рамку и меню паузы и запускает эмулятор, заданный для этой системы в RocketLauncherUI. Эмулятор: (T)rustyShelf запускает"
+
+msgid "RocketLauncher system name"
+msgstr "Название системы в RocketLauncher"
+
+msgid "The system's name in RocketLauncher, read from its own settings. Change it if yours is named differently."
+msgstr "Название системы в RocketLauncher, взятое из его настроек. Измените, если у вас оно другое."
+
+msgid "Games folder for RocketLauncher"
+msgstr "Папка игр для RocketLauncher"
+
+msgid "RocketLauncher finds a game in its own ROM folders for this system. When this console's games folder is one of them, the game goes by its name (its 7z and multi-disc handling work); otherwise it's sent the game's full path."
+msgstr "RocketLauncher ищет игру в своих папках ROM для этой системы. Если папка игр этой консоли входит в их число, игра передаётся по имени (работает обработка 7z и многодисковых образов); иначе передаётся полный путь к игре."
+
+msgid "Use"
+msgstr "Использовать"
+
+msgid "Use RetroArch"
+msgstr "Использовать RetroArch"
+
+msgid "Choose RetroArch (retroarch.exe)"
+msgstr "Выбрать RetroArch (retroarch.exe)"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "(none)"
+msgstr "(нет)"
+
+msgid "The black loading screen hides the emulator's windows while it starts. It lifts as soon as the game is fullscreen; this is only the longest it waits. 0 turns it off."
+msgstr "Чёрный экран загрузки скрывает окна эмулятора, пока он запускается. Он исчезает, как только игра переходит в полноэкранный режим; это лишь максимальное время ожидания. 0 отключает его."
+
+msgid "What (T)rustyShelf passes to the emulator when you play. {rom} is the game file."
+msgstr "Что (T)rustyShelf передаёт эмулятору при запуске. {rom} — файл игры."
+
+msgid "A folder with this console's covers, if you keep them separately. Name images after the game file, like Pikmin (USA).png; add -back for the back cover."
+msgstr "Папка с обложками этой консоли, если вы храните их отдельно. Называйте изображения по имени файла игры, например Pikmin (USA).png; добавьте -back для задней обложки."
+
+msgid "Checking"
+msgstr "Проверка"
+
+msgid "How far the whole download is, every console together."
+msgstr "Прогресс всей загрузки по всем консолям вместе."
+
+msgid ". Open them in Art Studio to choose another version or use a picture of your own."
+msgstr ". Откройте их в Art Studio, чтобы выбрать другую версию или использовать собственную картинку."
+
+msgid "No more art could be saved there. Free some space, then download again"
+msgstr "Больше изображений туда сохранить не удалось. Освободите место и запустите загрузку снова"
+
+msgid "The games on that drive were left as they were; the other drives carried on."
+msgstr "Игры на этом диске остались как есть; остальные диски продолжили."
+
+msgid "Keeps going while you look at other pages; the list is here when you come back."
+msgstr "Продолжает работать, пока вы смотрите другие страницы; список будет здесь, когда вернётесь."
+
+msgid "All"
+msgstr "Все"
+
+msgid "Disc art, or the cartridge, UMD or floppy disk for consoles whose games come on one."
+msgstr "Изображение диска, картриджа, UMD или дискеты для консолей, игры которых поставляются на таком носителе."
+
+msgid "Options"
+msgstr "Параметры"
+
+msgid "Box art download cancelled · Resume picks it up again"
+msgstr "Загрузка обложек отменена · «Продолжить» возобновит её"
+
+msgid "Every console has its box art already"
+msgstr "У всех консолей обложки уже есть"
+
+msgid "These games keep their guide inside the game; (T)rustyShelf makes a booklet instead."
+msgstr "В этих играх руководство встроено в саму игру; вместо него (T)rustyShelf создаёт буклет."
+
+msgid "Looks again at every manual you have: another game's, or one with thumbnail pages, is set aside (kept in .manual-originals) and looked up again; huge pages are made smaller. Manuals you picked yourself are left alone."
+msgstr "Заново просматривает все имеющиеся у вас руководства: чужое (от другой игры) или с миниатюрами на страницах откладывается (сохраняется в .manual-originals) и ищется снова; очень большие страницы уменьшаются. Руководства, выбранные вручную, не трогаются."
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Bring games in"
+msgstr "Добавить игры"
+
+msgid "Add programs"
+msgstr "Добавить программы"
+
+msgid "Decomps and recomps (Ship of Harkinian, 2 Ship 2 Harkinian, Zelda 64 Recompiled, a Mario 64 PC port…), PC ports, a game from another launcher: pick its program, or several at once (hold Ctrl or Shift). You check their names before they're added."
+msgstr "Декомпиляции и рекомпиляции (Ship of Harkinian, 2 Ship 2 Harkinian, Zelda 64 Recompiled, порт Mario 64 на ПК…), порты для ПК, игра из другого лаунчера: выберите её программу или несколько сразу (удерживая Ctrl или Shift). Перед добавлением вы проверите их названия."
+
+msgid "Point at the folder your PC games, decomps or ports are in (like D:\\Games). Each game folder in it becomes one game, its main program picked for you; you tick which ones to add."
+msgstr "Укажите папку, в которой лежат ваши ПК-игры, декомпиляции или порты (например, D:\\Games). Каждая папка игры в ней становится одной игрой, её основная программа выбирается автоматически; вы отмечаете, какие добавить."
+
+msgid "Every app Quiver Launcher has installed (recomps, PC ports) gets a case on the Custom shelf. (T)rustyShelf starts them from their own folders; updates stay in Quiver."
+msgstr "Каждое приложение, установленное Quiver Launcher (рекомпиляции, порты для ПК), получает коробку на полке «Свои». (T)rustyShelf запускает их из собственных папок; обновления остаются в Quiver."
+
+msgid "Every way in on one page, with what was found to tick, and one program added straight away."
+msgstr "Все способы добавления на одной странице: что найдено — отмечаете, и одну программу можно добавить сразу."
+
+msgid "Game name"
+msgstr "Название игры"
+
+msgid "The name shown on its shelf."
+msgstr "Имя, отображаемое на её полке."
+
+msgid "Launch arguments"
+msgstr "Аргументы запуска"
+
+msgid "Passed to the program when it starts, for example -dx12. Put quotes around anything with spaces."
+msgstr "Передаются программе при запуске, например -dx12. Всё, что содержит пробелы, заключите в кавычки."
+
+msgid "Which shelf it sits on: Custom (games you added), PC (with your Steam and store games) or a console's, beside its games. (T)rustyShelf starts the program itself either way: a console's shelf doesn't run it through the emulator."
+msgstr "На какой полке оно находится: «Свои» (игры, добавленные вами), ПК (рядом с играми Steam и магазинов) или полке консоли, рядом с её играми. (T)rustyShelf в любом случае запускает программу сам: полка консоли не запускает её через эмулятор."
+
+msgid "Removed from its shelf (nothing was deleted)"
+msgstr "Убрано с полки (ничего не удалено)"
+
+msgid "PC shelf"
+msgstr "Полка ПК"
+
+msgid "PC games folder"
+msgstr "Папка ПК-игр"
+
+msgid "(T)rustyShelf tells a Linux game (a start script, an AppRun, an AppImage, a Linux program) from a Windows one, which plays through Wine / Proton."
+msgstr "(T)rustyShelf отличает игру для Linux (стартовый скрипт, AppRun, AppImage, Linux-программа) от игры для Windows, которая запускается через Wine / Proton."
+
+msgid "(T)rustyShelf starts the game's own program from it."
+msgstr "(T)rustyShelf запускает из неё собственную программу игры."
+
+msgid "Choose your PC games folder"
+msgstr "Выбрать папку ПК-игр"
+
+msgid "No games found in it"
+msgstr "Игры в ней не найдены"
+
+msgid "Your own copies"
+msgstr "Ваши собственные копии"
+
+msgid "A folder of games for you alone (a game that keeps its saves in its own folder). A folder here with the same name as one in the PC games folder is used instead of the shared one."
+msgstr "Папка с играми только для вас (например, для игры, которая хранит сохранения в собственной папке). Папка с тем же именем, что и в папке ПК-игр, используется вместо общей."
+
+msgid "Choose the folder of your own copies"
+msgstr "Выбрать папку собственных копий"
+
+msgid "Program for each game"
+msgstr "Программа для каждой игры"
+
+msgid "(T)rustyShelf picks the game's own program by itself; choose another for a game here."
+msgstr "(T)rustyShelf сам определяет программу игры; здесь можно выбрать для игры другую."
+
+msgid "For a game folder with more than one program: which one Play starts."
+msgstr "Для папки игры с несколькими программами — какую запускает Play."
+
+msgid "Found by itself"
+msgstr "Определено автоматически"
+
+msgid "Couldn't read the Epic library."
+msgstr "Не удалось прочитать библиотеку Epic."
+
+msgid "Standard size"
+msgstr "Стандартный размер"
+
+msgid "No clock"
+msgstr "Без часов"
+
+msgid "Nothing saved"
+msgstr "Ничего не сохранено"
+
+msgid "Keeps the theme, size, clock, order, filter and sound you have now as a new look."
+msgstr "Сохраняет ваши текущие тему, размер, часы, порядок, фильтр и звук как новый облик."
+
+msgid "20 looks is the most: delete one first"
+msgstr "Не больше 20 обликов: сначала удалите один"
+
+msgid "No looks saved yet"
+msgstr "Сохранённых обликов пока нет"
+
+msgid "Set the shelf up the way you like it, then press Save the current look."
+msgstr "Настройте полку по вкусу, затем нажмите «Сохранить текущий облик»."
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "The look's name."
+msgstr "Название облика."
+
+msgid "Saves the look you have now over this one."
+msgstr "Перезаписывает этот облик текущим."
+
+msgid "Press again to replace it with the look you have now"
+msgstr "Нажмите ещё раз, чтобы заменить его текущим обликом"
+
+msgid "Forgets the look. The shelf stays as it is."
+msgstr "Забывает облик. Полка остаётся как есть."
+
+msgid "Press again to delete it"
+msgstr "Нажмите ещё раз, чтобы удалить его"
+
+msgid "Counting the games' folders…"
+msgstr "Подсчёт папок игр…"
+
+msgid "No installed PC games with a folder"
+msgstr "Нет установленных ПК-игр с папкой"
+
+msgid "Steam, Epic, GOG, HoYoPlay and PC games folder games show up here once they're installed."
+msgstr "Игры Steam, Epic, GOG, HoYoPlay и из папки ПК-игр появляются здесь после установки."
+
+msgid "Count again"
+msgstr "Пересчитать"
+
+msgid "Reads the folders' sizes again (a game's size is measured in the background and kept for a week)."
+msgstr "Заново читает размеры папок (размер игры измеряется в фоне и хранится неделю)."
+
+msgid "Windows games (Wine / Proton)"
+msgstr "Игры для Windows (Wine / Proton)"
+
+msgid "Run Windows games with"
+msgstr "Запускать игры Windows через"
+
+msgid "Best one found"
+msgstr "Лучший найденный"
+
+msgid "(Wine)"
+msgstr "(Wine)"
+
+msgid "Windows games (Epic's, the PC games folder's, the programs on the Custom shelf) run through this. Proton (GE-Proton, UMU-Proton) suits most games: it brings DXVK and VKD3D."
+msgstr "Через это запускаются игры Windows (Epic, из папки ПК-игр, программы на полке «Свои»). Proton (GE-Proton, UMU-Proton) подходит большинству игр: в нём есть DXVK и VKD3D."
+
+msgid "No Wine or Proton found · install Wine or GE-Proton"
+msgstr "Wine или Proton не найдены · установите Wine или GE-Proton"
+
+msgid "· Proton runs through umu-run"
+msgstr "· Proton запускается через umu-run"
+
+msgid "Wine prefixes folder"
+msgstr "Папка префиксов Wine"
+
+msgid "Each Windows game gets a Wine prefix of its own (its own little Windows: saves, settings), a folder named after the game, in this folder. Empty: (T)rustyShelf's own Prefixes folder."
+msgstr "Каждая игра для Windows получает собственный префикс Wine (свою маленькую Windows: сохранения, настройки) — папку с именем игры в этой папке. Пусто: собственная папка Prefixes у (T)rustyShelf."
+
+msgid "Choose a folder for Wine prefixes"
+msgstr "Выбрать папку для префиксов Wine"
+
+msgid "Game data folder"
+msgstr "Папка данных игры"
+
+msgid "Linux games get this folder as their home: their saves and settings go there, kept apart from yours. Empty: your own home folder."
+msgstr "Linux-игры получают эту папку как домашнюю: их сохранения и настройки лежат там, отдельно от ваших. Пусто: ваша домашняя папка."
+
+msgid "Epic games need legendary, a small open-source Epic Games client. (T)rustyShelf downloads its official release from GitHub into its tools folder and checks it before using it."
+msgstr "Играм Epic нужен legendary — небольшой открытый клиент Epic Games. (T)rustyShelf скачивает его официальный релиз с GitHub в свою папку tools и проверяет перед использованием."
+
+msgid "legendary is ready: sign in to Epic Games"
+msgstr "legendary готов: войдите в Epic Games"
+
+msgid "Or choose legendary"
+msgstr "Или выбрать legendary"
+
+msgid "A legendary program you have already."
+msgstr "Уже имеющаяся у вас программа legendary."
+
+msgid "Epic Games account"
+msgstr "Аккаунт Epic Games"
+
+msgid "Signing in…"
+msgstr "Вход…"
+
+msgid "Sign in"
+msgstr "Войти"
+
+msgid "Sign in with Epic's own page. (T)rustyShelf keeps only legendary's sign-in; your password never reaches it."
+msgstr "Вход через собственную страницу Epic. (T)rustyShelf хранит только данные входа legendary; ваш пароль к нему не попадает."
+
+msgid "Signed out of Epic Games"
+msgstr "Выполнен выход из Epic Games"
+
+msgid "Press again to sign out of Epic Games"
+msgstr "Нажмите ещё раз, чтобы выйти из Epic Games"
+
+msgid "Signed in to Epic Games as"
+msgstr "Вы вошли в Epic Games как"
+
+msgid "Not signed in"
+msgstr "Вход не выполнен"
+
+msgid "Epic library"
+msgstr "Библиотека Epic"
+
+msgid "Every game on your Epic account. Installed games are on the PC shelf; installs and updates run in the background, one at a time."
+msgstr "Все игры вашего аккаунта Epic. Установленные игры находятся на полке ПК; установка и обновления идут в фоне, по одной за раз."
+
+msgid "Install, update and uninstall the games on your Epic account."
+msgstr "Устанавливайте, обновляйте и удаляйте игры своего аккаунта Epic."
+
+msgid "Updating"
+msgstr "Обновление"
+
+msgid "Installing"
+msgstr "Установка"
+
+msgid "Install, update and uninstall"
+msgstr "Установить, обновить и удалить"
+
+msgid "Downloads"
+msgstr "Загрузки"
+
+msgid "The Epic downloads, one at a time. Pause stops a download without losing what's done: Resume goes on from there. A game asked for while another downloads waits its turn."
+msgstr "Загрузки Epic, по одной за раз. Пауза останавливает загрузку, не теряя сделанного: «Продолжить» возобновляет её с того же места. Игра, запрошенная во время другой загрузки, ждёт своей очереди."
+
+msgid "The Epic installs and updates, in order: pause, resume, move up or remove."
+msgstr "Установка и обновления Epic по порядку: пауза, продолжить, поднять вверх или убрать."
+
+msgid "Nothing downloading"
+msgstr "Ничего не загружается"
+
+msgid "Epic install folder"
+msgstr "Папка установки Epic"
+
+msgid "Where new Epic games are installed. Empty: the PC games folder when there's one, else (T)rustyShelf's own Epic Games folder."
+msgstr "Куда устанавливаются новые игры Epic. Пусто: папка ПК-игр, если она есть, иначе собственная папка Epic Games у (T)rustyShelf."
+
+msgid "Choose where Epic games install"
+msgstr "Выбрать, куда устанавливать игры Epic"
+
+msgid "PC game covers"
+msgstr "Обложки ПК-игр"
+
+msgid "Every PC game's cover and where it comes from (your pick, Epic's box art, Steam's, or a made-up case). Pick a game to change it. Also in Box art & manuals."
+msgstr "Обложка каждой ПК-игры и её источник (выбранная вами, обложка Epic, Steam или созданный корпус). Выберите игру, чтобы изменить её. Также в разделе «Обложки и руководства»."
+
+msgid "Waiting for its turn"
+msgstr "Ждёт своей очереди"
+
+msgid "No downloads"
+msgstr "Загрузок нет"
+
+msgid "Install or update a game from the Epic library and it shows up here, with its progress."
+msgstr "Установите или обновите игру из библиотеки Epic, и она появится здесь с прогрессом."
+
+msgid "Downloading now"
+msgstr "Загружается сейчас"
+
+msgid "Paused"
+msgstr "На паузе"
+
+msgid "Stopped"
+msgstr "Остановлено"
+
+msgid "Update ·"
+msgstr "Обновление ·"
+
+msgid "Moves it ahead of the downloads before it."
+msgstr "Переносит её вперёд идущих перед ней загрузок."
+
+msgid "Up"
+msgstr "Вверх"
+
+msgid "Move up"
+msgstr "Поднять вверх"
+
+msgid "Takes it off the list. What it downloaded so far stays, so a later install goes on from there."
+msgstr "Убирает её из списка. Уже загруженное остаётся, поэтому последующая установка продолжит с этого места."
+
+msgid "Clear finished"
+msgstr "Очистить завершённые"
+
+msgid "Takes the finished, failed and stopped ones off the list."
+msgstr "Убирает из списка завершённые, неудачные и остановленные."
+
+msgid "It keeps going while you play or browse the shelf. Pause stops it without losing what's done; the Downloads page above resumes it."
+msgstr "Она продолжает работать, пока вы играете или листаете полку. Пауза останавливает без потери сделанного; возобновить можно на странице «Загрузки» выше."
+
+msgid "Asking Epic for your library…"
+msgstr "Запрос библиотеки у Epic…"
+
+msgid "Asks Epic for the library again."
+msgstr "Повторно запрашивает библиотеку у Epic."
+
+msgid "Retry"
+msgstr "Повторить"
+
+msgid "Checks Epic for an update and installs it."
+msgstr "Проверяет наличие обновления в Epic и устанавливает его."
+
+msgid "Installed · on the PC shelf"
+msgstr "Установлено · на полке ПК"
+
+msgid "Deletes the game's files. Its Wine prefix (saves, settings) is kept."
+msgstr "Удаляет файлы игры. Её префикс Wine (сохранения, настройки) сохраняется."
+
+msgid "Uninstall"
+msgstr "Удалить"
+
+msgid "Press again to delete its files"
+msgstr "Нажмите ещё раз, чтобы удалить её файлы"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "Looking for your emulators…"
+msgstr "Поиск ваших эмуляторов…"
+
+msgid "No Switch 2 emulators yet: add one below"
+msgstr "Эмуляторов Switch 2 пока нет: добавьте один ниже"
+
+msgid "+ Add an emulator"
+msgstr "+ Добавить эмулятор"
+
+msgid "Choose one emulator's program (eglantine.exe, lichii.exe, orchid.exe…), wherever it is. It joins this list and the one Play shows."
+msgstr "Выберите программу одного эмулятора (eglantine.exe, lichii.exe, orchid.exe…), где бы она ни находилась. Он добавится в этот список и в список Play."
+
+msgid "Choose a Switch 2 emulator (eglantine.exe, lichii.exe, orchid.exe…)"
+msgstr "Выберите эмулятор Switch 2 (eglantine.exe, lichii.exe, orchid.exe…)"
+
+msgid "That emulator is already in the list"
+msgstr "Этот эмулятор уже есть в списке"
+
+msgid "Emulator added"
+msgstr "Эмулятор добавлен"
+
+msgid "Switches the list above to Remove: press an emulator twice to take it off the list. Nothing is deleted."
+msgstr "Переключает список выше в режим «Удалить»: нажмите на эмулятор дважды, чтобы убрать его из списка. Ничего не удаляется."
+
+msgid "Puts every emulator you removed back on the list."
+msgstr "Возвращает в список все удалённые вами эмуляторы."
+
+msgid "Removed emulators are back on the list"
+msgstr "Удалённые эмуляторы снова в списке"
+
+msgid "Folders of emulators"
+msgstr "Папки эмуляторов"
+
+msgid "Add a folder of emulators"
+msgstr "Добавить папку эмуляторов"
+
+msgid "A folder holding several emulators (your forks): every one inside it is listed. (T)rustyShelf looks four folders deep."
+msgstr "Папка с несколькими эмуляторами (вашими форками): в список попадает каждый из них. (T)rustyShelf просматривает на четыре папки вглубь."
+
+msgid "Choose a folder of Switch 2 emulators"
+msgstr "Выбрать папку эмуляторов Switch 2"
+
+msgid "Looking for emulators in"
+msgstr "Поиск эмуляторов в"
+
+msgid "Layout"
+msgstr "Раскладка"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Nothing to paste: copy the text first"
+msgstr "Нечего вставить: сначала скопируйте текст"
+
+msgid "Pasted"
+msgstr "Вставлено"
+
+msgid "Choose the folder your emulators are in"
+msgstr "Выберите папку, где находятся ваши эмуляторы"
+
+msgid "Couldn't look through that folder"
+msgstr "Не удалось просмотреть эту папку"
+
+msgid "· PC kept awake"
+msgstr "· ПК не уходит в сон"
+
+msgid "Working out the size…"
+msgstr "Подсчитываем размер…"
+
+msgid "Choose where to put the export"
+msgstr "Выберите, куда сохранить экспорт"
+
+msgid "Exporting… (a big collection takes a while)"
+msgstr "Экспорт… (большая коллекция займёт время)"
+
+msgid "Export cancelled. What was copied stays in the folder: export there again to carry on."
+msgstr "Экспорт отменён. Скопированное остаётся в папке: запустите экспорт туда ещё раз, чтобы продолжить."
+
+msgid "The export didn't finish"
+msgstr "Экспорт не завершён"
+
+msgid "Choose the (T)rustyShelf export folder"
+msgstr "Выберите папку экспорта (T)rustyShelf"
+
+msgid "The import didn't finish"
+msgstr "Импорт не завершён"
+
+msgid "Press again: the export's settings and downloads replace these"
+msgstr "Нажмите ещё раз: настройки и загрузки из экспорта заменят текущие"
+
+msgid "Getting it ready…"
+msgstr "Подготавливаем…"
+
+msgid "Close to update"
+msgstr "Закрыть для обновления"
+
+msgid "Restart to update"
+msgstr "Перезапустить для обновления"
+
+msgid "Update now"
+msgstr "Обновить сейчас"
+
+msgid "Restarting with your settings from before the update…"
+msgstr "Перезапуск с вашими настройками, которые были до обновления…"
+
+msgid "Couldn't start the update"
+msgstr "Не удалось запустить обновление"
+
+msgid "Saved with your keys (keep it private):"
+msgstr "Сохранено с вашими ключами (держите в тайне):"
+
+msgid "Settings restored. Art Studio and manual picks come back the next time (T)rustyShelf starts"
+msgstr "Настройки восстановлены. Выборы в Студии обложек и в руководствах вернутся при следующем запуске (T)rustyShelf"
+
+msgid "A game's name to look up in the box art databases (LaunchBox, libretro). Enter searches."
+msgstr "Название игры для поиска в базах обложек (LaunchBox, libretro). Enter запускает поиск."
+
+msgid "The best one there is: a gameplay clip from ScreenScraper (with your account), then IGDB's trailers (with your IGDB key), then LaunchBox's link and a YouTube search. Videos that look like another game's are skipped."
+msgstr "Лучшее, что есть: геймплейный ролик из ScreenScraper (с вашим аккаунтом), затем трейлеры IGDB (с вашим ключом IGDB), затем ссылка LaunchBox и поиск по YouTube. Видео, которые похожи на трейлеры другой игры, пропускаются."
+
+msgid "Found for this game"
+msgstr "Найдено для этой игры"
+
+msgid "Looking for trailers…"
+msgstr "Ищем трейлеры…"
+
+msgid "Nothing found"
+msgstr "Ничего не найдено"
+
+msgid "Paste a YouTube link below"
+msgstr "Вставьте ссылку YouTube ниже"
+
+msgid "Trailer"
+msgstr "Трейлер"
+
+msgid "Your YouTube link"
+msgstr "Ваша ссылка YouTube"
+
+msgid "Your own"
+msgstr "Своё"
+
+msgid "Paste a YouTube link"
+msgstr "Вставьте ссылку YouTube"
+
+msgid "A YouTube link (or a video's id) to play as this game's trailer. Enter saves it."
+msgstr "Ссылка YouTube (или ID видео) для воспроизведения в качестве трейлера этой игры. Enter сохраняет её."
+
+msgid "No trailer"
+msgstr "Без трейлера"
+
+msgid "No video for this game: its screenshots instead."
+msgstr "Видео для этой игры нет: вместо него будут скриншоты."
+
+msgid "Trailer: automatic"
+msgstr "Трейлер: автоматически"
+
+msgid "No trailer for this game"
+msgstr "Для этой игры нет трейлера"
+
+msgid "Trailer chosen"
+msgstr "Трейлер выбран"
+
+msgid "Windows didn't answer with its Store apps · try again in a moment"
+msgstr "Windows не ответил со списком приложений Store · повторите попытку через мгновение"
+
+msgid "No Microsoft Store apps found"
+msgstr "Приложения Microsoft Store не найдены"
+
+msgid "Point at the folder your games are in (like D:\\Games). Each game folder in it becomes one game, its main program picked for you; you tick which ones to add."
+msgstr "Укажите папку, где лежат ваши игры (например, D:\\Games). Каждая папка с игрой внутри станет одной игрой, основная программа подберётся автоматически; отметьте нужные для добавления."
+
+msgid "Add Microsoft Store apps"
+msgstr "Добавить приложения Microsoft Store"
+
+msgid "Lists the Microsoft Store apps on this PC. Tick the games you want on the Custom shelf; each starts as the Store app it is."
+msgstr "Показывает приложения Microsoft Store на этом ПК. Отметьте игры, которые нужны на полке «Свои»; каждая запускается как это приложение из Store."
+
+msgid "Deselect all"
+msgstr "Снять все отметки"
+
+msgid "Ticks or unticks every game found that isn't already on the shelf."
+msgstr "Отмечает или снимает отметку со всех найденных игр, которых ещё нет на полке."
+
+msgid "Forgets the folders left out."
+msgstr "Забывает пропущенные папки."
+
+msgid "Update now downloads it and restarts into it. Your settings, games and data folder stay as they are."
+msgstr "«Обновить сейчас» скачивает новую версию и перезапускает (T)rustyShelf уже на ней. Настройки, игры и папка данных остаются как есть."
+
+msgid "Your versions"
+msgstr "Ваши версии"
+
+msgid "Console trailers don't play until you get this. It's a free helper, yt-dlp (about 25 MB), that finds each trailer's video. It's fetched once from yt-dlp's own GitHub page, checked, and kept in (T)rustyShelf's data folder; it updates itself when YouTube changes."
+msgstr "Трейлеры консольных игр не воспроизводятся, пока не установить его. Это бесплатный помощник yt-dlp (около 25 МБ), который находит видео для каждого трейлера. Он загружается один раз со страницы yt-dlp на GitHub, проверяется и хранится в папке данных (T)rustyShelf; он обновляется сам, когда меняется YouTube."
+
+msgid "Steam's controller layout for (T)rustyShelf"
+msgstr "Раскладка контроллера Steam для (T)rustyShelf"
+
+msgid "Gamepad with mouse trackpad"
+msgstr "Gamepad with mouse trackpad"
+
+msgid "In Steam, (T)rustyShelf's controller layout (the controller icon on its page, or the Steam button → Controller settings) should be \"Gamepad with mouse trackpad\": (T)rustyShelf then sees a normal gamepad. Layouts that send keyboard keys or the mouse instead make the controller act oddly in the shelf and in your games."
+msgstr "В Steam раскладка контроллера (T)rustyShelf (значок контроллера на её странице или кнопка Steam → Настройки контроллера) должна быть \"Gamepad with mouse trackpad\": тогда (T)rustyShelf видит обычный геймпад. Раскладки, которые отправляют клавиши клавиатуры или мышь, заставляют контроллер вести себя странно на полке и в ваших играх."
+
+msgid "Adds (T)rustyShelf to Steam's Library as a non-Steam game, so you can start it from Steam and Game Mode. Started from Steam, the controller works as a gamepad in your games (outside Steam on a Steam Deck, B is the Esc key, and most emulators quit their game on it). Steam closes and opens again while it's added; its old list is backed up first."
+msgstr "Добавляет (T)rustyShelf в библиотеку Steam как игру не из Steam, чтобы её можно было запускать из Steam и в игровом режиме. При запуске из Steam контроллер работает как геймпад в ваших играх (вне Steam на Steam Deck кнопка B — это клавиша Esc, и большинство эмуляторов выходит по ней из игры). Пока она добавляется, Steam закрывается и снова открывается; его старый список сначала сохраняется в резервную копию."
+
+msgid "Picture"
+msgstr "Картинка"
+
+msgid "Points the emulator at one shared BIOS folder (TrustyShelf\\BIOS), only when its own BIOS folder is empty."
+msgstr "Указывает эмулятору общую папку BIOS (TrustyShelf\\BIOS), только если его собственная папка BIOS пуста."
+
+msgid "Changes how your games look, with the choices below. Off unless you switch it on."
+msgstr "Меняет внешний вид ваших игр с помощью вариантов ниже. Выключено, пока не включите."
+
+msgid "Screen shape"
+msgstr "Форма экрана"
+
+msgid "Leave as it is"
+msgstr "Оставить как есть"
+
+msgid "Widescreen"
+msgstr "Широкий экран"
+
+msgid "Original (4:3)"
+msgstr "Оригинал (4:3)"
+
+msgid "Original"
+msgstr "Оригинал"
+
+msgid "Original: the console's own shape. Widescreen: 16:9, drawn wide where the game allows it."
+msgstr "Оригинал: собственная форма консоли. Широкий экран: 16:9, изображение растягивается по ширине там, где это позволяет игра."
+
+msgid "Original: the console's own shape."
+msgstr "Оригинал: собственная форма консоли."
+
+msgid "Sharp pixels"
+msgstr "Чёткие пиксели"
+
+msgid "Grows the picture in whole steps only, so every pixel is crisp and the same size. It may leave a border around it."
+msgstr "Увеличивает изображение только целыми шагами, поэтому каждый пиксель остаётся чётким и одного размера. По краям может оставаться рамка."
+
+msgid "Scanlines and a soft glow, like an old TV. Undo takes it off again."
+msgstr "Строки развёртки и мягкое свечение, как у старого телевизора. «Отменить» убирает их снова."
+
+msgid "New shelf"
+msgstr "Новая полка"
+
+msgid "That's the most shelves there can be (50)."
+msgstr "Больше полок создать нельзя (максимум 50)."
+
+msgid "Search your games and switch them on to put them on this shelf. It shows beside Home once it has a game on it."
+msgstr "Найдите нужные игры и включите их, чтобы добавить на эту полку. Она появится рядом с «Главной», как только на ней будет игра."
+
+msgid "Fill it automatically"
+msgstr "Заполнять автоматически"
+
+msgid "Off: the games you pick. Or the shelf fills itself, with every game of a Status, genre or console, or the ones you never played."
+msgstr "Выкл.: игры выбираете вы. Или полка заполняется сама — всеми играми с определённым статусом или жанром, для определённой консоли, либо теми, в которые вы ещё не играли."
+
+msgid "Games join and leave by themselves. Off brings back the ones you picked."
+msgstr "Игры добавляются и уходят сами. При «Выкл.» возвращаются выбранные вами."
+
+msgid "Type part of a game's name, then Enter: the games that match show below, each with a switch to put it on this shelf."
+msgstr "Введите часть названия игры и нажмите Enter: подходящие игры появятся ниже, у каждой будет переключатель для добавления на эту полку."
+
+msgid "Zelda, Mario Kart, Crash…"
+msgstr "Zelda, Mario Kart, Crash…"
+
+msgid "On this shelf"
+msgstr "На этой полке"
+
+msgid "Search above and switch a game on to add it"
+msgstr "Найдите игру выше и включите её, чтобы добавить"
+
+msgid "The shelf's name, as it shows beside Home. Enter renames it."
+msgstr "Название полки, как оно показывается рядом с «Главной». Enter переименовывает."
+
+msgid "Removes the shelf (its games stay everywhere else). Press twice."
+msgstr "Удаляет полку (её игры остаются во всех остальных местах). Нажмите дважды."
+
+msgid "Not started"
+msgstr "Не начата"
+
+msgid "Abandoned"
+msgstr "Брошена"
+
+msgid "Off (you pick)"
+msgstr "Выкл. (выбор вручную)"
+
+msgid "Status: Playing"
+msgstr "Статус: Играю"
+
+msgid "Status: Finished"
+msgstr "Статус: Пройдена"
+
+msgid "Status: Not started"
+msgstr "Статус: Не начата"
+
+msgid "Status: Abandoned"
+msgstr "Статус: Брошена"
+
+msgid "Never played"
+msgstr "Не запускались"
+
+msgid "Add a tag shelf"
+msgstr "Добавить полку по жанру"
+
+msgid "No genres yet"
+msgstr "Жанров пока нет"
+
+msgid "They come with your games' details (box art downloads fetch them)"
+msgstr "Они появляются вместе со сведениями об играх (загрузка обложек их получает)."
+
+msgid "The games you played last, newest first."
+msgstr "Игры, в которые вы играли последними, сначала самые новые."
+
+msgid "Up to 30"
+msgstr "До 30"
+
+msgid "The games you played longest, most first."
+msgstr "Игры с наибольшим наигранным временем, сначала самые долгие."
+
+msgid "Playing"
+msgstr "Играю"
+
+msgid "Every game whose Status is Playing."
+msgstr "Все игры со статусом «Играю»."
+
+msgid "From each game's Details"
+msgstr "Из «Подробностей» каждой игры"
+
+msgid "Every game whose Status is Finished."
+msgstr "Все игры со статусом «Пройдена»."
+
+msgid "By genre"
+msgstr "По жанрам"
+
+msgid "Games you haven't started yet, A to Z."
+msgstr "Ещё не начатые игры, от А до Я."
+
+msgid "Up to 60"
+msgstr "До 60"
+
+msgid "A shelf for each genre with 4 games or more."
+msgstr "Полка для каждого жанра, в котором 4 игры или больше."
+
+msgid "The 8 biggest"
+msgstr "8 крупнейших"
+
+msgid "It shows after Home."
+msgstr "Показывается после «Главной»."
+
+msgid "Automatic shelves"
+msgstr "Автоматические полки"
+
+msgid "Shelves you make"
+msgstr "Полки, которые вы создаёте"
+
+msgid "Make a new shelf"
+msgstr "Создать новую полку"
+
+msgid "Give it a name and press Enter; then search your games and switch them on."
+msgstr "Дайте ей имя и нажмите Enter; затем найдите свои игры и включите их."
+
+msgid "No shelves of your own yet"
+msgstr "Своих полок пока нет"
+
+msgid "Make one above, or press My shelves in any game's Details"
+msgstr "Создайте полку выше или нажмите «Мои полки» в «Подробностях» любой игры"
+
+msgid "Your shelves"
+msgstr "Ваши полки"
+
+msgid "Put this game on shelves of your own. Each one is a shelf beside Home."
+msgstr "Добавьте эту игру на свои полки. Каждая из них — отдельная полка рядом с «Главной»."
+
+msgid "Art match"
+msgstr "Подбор обложки"
+
+msgid "Where this game's trailer in Details (and behind the shelf) comes from."
+msgstr "Откуда берётся трейлер этой игры в «Подробностях» (и за полкой)."
+
+msgid "Couldn't save your settings:"
+msgstr "Не удалось сохранить настройки:"
+
+msgid "Low-res"
+msgstr "Низкое разрешение"
+
+msgid "(T)rustyShelf took too long to list them"
+msgstr "(T)rustyShelf слишком долго составлял список"
+
+msgid "Type part of a game's title, then press Enter."
+msgstr "Введите часть названия игры и нажмите Enter."
+
+msgid "No PC games in your library"
+msgstr "В библиотеке нет игр для ПК"
+
+msgid "Choose a cover, back, spine or disc."
+msgstr "Выберите обложку, заднюю обложку, корешок или диск."
+
+msgid "Search by title to narrow the list."
+msgstr "Ищите по названию, чтобы сузить список."
+
+msgid "Every PC game's cover as the shelf shows it, and where it comes from: your pick, the store's box art (Epic), Steam's art, or a made-up case. Pick a game to change its cover."
+msgstr "Обложка каждой игры для ПК в том виде, как её показывает полка, и откуда она взята: ваш выбор, обложка из магазина (Epic), арт Steam или выдуманная обложка. Выберите игру, чтобы сменить её обложку."
+
+msgid "Prime"
+msgstr "Prime"
+
+msgid "Zelda"
+msgstr "Zelda"
+
+msgid "Choose an image"
+msgstr "Выберите изображение"
+
+msgid "Connect ScreenScraper"
+msgstr "Подключить ScreenScraper"
+
+msgid "Fronts, backs, full boxes, discs · one-time download, about 110 MB"
+msgstr "Лицевые и задние обложки, полные коробки, диски · разовая загрузка, около 110 МБ"
+
+msgid "Every part for most consoles · free account"
+msgstr "Все части для большинства консолей · бесплатный аккаунт"
+
+msgid "No online artwork found for this part"
+msgstr "В сети не найдено изображений для этой части"
+
+msgid "Manual"
+msgstr "Руководство"
+
+msgid "Preparing the preview…"
+msgstr "Подготавливаем превью…"
+
+msgid "Saving artwork…"
+msgstr "Сохраняем изображение…"
+
+msgid "Apply the preview to this game’s artwork."
+msgstr "Применить превью к арту этой игры."
+
+msgid "Choose this image to apply it."
+msgstr "Выберите это изображение, чтобы применить его."
+
+msgid "Updating the framing…"
+msgstr "Обновляем кадрирование…"
+
+msgid "Top"
+msgstr "Верх"
+
+msgid "Bottom"
+msgstr "Низ"
+
+msgid "This preview has expired. Choose the image again."
+msgstr "Срок действия этого превью истёк. Выберите изображение заново."
+
+msgid "Console"
+msgstr "Консоль"
+
+msgid "A uses it (your pick: a new console choice replaces it unless the manual is locked); the manual it replaces is kept."
+msgstr "A использует его (ваш выбор: новое решение для консоли заменит его, если руководство не заблокировано); заменённое руководство сохраняется."
+
+msgid "Tab"
+msgstr "Tab"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Esc"
+msgstr "Esc"
+
+msgid "Pick one. It changes every game except locked ones, your picks too (Lock this game keeps a game as it is). Replaced pictures go to the replaced folder; Undo brings them back."
+msgstr "Выберите вариант. Он меняет все игры, кроме заблокированных, включая игры с вашим выбором («Заблокировать эту игру» оставляет игру как есть). Заменённые изображения попадают в папку replaced; «Отменить» возвращает их."
+
+msgid "Apply artwork"
+msgstr "Применить обложку"
+
+msgid "A or B"
+msgstr "A или B"
+
+msgid "Enter or Esc"
+msgstr "Enter или Esc"
+
+msgid "Use the keyboard below. Results update as you type; press"
+msgstr "Используйте клавиатуру ниже. Результаты обновляются по мере ввода; нажмите"
+
+msgid "Standalone games; no emulator is needed."
+msgstr "Автономные игры; эмулятор не нужен."
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Backspace"
+msgstr "Backspace"
+
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Blue Shift"
+msgstr "Синий сдвиг"
+
+msgid "Swirl"
+msgstr "Вихрь"
+
+msgid "OLED"
+msgstr "OLED"
+
+msgid "Synthwave"
+msgstr "Синтвейв"
+
+msgid "Nebula"
+msgstr "Туманность"
+
+msgid "Abyss"
+msgstr "Бездна"
+
+msgid "Ember"
+msgstr "Уголёк"
+
+msgid "Prism"
+msgstr "Призма"
+
+msgid "Hologram"
+msgstr "Голограмма"
+
+msgid "Starfield"
+msgstr "Звёздное поле"
+
+msgid "Rainy Night"
+msgstr "Дождливая ночь"
+
+msgid "Cherry Blossom"
+msgstr "Вишнёвый цвет"
+
+msgid "Snowfall"
+msgstr "Снегопад"
+
+msgid "Event Horizon"
+msgstr "Горизонт событий"
+
+msgid "Glass Lake"
+msgstr "Стеклянное озеро"
+
+msgid "Neon City"
+msgstr "Неоновый город"
+
+msgid "Deep Sea"
+msgstr "Морские глубины"
+
+msgid "Thunderstorm"
+msgstr "Гроза"
+
+msgid "Fireflies"
+msgstr "Светлячки"
+
+msgid "Desert Night"
+msgstr "Ночь в пустыне"

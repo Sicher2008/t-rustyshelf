@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import gettextParser from "gettext-parser";
 
 import { LANGUAGES } from "./languages.mjs";
-import { compileRuTemplates } from "./import-legacy.mjs";
+import { compileRuTemplates, compileRuExtraTemplates } from "./import-legacy.mjs";
 
 const CONTEXT_SEP = "\u0004";
 const PLACEHOLDER_RE = /\{(\w+)\}/g;
@@ -214,14 +214,14 @@ function readLegacyData(rootDir) {
   }
 }
 
-function readRuTemplateData(rootDir, localesDir) {
-  const filePath = path.join(localesDir, "ru-templates.json");
+function readJsonFromLocales(rootDir, localesDir, fileName, fallback) {
+  const filePath = path.join(localesDir, fileName);
   const relPath = path.relative(rootDir, filePath).split(path.sep).join("/");
   let raw;
   try {
     raw = fs.readFileSync(filePath, "utf8");
   } catch (err) {
-    if (err && err.code === "ENOENT") return {};
+    if (err && err.code === "ENOENT") return fallback;
     throw err;
   }
   try {
@@ -231,6 +231,14 @@ function readRuTemplateData(rootDir, localesDir) {
       relPath + ": invalid JSON: " + (err && err.message ? err.message : String(err)),
     );
   }
+}
+
+function readRuTemplateData(rootDir, localesDir) {
+  return readJsonFromLocales(rootDir, localesDir, "ru-templates.json", {});
+}
+
+function readRuExtraTemplateData(rootDir, localesDir) {
+  return readJsonFromLocales(rootDir, localesDir, "ru-extra-templates.json", []);
 }
 
 /**
@@ -261,6 +269,7 @@ export function buildCatalogs(options = {}) {
   const pending = [];
   const legacyPt = readLegacyData(rootDir);
   let ruTemplateEntries;
+  let ruExtraEntries;
   for (const fileName of fileNames) {
     const lang = fileName.slice(0, -".po".length);
     if (!hasOwn(LANGUAGES, lang)) {
@@ -276,9 +285,13 @@ export function buildCatalogs(options = {}) {
         // Transitional: pt catalogs carry the old renderer/i18n.js templates (t) until M3.
         legacy = legacyPt;
       } else if (lang === "ru") {
-        // Russian dynamic strings: locales/ru-templates.json compiled onto the old pt rx/lit.
+        // Russian dynamic strings: locales/ru-templates.json compiled onto the old pt rx/lit,
+        // followed by locales/ru-extra-templates.json (new Settings templates).
         if (ruTemplateEntries === undefined) {
           ruTemplateEntries = readRuTemplateData(rootDir, localesDir);
+        }
+        if (ruExtraEntries === undefined) {
+          ruExtraEntries = readRuExtraTemplateData(rootDir, localesDir);
         }
         const ptTemplates =
           legacyPt && Array.isArray(legacyPt.t) ? legacyPt.t : [];
@@ -286,12 +299,25 @@ export function buildCatalogs(options = {}) {
           .relative(rootDir, path.join(localesDir, "ru-templates.json"))
           .split(path.sep)
           .join("/");
+        const extraRelPath = path
+          .relative(rootDir, path.join(localesDir, "ru-extra-templates.json"))
+          .split(path.sep)
+          .join("/");
+        let legacyRu;
         try {
-          legacy = compileRuTemplates(ruTemplateEntries, ptTemplates);
+          legacyRu = compileRuTemplates(ruTemplateEntries, ptTemplates);
         } catch (err) {
           const detail = err && err.message ? err.message.replace(/^i18n build:\s*/, "") : String(err);
           throw new Error(templateRelPath + ": " + detail);
         }
+        let extraRu;
+        try {
+          extraRu = compileRuExtraTemplates(ruExtraEntries);
+        } catch (err) {
+          const detail = err && err.message ? err.message.replace(/^i18n build:\s*/, "") : String(err);
+          throw new Error(extraRelPath + ": " + detail);
+        }
+        legacy = legacyRu.concat(extraRu);
       }
       catalog = compileCatalog(poText, lang, { legacy });
     } catch (err) {

@@ -168,6 +168,32 @@ and new `t/tp/tn/tnp` calls use the PO catalogs above.
   `shared/i18n-data/ru.json` and `renderer/i18n-data-ru.js`. The pt `t`
   source does not change.
 
+### Extra templates (locales/ru-extra-templates.json)
+
+Newer Settings strings that are assembled at run time and were not part of the
+631 old pt templates live in `locales/ru-extra-templates.json`: a JSON array of
+objects `{ "id": <number>, "en": "...", "ru": "..." }`. The `id` is the
+worklist id from the Settings extraction; it is used in error messages and is
+not an index into `t`.
+
+- `en` is the English template with sequential placeholders `<0>`, `<1>`, ...
+  Each placeholder becomes one capturing group `(.*?)`; all other characters
+  are regex-escaped; the compiled regex is anchored with `^...$`.
+- `ru` uses the same tokens: `<g>` inserts group `g`, and
+  `[[<g>|form1|form2|...]]` picks a plural form (at least three forms, selected
+  by the numeric value of group `g`). Every group referenced by `ru` must
+  exist in `en`.
+- The literal prefilter used by `tr()` is the longest non-empty literal
+  segment of `en` after trimming (for example `Stopped part way · ` or
+  ` to finish`).
+- Entries are compiled with `compileRuExtraTemplates()` and appended after the
+  631 old Russian templates in `t`. Old templates stay first and unchanged, so
+  they keep matching exactly as before; pt `t` remains the 631 old templates.
+- A malformed entry (missing `id`/`en`/`ru`, duplicate id, non-sequential
+  placeholder, unknown group, empty plural form, fewer than three forms, no
+  placeholders or no literal segment) makes `i18n:build` fail with the
+  `ru-extra-templates` id and `en`/`ru` text.
+
 ### Worklist
 
 Generate the translation worklist with:

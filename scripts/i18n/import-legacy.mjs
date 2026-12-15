@@ -80,8 +80,8 @@ export function countRegexGroups(rx) {
   return count;
 }
 
-function templateError(id, detail) {
-  return new Error('ru-templates template ' + id + ': ' + detail);
+function templateError(id, detail, label = 'ru-templates') {
+  return new Error(label + ' template ' + id + ': ' + detail);
 }
 
 /**
@@ -89,12 +89,12 @@ function templateError(id, detail) {
  * Tokens: <g> is a 0-based regex capture group; [[<g>|form1|form2|form3|...]] is a plural
  * selected by the numeric value of group g. Everything else is literal text.
  */
-export function parseLegacyTemplate(template, id, groupCount) {
+export function parseLegacyTemplate(template, id, groupCount, label = 'ru-templates') {
   if (typeof template !== 'string') {
-    throw templateError(id, 'translation must be a string');
+    throw templateError(id, 'translation must be a string', label);
   }
   if (!Number.isInteger(groupCount) || groupCount < 0) {
-    throw templateError(id, 'template regex has an invalid group count');
+    throw templateError(id, 'template regex has an invalid group count', label);
   }
   const out = [];
   const pushLiteral = (text) => {
@@ -108,11 +108,11 @@ export function parseLegacyTemplate(template, id, groupCount) {
     if (ch === '<') {
       const match = /^<(\d+)>/.exec(template.slice(i));
       if (!match) {
-        throw templateError(id, 'unexpected "<" at position ' + i + ' (expected <g>)');
+        throw templateError(id, 'unexpected "<" at position ' + i + ' (expected <g>)', label);
       }
       const g = Number(match[1]);
       if (g >= groupCount) {
-        throw templateError(id, 'group <' + g + '> is out of range (template has ' + groupCount + ' group(s))');
+        throw templateError(id, 'group <' + g + '> is out of range (template has ' + groupCount + ' group(s))', label);
       }
       out.push({ g });
       i += match[0].length;
@@ -121,24 +121,24 @@ export function parseLegacyTemplate(template, id, groupCount) {
     if (ch === '[' && template[i + 1] === '[') {
       const close = template.indexOf(']]', i + 2);
       if (close === -1) {
-        throw templateError(id, 'unclosed "[[" at position ' + i);
+        throw templateError(id, 'unclosed "[[" at position ' + i, label);
       }
       const body = template.slice(i + 2, close);
       const match = /^<(\d+)>\|([\s\S]*)$/.exec(body);
       if (!match) {
-        throw templateError(id, 'plural at position ' + i + ' must look like [[<g>|form1|form2|form3]]');
+        throw templateError(id, 'plural at position ' + i + ' must look like [[<g>|form1|form2|form3]]', label);
       }
       const g = Number(match[1]);
       if (g >= groupCount) {
-        throw templateError(id, 'group <' + g + '> is out of range (template has ' + groupCount + ' group(s))');
+        throw templateError(id, 'group <' + g + '> is out of range (template has ' + groupCount + ' group(s))', label);
       }
       const forms = match[2].split('|');
       if (forms.length < 3) {
-        throw templateError(id, 'plural for group <' + g + '> needs at least 3 forms, got ' + forms.length);
+        throw templateError(id, 'plural for group <' + g + '> needs at least 3 forms, got ' + forms.length, label);
       }
       forms.forEach((form, index) => {
         if (form.trim() === '') {
-          throw templateError(id, 'plural form ' + (index + 1) + ' for group <' + g + '> is empty');
+          throw templateError(id, 'plural form ' + (index + 1) + ' for group <' + g + '> is empty', label);
         }
       });
       out.push({ g, o: forms });
@@ -146,7 +146,7 @@ export function parseLegacyTemplate(template, id, groupCount) {
       continue;
     }
     if (ch === ']' && template[i + 1] === ']') {
-      throw templateError(id, 'unexpected "]]" at position ' + i);
+      throw templateError(id, 'unexpected "]]" at position ' + i, label);
     }
     pushLiteral(ch);
     i += 1;
@@ -214,6 +214,104 @@ export function compileRuTemplates(entries, ptTemplates) {
     const entry = pt.slice();
     entry[1] = pieces;
     compiled.push(entry);
+  }
+  return compiled;
+}
+
+const EXTRA_TEMPLATE_LABEL = 'ru-extra-templates';
+
+function extraTemplateError(id, detail) {
+  return new Error(EXTRA_TEMPLATE_LABEL + ' template ' + id + ': ' + detail);
+}
+
+function escapeRegexLiteral(text) {
+  return text.replace(/[.*+?^$\{\}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Compile locales/ru-extra-templates.json into legacy t entries.
+ * Each entry is {id, en, ru}: en is the English template with <0>, <1>, ... placeholders;
+ * ru uses the same <g> tokens and [[<g>|form1|form2|...]] plurals. The regex is derived
+ * from en: placeholders become (.*?) groups, other characters are escaped, and the result
+ * is anchored with ^...$. The literal prefilter is the longest non-empty literal segment
+ * of en (stripped). The build appends these entries after the 631 old ru templates, so
+ * they never shadow an old match.
+ */
+export function compileRuExtraTemplates(entries) {
+  if (!Array.isArray(entries)) {
+    throw new Error('ru-extra-templates: expected a JSON array of {id, en, ru} objects');
+  }
+  const seen = new Set();
+  const compiled = [];
+  for (let index = 0; index < entries.length; index++) {
+    const entry = entries[index];
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      throw new Error('ru-extra-templates entry ' + index + ': must be an object');
+    }
+    const id = entry.id;
+    if (!Number.isInteger(id) || id < 0) {
+      throw new Error('ru-extra-templates entry ' + index + ': id must be a non-negative integer');
+    }
+    if (seen.has(id)) throw extraTemplateError(id, 'duplicate id');
+    seen.add(id);
+    if (typeof entry.en !== 'string' || entry.en.trim() === '') {
+      throw extraTemplateError(id, 'en must be a non-empty string');
+    }
+    if (typeof entry.ru !== 'string' || entry.ru.trim() === '') {
+      throw extraTemplateError(id, 'ru must be a non-empty string');
+    }
+
+    let pattern = '';
+    let groupCount = 0;
+    let last = 0;
+    const literals = [];
+    const tokenRe = /<(\d+)>/g;
+    let match;
+    while ((match = tokenRe.exec(entry.en))) {
+      const literal = entry.en.slice(last, match.index);
+      if (literal.includes('<')) {
+        throw extraTemplateError(id, 'unexpected "<" in English template (expected <g> placeholder)');
+      }
+      pattern += escapeRegexLiteral(literal) + '(.*?)';
+      literals.push(literal);
+      const group = Number(match[1]);
+      if (group !== groupCount) {
+        throw extraTemplateError(
+          id,
+          'placeholder <' + group + '> is out of order (expected <' + groupCount + '>)',
+        );
+      }
+      groupCount += 1;
+      last = match.index + match[0].length;
+    }
+    const tail = entry.en.slice(last);
+    if (tail.includes('<')) {
+      throw extraTemplateError(id, 'unexpected "<" in English template (expected <g> placeholder)');
+    }
+    pattern += escapeRegexLiteral(tail);
+    literals.push(tail);
+    if (groupCount === 0) {
+      throw extraTemplateError(id, 'English template has no <g> placeholder');
+    }
+
+    const pieces = parseLegacyTemplate(entry.ru, id, groupCount, EXTRA_TEMPLATE_LABEL);
+    const literal = literals
+      .map((text) => text.trim())
+      .filter((text) => text.length > 0)
+      .sort((left, right) => right.length - left.length)[0];
+    if (!literal) {
+      throw extraTemplateError(id, 'English template has no literal segment for matching');
+    }
+    const rx = '^' + pattern + '$';
+    try {
+      new RegExp(rx);
+    } catch (err) {
+      throw extraTemplateError(
+        id,
+        'English template does not compile to a regex: ' + (err && err.message ? err.message : String(err)),
+      );
+    }
+    compiled.push([rx, pieces, literal]);
   }
   return compiled;
 }

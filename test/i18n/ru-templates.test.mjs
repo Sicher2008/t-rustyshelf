@@ -127,7 +127,7 @@ test('the 631 Russian templates compile against the old pt regex/literals', () =
   assert.equal(catalog.htmlLang, 'ru');
 });
 
-test('buildCatalogs succeeds with the full Russian template file and leaves pt templates unchanged', () => {
+test('buildCatalogs succeeds with the full Russian template files and leaves pt templates unchanged', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ts-i18n-ru-full-'));
   try {
     fs.mkdirSync(path.join(root, 'locales'), { recursive: true });
@@ -136,6 +136,7 @@ test('buildCatalogs succeeds with the full Russian template file and leaves pt t
       'locales/ru.po',
       'locales/pt.po',
       'locales/ru-templates.json',
+      'locales/ru-extra-templates.json',
       'shared/i18n-pt.json',
     ]) {
       fs.copyFileSync(path.join(ROOT, file), path.join(root, file));
@@ -146,12 +147,13 @@ test('buildCatalogs succeeds with the full Russian template file and leaves pt t
     const ptJson = JSON.parse(
       fs.readFileSync(path.join(root, 'shared', 'i18n-data', 'pt.json'), 'utf8'),
     );
+    assert.equal(ptJson.t.length, 631);
     assert.deepEqual(ptJson.t, LEGACY.t);
 
     const ruJson = JSON.parse(
       fs.readFileSync(path.join(root, 'shared', 'i18n-data', 'ru.json'), 'utf8'),
     );
-    assert.equal(ruJson.t.length, 631);
+    assert.equal(ruJson.t.length, 705);
     const id10 = ruJson.t[10][1].find(piece => piece && Array.isArray(piece.o));
     assert.ok(id10, 'id 10 plural piece is missing');
     assert.equal(id10.g, 0);
@@ -163,7 +165,7 @@ test('buildCatalogs succeeds with the full Russian template file and leaves pt t
       fs.readFileSync(path.join(root, 'renderer', 'i18n-data-ru.js'), 'utf8'),
       sandbox,
     );
-    assert.equal(sandbox.window.__BS_I18N.ru.t.length, 631);
+    assert.equal(sandbox.window.__BS_I18N.ru.t.length, 705);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

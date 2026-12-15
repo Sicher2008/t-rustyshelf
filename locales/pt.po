@@ -9295,3 +9295,2190 @@ msgstr "substituiu um manual incompleto ({pages} pág.{blank})"
 
 msgid ", {n} blank"
 msgstr ", {n} em branco"
+
+msgid "Aurora"
+msgstr ""
+
+msgid "A Switch emulator runs Switch games: Eden, Citron or Ryujinx (other yuzu forks work too). Point to its program (eden.exe, citron.exe, Ryujinx.exe, or its AppImage on Linux)."
+msgstr ""
+
+msgid "A Switch 2 emulator runs Switch 2 games: Eglantine or any fork of it (Lichii, Orchid…). Point to its program (eglantine.exe, lichii.exe…, or its AppImage on Linux); every build is found, and Builds picks which one plays. Unpacked game folders work (exefs + romfs, or base + updates: the newest update is started), and .nsp / .xci."
+msgstr ""
+
+msgid "Vita3K runs PS Vita games. Install them in Vita3K first (drop a .vpk or .pkg on it): the shelf lists its installed games (ux0\\app) and starts them straight in. Vita3K needs the PS Vita firmware installed once."
+msgstr ""
+
+msgid "MAME runs Game.com games: .bin or .tgc cartridges. Put the Game.com's own system file, gamecom.zip (from a MAME BIOS set), in MAME's roms folder first."
+msgstr ""
+
+msgid "Classic wall"
+msgstr ""
+
+msgid "Rooms by maker"
+msgstr ""
+
+msgid "Rooms by genre"
+msgstr ""
+
+msgid "Tube set"
+msgstr ""
+
+msgid "Flat panel"
+msgstr ""
+
+msgid "Oak"
+msgstr ""
+
+msgid "Each console's own"
+msgstr ""
+
+msgid "Dark blue"
+msgstr ""
+
+msgid "Blue"
+msgstr ""
+
+msgid "Grey"
+msgstr ""
+
+msgid "Red"
+msgstr ""
+
+msgid "Purple"
+msgstr ""
+
+msgid "Gold"
+msgstr ""
+
+msgid "Aero"
+msgstr ""
+
+msgid "Disc-era"
+msgstr ""
+
+msgid "Living room"
+msgstr ""
+
+msgid "8-bit"
+msgstr ""
+
+msgid "Marimba"
+msgstr ""
+
+msgid "Harp"
+msgstr ""
+
+msgid "Neon"
+msgstr ""
+
+msgid "Bubble"
+msgstr ""
+
+msgid "Same as everywhere"
+msgstr ""
+
+msgid "Add from a folder"
+msgstr ""
+
+msgid "A folder of sound files."
+msgstr ""
+
+msgid "Add from files"
+msgstr ""
+
+msgid "One or more sound files."
+msgstr ""
+
+msgid "Add from a ZIP"
+msgstr ""
+
+msgid "A ZIP of sound files."
+msgstr ""
+
+msgid "Your custom sounds"
+msgstr ""
+
+msgid "Share"
+msgstr ""
+
+msgid "Plus"
+msgstr ""
+
+msgid "Minus"
+msgstr ""
+
+msgid "Consoles"
+msgstr ""
+
+msgid "RetroArch location"
+msgstr ""
+
+msgid "Portable emulators kept anywhere (another drive, a USB stick): choose the folder they're in and (T)rustyShelf looks through it, four folders deep, for every emulator it knows. Each console with no emulator set gets the one found; the ones already set are left as they are."
+msgstr ""
+
+msgid "Starts your games through RocketLauncher, the launcher HyperSpin uses: its fade screens, bezels, pause menu and the emulator you picked in RocketLauncherUI. (T)rustyShelf waits while you play, counts the time and comes back when RocketLauncher closes. Off unless you turn it on below; your emulators stay set up."
+msgstr ""
+
+msgid "Only the consoles I choose"
+msgstr ""
+
+msgid "Start games through RocketLauncher"
+msgstr ""
+
+msgid "Every console: each console RocketLauncher has a system for starts through it, the rest keep their emulator. Only the consoles I choose: pick on each console's page. Off: (T)rustyShelf starts your emulators itself."
+msgstr ""
+
+msgid "Its default"
+msgstr ""
+
+msgid "Front end RocketLauncher is told"
+msgstr ""
+
+msgid "Whose settings and media RocketLauncher uses for its fade and pause screens. Its default: the front end set in RocketLauncherUI."
+msgstr ""
+
+msgid "Your Steam games, your Epic library and your PC games folder on the PC shelf. Windows games play through Wine / Proton."
+msgstr ""
+
+msgid "The games your stores have installed (Steam, Epic, GOG and more), on a shelf of their own. Playnite, decomps and ports: Custom games."
+msgstr ""
+
+msgid "Each PC game shows the box of its newest console release (PS5, Xbox Series X|S, PS4, Xbox One or Switch), with a Steam band where the console's logo was. Made in the background from the box art database (box art downloads build it the first time). A cover you chose always comes first; games with no console release keep their own art."
+msgstr ""
+
+msgid "Console box color"
+msgstr ""
+
+msgid "The case colour of PC games shown in their console box. Each console's own keeps the PlayStation blue, Xbox green and Switch red; any other choice gives every PC game that one colour. Box color per console, below, sets one console's on its own."
+msgstr ""
+
+msgid "Each console's PC games in a colour of your choice. Same as above follows Console box color."
+msgstr ""
+
+msgid "One case colour for the PC games in a given console's box (PS5, PS4, Xbox Series X|S, Xbox One, Switch)."
+msgstr ""
+
+msgid "Same as above"
+msgstr ""
+
+msgid "The folder that contains steam.exe. Found automatically; change it only if Steam lives somewhere unusual."
+msgstr ""
+
+msgid "Adds every game on your Epic account to the PC shelf. The ones not installed are greyed: Play installs them. (T)rustyShelf starts them through Wine / Proton, signed in to your Epic account."
+msgstr ""
+
+msgid "Adds Genshin Impact, Honkai: Star Rail, Zenless Zone Zero and Honkai Impact 3rd, as HoYoPlay lists them, to the PC shelf. (T)rustyShelf starts the game itself, so HoYoPlay doesn't have to run; a game that needs administrator rights gets Windows' usual prompt. Updates stay in HoYoPlay."
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "The PC games that are installed (Steam, Epic, GOG, HoYoPlay and the PC games folder) with the room they take, on each drive, biggest first."
+msgstr ""
+
+msgid "Every installed PC game with its size, by drive, and how much room each drive has."
+msgstr ""
+
+msgid "Disk space per drive"
+msgstr ""
+
+msgid "Games from Playnite or Quiver Launcher, decomps and recomps (Ship of Harkinian, Zelda 64 Recompiled…), PC ports and any other program go on the Custom shelf. This opens Custom games, where every way to bring them in is."
+msgstr ""
+
+msgid "Recomps, PC ports and any other program. Each goes on the Custom shelf, or on PC or a console's shelf if you choose its Platform. Quiver Launcher's games stay on Custom."
+msgstr ""
+
+msgid "Apps"
+msgstr ""
+
+msgid "While a game runs, your Discord profile says \"Playing <title>\". It needs a Discord application id (below): make one free at discord.com/developers, and paste its id."
+msgstr ""
+
+msgid "Discord application ID"
+msgstr ""
+
+msgid "The number from your Discord application's page (General Information). Nothing is sent anywhere else: (T)rustyShelf only talks to the Discord app on this computer."
+msgstr ""
+
+msgid "Box scale"
+msgstr ""
+
+msgid "Scale of the 3D game boxes on your shelves."
+msgstr ""
+
+msgid "Adjust box height and width to your liking."
+msgstr ""
+
+msgid "Auto-hide navigation shortcuts"
+msgstr ""
+
+msgid "Fade out the bottom shortcut hints after a few seconds of inactivity. Pressing any button or moving the mouse brings them back."
+msgstr ""
+
+msgid "The colour and mood behind your shelves. This page takes on each theme's colour as you move through them; close Settings to see it on your shelf."
+msgstr ""
+
+msgid "Keep themes moving while you scroll"
+msgstr ""
+
+msgid "On: a moving theme (Nebula, Rainy Night, Event Horizon and the rest) keeps going while the shelf slides. Off: it pauses until you stop, which keeps scrolling smoothest on a slower PC. At the Handheld or Low performance level, or with Reduce motion, themes stay still anyway."
+msgstr ""
+
+msgid "Looks"
+msgstr ""
+
+msgid "A look keeps the settings that make the shelf look and sound the way it does. Applying one sets them all and reloads the screen."
+msgstr ""
+
+msgid "Save the look you have now (theme, size, clock, order, filter and sound) under a name, and switch back to it later."
+msgstr ""
+
+msgid "Save the look you have now"
+msgstr ""
+
+msgid "24-hour clock"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Larger"
+msgstr ""
+
+msgid "Largest"
+msgstr ""
+
+msgid "Text size"
+msgstr ""
+
+msgid "How big the text and everything else is. Automatic goes by your screen's size and Android's font size."
+msgstr ""
+
+msgid "Resizing…"
+msgstr ""
+
+msgid "Seamless play"
+msgstr ""
+
+msgid "Screen & TV"
+msgstr ""
+
+msgid "Which screen, fullscreen and fitting the picture to your TV."
+msgstr ""
+
+msgid "Full screen"
+msgstr ""
+
+msgid "Window"
+msgstr ""
+
+msgid "Screen mode"
+msgstr ""
+
+msgid "Full screen: like a console; a fullscreen game keeps the taskbar out of sight, and the Windows key or alt-tab bring it up. Window: (T)rustyShelf in a window you can move and size (it opens where you left it) and the taskbar always there, so you can click away any time. F11, or the quick menu, switches too."
+msgstr ""
+
+msgid "Hide the taskbar while games start and close"
+msgstr ""
+
+msgid "No taskbar flashing over the loading screen: it's hidden while a game starts and closes. While you play, a fullscreen game keeps it out of sight, and the Windows key or alt-tab bring it up."
+msgstr ""
+
+msgid "Box shine"
+msgstr ""
+
+msgid "The shine that glides over the box front when you stop on a game. Less leaves it to the landed game; Off turns it off completely."
+msgstr ""
+
+msgid "How much (T)rustyShelf asks of your graphics card, and how much moves."
+msgstr ""
+
+msgid "Follow"
+msgstr ""
+
+msgid "On tones down the startup ripple, the museum walk-in and the moving theme backgrounds (the shelf still slides)."
+msgstr ""
+
+msgid "Less often"
+msgstr ""
+
+msgid "The light that sweeps across a box when you stop on it. Less often: only once you stay on a box for a moment."
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "Aero: soft, pure and airy; each console's shelf plays in its own key. Melody: a soft piano; moving along the shelf plays the next note of a song. Music box: small steel tines. Disc-era: glassy, late-90s. Handheld: small and chirpy. Living room: warm and round. Your custom sounds are at the end of the list."
+msgstr ""
+
+msgid "Each console can play its own sound; the rest use the one above."
+msgstr ""
+
+msgid "Give a console its own sound."
+msgstr ""
+
+msgid "All the same"
+msgstr ""
+
+msgid "Custom sounds"
+msgstr ""
+
+msgid "Sound files you've taken from a game (WAV, OGG, MP3 or FLAC). Name them for what they do (move or cursor, select or open, back or cancel, error) and (T)rustyShelf plays each at its moment; anything missing plays Aero's."
+msgstr ""
+
+msgid "Add sounds from a game's files to the list."
+msgstr ""
+
+msgid "Tide"
+msgstr ""
+
+msgid "Dusk"
+msgstr ""
+
+msgid "Pixel"
+msgstr ""
+
+msgid "Zen"
+msgstr ""
+
+msgid "Quiet ambient music under the shelf, like a console's home screen. Drift: airy and warm. Night: darker and slower. Glow: a slow music-box lullaby. Tide: slow and deep, like waves. Dusk: a lo-fi evening with electric piano. Aurora: bright, high and glittering. Pixel: a quiet square-wave tune. Zen: a low drone and the odd harp string. It fades out when a game starts."
+msgstr ""
+
+msgid "Your music"
+msgstr ""
+
+msgid "Power On"
+msgstr ""
+
+msgid "Orbit"
+msgstr ""
+
+msgid "Bloom"
+msgstr ""
+
+msgid "Boot sound volume"
+msgstr ""
+
+msgid "How loud the boot sound plays, on its own: lower it without making the menu sounds quieter. It still follows the overall Volume."
+msgstr ""
+
+msgid "How long a console's boot screen stays up before the game starts (the built-in one; a console's own boot video plays to its end)."
+msgstr ""
+
+msgid "A one-minute look at the basics: consoles, Details, Inspect, the quick menu, the Art Studio and where to add games."
+msgstr ""
+
+msgid "My shelves"
+msgstr ""
+
+msgid "Each one is a shelf beside Home. Make one here (a name, then search your games), or press My shelves in any game's Details."
+msgstr ""
+
+msgid "Shelves you make yourself, mixing games from any console: make one, name it, search for games to put on it."
+msgstr ""
+
+msgid "Make one"
+msgstr ""
+
+msgid "All games shelf"
+msgstr ""
+
+msgid "A tab with your complete collection in alphabetical order, each game in its authentic box."
+msgstr ""
+
+msgid "Shows how much room each game takes on your drive, under its name and in Details: a console game's file, a PC game's install."
+msgstr ""
+
+msgid "From every shelf"
+msgstr ""
+
+msgid "From this shelf"
+msgstr ""
+
+msgid "The Surprise me case at the front of each shelf picks a random game: from all your consoles, or only the shelf you're on. Off takes the case away."
+msgstr ""
+
+msgid "Emulator case"
+msgstr ""
+
+msgid "The Open Dolphin (or other emulator) case at the front of each console's shelf, which starts the emulator on its own. Off takes it away."
+msgstr ""
+
+msgid "1 min"
+msgstr ""
+
+msgid "2 min"
+msgstr ""
+
+msgid "3 min"
+msgstr ""
+
+msgid "5 min"
+msgstr ""
+
+msgid "10 min"
+msgstr ""
+
+msgid "20 min"
+msgstr ""
+
+msgid "30 min"
+msgstr ""
+
+msgid "60 min"
+msgstr ""
+
+msgid "Slow"
+msgstr ""
+
+msgid "Attract mode pace"
+msgstr ""
+
+msgid "How long each box stays before the shelf moves on: about 7 seconds, 4 seconds or 2½ seconds."
+msgstr ""
+
+msgid "Attract mode visits other consoles"
+msgstr ""
+
+msgid "At the end of a shelf it wanders on to the next console. Off: it stays on the shelf it started on."
+msgstr ""
+
+msgid "Try attract mode"
+msgstr ""
+
+msgid "Settings closes and attract mode starts at once; any button, key or mouse movement stops it."
+msgstr ""
+
+msgid "Your collection's room. Changes preview live behind this page; all of them can also be changed inside the museum (Y)."
+msgstr ""
+
+msgid "Rooms"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "The Classic wall is one shelving wall. By maker groups the shelves into Nintendo, Sony and friends with an arcade, computers and a reading room; by genre does the same by game genre. Takes effect the next time the museum opens."
+msgstr ""
+
+msgid "The whole room's light at once, cross-faded as you change it. Classic is the original look; Neon night lights each shelf in its console's colour; Lights out leaves only the TV and the shelves' own glow."
+msgstr ""
+
+msgid "Body"
+msgstr ""
+
+msgid "The set's own design: a deep tube set, a 70s wood console with dials, or a modern flat panel. Works on any stand."
+msgstr ""
+
+msgid "What's on when you switch it on. At the TV, up and down change the channel too; Shuffle all mixes the other three."
+msgstr ""
+
+msgid "Sound from the set"
+msgstr ""
+
+msgid "Stereo and distance from where the TV stands: its sound sits with the set. Off: plain volume."
+msgstr ""
+
+msgid "Xbox (A B X Y)"
+msgstr ""
+
+msgid "Nintendo (B A Y X)"
+msgstr ""
+
+msgid "Which button selects. Match my controller: A on the right with a Switch pad, as on a Switch; the bottom button with Xbox and PlayStation pads."
+msgstr ""
+
+msgid "PlayStation pad does nothing?"
+msgstr ""
+
+msgid "While Steam is open, Steam Input can take a DualSense or DualShock 4 for itself, and then (T)rustyShelf gets nothing from it. In Steam, open Settings → Controller and turn off Steam Input for PlayStation controllers, or close Steam while you use the shelf. If you start (T)rustyShelf from Steam (added as a non-Steam game), turn Steam Input off in its controller settings there instead."
+msgstr ""
+
+msgid "How"
+msgstr ""
+
+msgid "Steam → Settings → Controller: turn off Steam Input for PlayStation controllers, or close Steam"
+msgstr ""
+
+msgid "Choose a console or a PC game to edit its artwork."
+msgstr ""
+
+msgid "Choose how each console's box art looks or edit an individual game's artwork."
+msgstr ""
+
+msgid "Choose a PC game to open its Art Studio."
+msgstr ""
+
+msgid "Choose the artwork for a PC game's box or disc."
+msgstr ""
+
+msgid "Downloads the LaunchBox game database again (about 110 MB) and rebuilds (T)rustyShelf's index of it, so newer picture types (reconstructed fronts and backs, new scans) show up in Art Studio. Your box art isn't touched; the old index keeps working until the new one is ready."
+msgstr ""
+
+msgid "Covers, backs, spines and discs for new games, in the background, the way each console's shelf style asks. Searching sends game titles to LaunchBox, libretro, GameTDB and GamesDatabase.org; no accounts needed. With a SteamGridDB key, PC games with no cover get a poster from SteamGridDB too (their titles are sent there)."
+msgstr ""
+
+msgid "Covers, backs, spines and discs for new games, in the background. Searching sends game titles to LaunchBox, libretro, GameTDB and GamesDatabase.org; no accounts needed. With a SteamGridDB key, PC games with no cover get a poster from SteamGridDB too (their titles are sent there)."
+msgstr ""
+
+msgid "One press: a box art download that stopped part way (cancelled, an update, the app closed) picks up where it was, with the same consoles and parts. With nothing to resume, every console still missing covers, backs, spines or discs gets them. Pictures you already have are kept."
+msgstr ""
+
+msgid "Get"
+msgstr ""
+
+msgid "Resume box art download"
+msgstr ""
+
+msgid "Checking what you have"
+msgstr ""
+
+msgid "Hidden games & tiles"
+msgstr ""
+
+msgid "Games and shelf tiles (Open emulator, Surprise me) you hid from their Details panel. Bring any of them back here."
+msgstr ""
+
+msgid "Saves the first 20 seconds of a console game's YouTube trailer as a small clip, so it plays behind the shelf and in Details just like a Steam trailer. Made the first time you rest on a game, never in bulk, and kept in (T)rustyShelf's data folder (the Steam and console clips share 400 MB; the oldest go first). With a ScreenScraper account, a real gameplay clip comes first; with an IGDB key, the game's official trailer next. Videos that look like another game's (a demo disc, a top 10) are skipped, and Change trailer in a game's Details picks one yourself."
+msgstr ""
+
+msgid "1 second"
+msgstr ""
+
+msgid "1.5 seconds"
+msgstr ""
+
+msgid "2 seconds"
+msgstr ""
+
+msgid "3 seconds"
+msgstr ""
+
+msgid "5 seconds"
+msgstr ""
+
+msgid "8 seconds"
+msgstr ""
+
+msgid "10 seconds"
+msgstr ""
+
+msgid "15 seconds"
+msgstr ""
+
+msgid "More screenshots, missing game info and official trailers in each game's Details. Free with a Twitch developer account: the page walks you through it."
+msgstr ""
+
+msgid "Your RomM server's games on your shelves: (T)rustyShelf's full box art and manuals for them, and a game not on this device yet is downloaded when you press Play."
+msgstr ""
+
+msgid "Runs a small web page on your home network for paired phones. Only phones that scanned the code (or typed the PIN) can use it; nothing is reachable from the internet. Windows may ask the first time whether to allow (T)rustyShelf on your network: choose Private networks."
+msgstr ""
+
+msgid "Start (T)rustyShelf at login"
+msgstr ""
+
+msgid "Makes the Home button open (T)rustyShelf, like a console. Android asks you to pick the Home app on its own screen; pick (T)rustyShelf there (or your old launcher to undo it)."
+msgstr ""
+
+msgid "Keep the PC awake during long jobs"
+msgstr ""
+
+msgid "While box art downloads, Export or Import everything runs, Add games reads a folder or the box art database is rebuilt, the PC doesn't go to sleep. The screen can still turn off. It goes back to normal as soon as the job ends."
+msgstr ""
+
+msgid "Saves your settings, favourites and play history to a file you can restore later or on a new device. Keys and passwords aren't included."
+msgstr ""
+
+msgid "Saves your settings, favourites, play history, Art Studio and manual picks, and your sound and theme choices to a file you can restore later or on a new PC."
+msgstr ""
+
+msgid "Include keys and passwords"
+msgstr ""
+
+msgid "Puts your API keys and passwords in the next backup as plain text, so they work on another PC too. Anyone with that file can use them: keep it private. Off, they stay locked to your account on this PC and have to be entered again elsewhere."
+msgstr ""
+
+msgid "Your next backup includes your keys and passwords as plain text. Keep that file private."
+msgstr ""
+
+msgid "Loads a backup file. Keys and passwords in it are used; otherwise your current ones stay. Picks come back the next time (T)rustyShelf starts."
+msgstr ""
+
+msgid "Export everything"
+msgstr ""
+
+msgid "Your settings, favourites and play history, everything (T)rustyShelf downloaded (box art, manuals, the box art database) and the art kept next to your games, copied into a folder you choose. Take it to another PC and use Import everything there. Sign-ins aren't included. Choose the same folder again later and the earlier export is updated: only what's new or changed is copied."
+msgstr ""
+
+msgid "Exporting…"
+msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid "Pause or resume"
+msgstr ""
+
+msgid "Press again to cancel"
+msgstr ""
+
+msgid "Import everything"
+msgstr ""
+
+msgid "Copies an export into this (T)rustyShelf: its settings and downloads replace these (your current settings are kept beside them as a backup file), art goes back next to your games, then (T)rustyShelf starts again. Account keys may need entering again."
+msgstr ""
+
+msgid "Importing…"
+msgstr ""
+
+msgid "Scrolls the shelf by itself for about 45 seconds, switching effects off one at a time, and writes how smooth each was to the log. Leave the controller alone while it runs; Esc stops it."
+msgstr ""
+
+msgid "Run"
+msgstr ""
+
+msgid "(T)rustyShelf"
+msgstr ""
+
+msgid ". A console-style front end for your emulators, Steam and media apps."
+msgstr ""
+
+msgid "What changed in each version of (T)rustyShelf. Choose a version to see its changes."
+msgstr ""
+
+msgid "Looks on the beta page for a newer (T)rustyShelf. Update now downloads it, keeps a safety copy of your settings and restarts into it; your settings, games and data folder stay as they are. Press again while it downloads to cancel."
+msgstr ""
+
+msgid "Undo the update's settings changes"
+msgstr ""
+
+msgid "Puts back your settings, favourites, play history and picks from the safety copy made just before (T)rustyShelf updated to this version. (T)rustyShelf restarts to do it."
+msgstr ""
+
+msgid "Press again: (T)rustyShelf restarts with your settings from before the update"
+msgstr ""
+
+msgid "Settings you set once, or rarely need."
+msgstr ""
+
+msgid "Everything else on this tab: settings you set once, or rarely need."
+msgstr ""
+
+msgid "Steam, Epic, GOG, Ubisoft, EA and Xbox: which stores' games go on the PC shelf."
+msgstr ""
+
+msgid "Decomps and recomps, PC ports, Playnite and Quiver Launcher games, any program: the Custom shelf."
+msgstr ""
+
+msgid "Media apps"
+msgstr ""
+
+msgid "Stremio and Nuvio on the Media shelf."
+msgstr ""
+
+msgid "Your consoles, their emulators and your games: where (T)rustyShelf finds them and what goes on the shelves."
+msgstr ""
+
+msgid "Motion & effects"
+msgstr ""
+
+msgid "Which games have a video, console trailer clips, and folders of your own videos."
+msgstr ""
+
+msgid "Look"
+msgstr ""
+
+msgid "How (T)rustyShelf looks and moves: theme, size, clock, effects and video previews."
+msgstr ""
+
+msgid "Interface sounds, menu music and songs."
+msgstr ""
+
+msgid "Reading"
+msgstr ""
+
+msgid "The museum's reading corner: your magazines and strategy guides, and finding more on the Internet Archive."
+msgstr ""
+
+msgid "Box art & media"
+msgstr ""
+
+msgid "Covers, manuals and magazines: where they come from and when they download."
+msgstr ""
+
+msgid "Emulator setup"
+msgstr ""
+
+msgid "(T)rustyShelf sets each emulator up the way the shelf works best: your controller as player 1, the Home menu's hotkeys, one BIOS folder. Everything is backed up first; each console's own page has Undo."
+msgstr ""
+
+msgid "Your controller, the Home menu's hotkeys and a BIOS folder set up in each emulator, all at once."
+msgstr ""
+
+msgid "Leaving a game"
+msgstr ""
+
+msgid "Your phone as a remote and keyboard: browse, start a game, read its manual."
+msgstr ""
+
+msgid "Your controller, setting up emulators, and how to leave a game."
+msgstr ""
+
+msgid "When nobody has touched anything for a while, the shelf drifts through your games on its own. Any button stops it."
+msgstr ""
+
+msgid "After a few idle minutes the shelf browses by itself, like a store display."
+msgstr ""
+
+msgid "Shelf & museum"
+msgstr ""
+
+msgid "What the shelf does by itself, and the museum room."
+msgstr ""
+
+msgid "Kid mode"
+msgstr ""
+
+msgid "Kid mode keeps Settings, hiding, renaming, box art and Exit behind a PIN, and shows only the shelves you tick. Playing, Details, manuals and the museum work as usual."
+msgstr ""
+
+msgid "A PIN for Settings, and only the shelves you choose."
+msgstr ""
+
+msgid "Help"
+msgstr ""
+
+msgid "Updates, help, and your settings themselves."
+msgstr ""
+
+msgid "Fix"
+msgstr ""
+
+msgid "Add the folder its games are in"
+msgstr ""
+
+msgid "Choose the emulator that plays it"
+msgstr ""
+
+msgid "Copied from your own console into its BIOS folder"
+msgstr ""
+
+msgid "Controller, Home menu hotkeys and a BIOS folder in one go"
+msgstr ""
+
+msgid "An account stopped working"
+msgstr ""
+
+msgid "Connect IGDB for more screenshots and game info"
+msgstr ""
+
+msgid "Free with a Twitch developer account, about 5 minutes"
+msgstr ""
+
+msgid "No emulator here can be set up yet"
+msgstr ""
+
+msgid "(T)rustyShelf sets up RetroArch, Dolphin, DuckStation, PCSX2 and PPSSPP. Choose one for a console in Library first."
+msgstr ""
+
+msgid "Sets up every emulator below that isn't set up yet, with each console's usual switches. Your files are backed up first; each console's own page has Undo."
+msgstr ""
+
+msgid "Setting up…"
+msgstr ""
+
+msgid "Couldn't set them up"
+msgstr ""
+
+msgid "Nothing left to set up"
+msgstr ""
+
+msgid "Other emulators"
+msgstr ""
+
+msgid "Eden, Cemu, Azahar, RPCS3, Xenia and the rest keep the controls you set in them."
+msgstr ""
+
+msgid "Kid mode is on. Enter the PIN to change settings."
+msgstr ""
+
+msgid "The PIN chosen when Kid mode was turned on."
+msgstr ""
+
+msgid "Enter the PIN"
+msgstr ""
+
+msgid "Forgot the PIN?"
+msgstr ""
+
+msgid "Close (T)rustyShelf, open config.json in its data folder and delete the \"kid\" part; Kid mode is off when it starts again"
+msgstr ""
+
+msgid "That's not the PIN"
+msgstr ""
+
+msgid "Only the shelves ticked below show, and Settings, hiding, renaming, box art and Exit need the PIN. Playing, Details, manuals and the museum work as usual."
+msgstr ""
+
+msgid "Choose a PIN first, just below"
+msgstr ""
+
+msgid "4 to 8 digits. (T)rustyShelf keeps only a scrambled copy, never the PIN itself."
+msgstr ""
+
+msgid "Type it"
+msgstr ""
+
+msgid "Set · press to change it"
+msgstr ""
+
+msgid "Choose one before turning Kid mode on"
+msgstr ""
+
+msgid "A PIN is 4 to 8 digits"
+msgstr ""
+
+msgid "PIN changed"
+msgstr ""
+
+msgid "PIN set: now turn Kid mode on"
+msgstr ""
+
+msgid "Shelves kids can see"
+msgstr ""
+
+msgid "Close (T)rustyShelf, open config.json in its data folder and delete the \"kid\" part"
+msgstr ""
+
+msgid "Achievements unlock inside each emulator, with its own pop-up as you play. Sign in once per emulator (not per console): RetroArch covers every console you play in it, Dolphin covers GameCube and Wii."
+msgstr ""
+
+msgid "Your emulators"
+msgstr ""
+
+msgid "Your progress in (T)rustyShelf (optional)"
+msgstr ""
+
+msgid "Progress on each game's details, and a summary after you play. Needs your username and web API key below; the pop-ups in your games don't."
+msgstr ""
+
+msgid "Hardcore"
+msgstr ""
+
+msgid "Softcore"
+msgstr ""
+
+msgid "Points shown"
+msgstr ""
+
+msgid "Which of your RetroAchievements points the top corner and the Quick menu show: hardcore or softcore."
+msgstr ""
+
+msgid "Test connection"
+msgstr ""
+
+msgid "Your own RomM server's games join your shelves, with (T)rustyShelf's full box art, manuals and achievements. A game that isn't on this device yet has a cloud on its case and is downloaded into its console's games folder when you press Play."
+msgstr ""
+
+msgid "Server address"
+msgstr ""
+
+msgid "Pair (T)rustyShelf with RomM"
+msgstr ""
+
+msgid "Shows a QR code: scan it with your phone, sign in to RomM there and approve (T)rustyShelf. No password is typed here, and RomM keeps (T)rustyShelf signed in. Needs RomM 5.0 or newer (older: Pair with a code, below)."
+msgstr ""
+
+msgid "Pair again"
+msgstr ""
+
+msgid "Pair with a code"
+msgstr ""
+
+msgid "In RomM: your profile → Client API tokens → Pair, then type the 8-digit code here (RomM 4.8 and newer)."
+msgstr ""
+
+msgid "8-digit code"
+msgstr ""
+
+msgid "Test the connection"
+msgstr ""
+
+msgid "Checks the address and the pairing."
+msgstr ""
+
+msgid "Look for new games now"
+msgstr ""
+
+msgid "(T)rustyShelf checks RomM for new and changed games by itself a little after it starts; this does it now."
+msgstr ""
+
+msgid "Sync"
+msgstr ""
+
+msgid "Off: only RomM games you've already downloaded show on the shelves."
+msgstr ""
+
+msgid "Skip the HTTPS certificate check"
+msgstr ""
+
+msgid "Only for a home server with its own (self-signed) certificate. Leave off otherwise."
+msgstr ""
+
+msgid "Sign out of RomM"
+msgstr ""
+
+msgid "Forgets the pairing and RomM's list of games on this device. Games you downloaded stay where they are."
+msgstr ""
+
+msgid "Sign out"
+msgstr ""
+
+msgid "Signed out of RomM"
+msgstr ""
+
+msgid "Key"
+msgstr ""
+
+msgid "Test the key"
+msgstr ""
+
+msgid "The big game database behind many launchers makes each game's Details fuller. Optional and free: everything works without it."
+msgstr ""
+
+msgid "(T)rustyShelf now looks your console games up on IGDB in the background, one at a time and never while you play: a game with fewer than 10 screenshots is topped up, and a missing description, genres, developer or release date is filled in (what LaunchBox already has stays). Opening a game's Details looks it up straight away. Each game is looked up once and kept."
+msgstr ""
+
+msgid "What you get"
+msgstr ""
+
+msgid "More screenshots"
+msgstr ""
+
+msgid "Up to 10 a game"
+msgstr ""
+
+msgid "A game with only a few screenshots in Details' Media gets more from IGDB, downloaded once and kept."
+msgstr ""
+
+msgid "Game info filled in where it's missing"
+msgstr ""
+
+msgid "Description, genres, developer, release date"
+msgstr ""
+
+msgid "Only what LaunchBox's database doesn't have for a game: nothing it has is replaced."
+msgstr ""
+
+msgid "Official trailers"
+msgstr ""
+
+msgid "The game's own trailer in Details"
+msgstr ""
+
+msgid "IGDB lists the official trailers for many games."
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "With a Twitch developer account"
+msgstr ""
+
+msgid "IGDB is run by Twitch. Its key is free: you register a small \"application\" on Twitch's developer site and copy two codes from it."
+msgstr ""
+
+msgid "About 5 minutes"
+msgstr ""
+
+msgid "2. Register your application"
+msgstr ""
+
+msgid "Applications → Register Your Application"
+msgstr ""
+
+msgid "In the console, open Applications and press Register Your Application, then fill it in as below and press Create."
+msgstr ""
+
+msgid "Anything, like (T)rustyShelf"
+msgstr ""
+
+msgid "Any name Twitch accepts. Only you see it."
+msgstr ""
+
+msgid "OAuth Redirect URL"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Application Integration"
+msgstr ""
+
+msgid "Pick Application Integration from the list."
+msgstr ""
+
+msgid "Client type"
+msgstr ""
+
+msgid "Confidential"
+msgstr ""
+
+msgid "Choose Confidential."
+msgstr ""
+
+msgid "3. Copy the Client ID and a New Secret"
+msgstr ""
+
+msgid "Manage your application"
+msgstr ""
+
+msgid "Back in Applications, press Manage beside it. Copy the Client ID, then press New Secret and copy the secret too (Twitch shows it only once)."
+msgstr ""
+
+msgid "4. Paste both here"
+msgstr ""
+
+msgid "Client ID"
+msgstr ""
+
+msgid "Your Twitch app's Client ID. Stored encrypted."
+msgstr ""
+
+msgid "Client Secret"
+msgstr ""
+
+msgid "Your Twitch app's Client Secret. Stored encrypted, sent only to Twitch."
+msgstr ""
+
+msgid "5. Test"
+msgstr ""
+
+msgid "Asks Twitch for an IGDB token with these. Once it works, (T)rustyShelf starts looking for screenshots and game info for your games."
+msgstr ""
+
+msgid "Community-made posters for your games, offered in Art Studio next to the real box scans (Pick exact on the Front; the HD shelf style may use them), and, with automatic box art on, a poster for PC games, ports and recomps that have no cover (their titles are sent to SteamGridDB). Optional."
+msgstr ""
+
+msgid "Only if ScreenScraper gave you a developer login of your own (devid, often your username). If left blank, your username above is used."
+msgstr ""
+
+msgid "Your developer ID or username"
+msgstr ""
+
+msgid "Test the account"
+msgstr ""
+
+msgid "1. Open Dolphin. 2. Config → Achievements. 3. Log in with your RetroAchievements username and password, then tick Enable. 4. Close Dolphin. (T)rustyShelf checks again when you come back."
+msgstr ""
+
+msgid "1. Open PPSSPP. 2. Settings → Tools → RetroAchievements. 3. Log in with your RetroAchievements account. 4. Close PPSSPP. (T)rustyShelf checks again when you come back."
+msgstr ""
+
+msgid "1. Open PCSX2. 2. Settings → Achievements. 3. Tick Enable Achievements, then press Login. 4. Close PCSX2. (T)rustyShelf checks again when you come back."
+msgstr ""
+
+msgid "1. Open DuckStation. 2. Settings → Achievements. 3. Tick Enable Achievements, then press Login. 4. Close DuckStation. (T)rustyShelf checks again when you come back."
+msgstr ""
+
+msgid "1. Open RetroArch. 2. Settings → Achievements: turn Achievements on. 3. Enter your RetroAchievements username and password there. 4. Close RetroArch. (T)rustyShelf checks again when you come back. One sign-in covers every console you play in RetroArch."
+msgstr ""
+
+msgid "PS3 trophies are the games' own, saved by RPCS3 on this PC: there's nothing to sign in to. They show on a game's details once you've played it in RPCS3."
+msgstr ""
+
+msgid "Xbox 360 achievements are the games' own, saved by Xenia for its profile (no RetroAchievements account). 1. Open Xenia. 2. Profiles: create a profile (it stays on this PC) and sign in with it. 3. Close Xenia. (T)rustyShelf checks again when you come back."
+msgstr ""
+
+msgid "1. Open Flycast. 2. Settings → Achievements. 3. Tick Enabled, enter your username and password, then press Login. 4. Close Flycast. (T)rustyShelf checks again when you come back."
+msgstr ""
+
+msgid "Press it again and (T)rustyShelf switches Xenia's pop-ups on for you (close Xenia first)."
+msgstr ""
+
+msgid "Press it again and (T)rustyShelf switches RPCS3's trophy pop-ups on for you (close RPCS3 first)."
+msgstr ""
+
+msgid "In RetroArch: Settings → Achievements → Visibility → turn Unlock Notifications on."
+msgstr ""
+
+msgid "In PCSX2: Settings → Achievements → tick Show Notifications."
+msgstr ""
+
+msgid "In DuckStation: Settings → Achievements → tick Show Notifications."
+msgstr ""
+
+msgid "Signed in · pop-ups off"
+msgstr ""
+
+msgid "Profile signed in"
+msgstr ""
+
+msgid "Ready · no sign-in needed"
+msgstr ""
+
+msgid "No achievements in this emulator"
+msgstr ""
+
+msgid "Xbox 360 games' own achievements unlock in Xenia, with its pop-up, and show on each game's details."
+msgstr ""
+
+msgid "PS3 games' own trophies unlock in RPCS3, with its pop-up, and show on each game's details."
+msgstr ""
+
+msgid "Hide a game or shelf tile from its Details panel (Hide). It shows up here so you can bring it back."
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Not paired yet"
+msgstr ""
+
+msgid "Paired"
+msgstr ""
+
+msgid "Pairing stopped"
+msgstr ""
+
+msgid "This RomM is older than 5.0: pair with a code instead (below)."
+msgstr ""
+
+msgid "RomM didn't answer:"
+msgstr ""
+
+msgid "Paired. Your RomM games are on their way to the shelves."
+msgstr ""
+
+msgid "Pairing was turned down in RomM."
+msgstr ""
+
+msgid "The code ran out: press Pair for a new one."
+msgstr ""
+
+msgid "Pairing stopped:"
+msgstr ""
+
+msgid "RomM didn't accept that code"
+msgstr ""
+
+msgid "· RomM"
+msgstr ""
+
+msgid "Not paired, or the pairing was removed"
+msgstr ""
+
+msgid "Not reachable:"
+msgstr ""
+
+msgid "RomM:"
+msgstr ""
+
+msgid "Not found · press to find it or choose it"
+msgstr ""
+
+msgid "RocketLauncher has no system by this name"
+msgstr ""
+
+msgid "No emulator set for it in RocketLauncherUI"
+msgstr ""
+
+msgid "Matches"
+msgstr ""
+
+msgid "Not one RocketLauncher uses · it's sent the full path"
+msgstr ""
+
+msgid "That isn't RocketLauncher.exe (not RocketLauncherUI.exe)"
+msgstr ""
+
+msgid "RocketLauncher wasn't found"
+msgstr ""
+
+msgid "RocketLauncher found in"
+msgstr ""
+
+msgid "Turn this shelf off without losing its settings. Its programs go back to the Custom shelf meanwhile."
+msgstr ""
+
+msgid "Add or assign a game"
+msgstr ""
+
+msgid "Shared RetroArch"
+msgstr ""
+
+msgid "Emulators (forks)"
+msgstr ""
+
+msgid "Your Switch 2 emulators (Eglantine and its forks): add one, remove one, or choose which one Play starts. The same list Play shows."
+msgstr ""
+
+msgid "The same list Play shows. Ask each time shows it at Play; choose one to always start in it. A game's own choice (Details → Emulator) still comes first."
+msgstr ""
+
+msgid "Looking for emulators…"
+msgstr ""
+
+msgid "None yet · add one here"
+msgstr ""
+
+msgid "Start games with"
+msgstr ""
+
+msgid "RocketLauncher: Play hands the game to RocketLauncher, which brings its fade screen, bezel and pause menu and starts the emulator set up for this system in RocketLauncherUI. Emulator: (T)rustyShelf starts"
+msgstr ""
+
+msgid "RocketLauncher system name"
+msgstr ""
+
+msgid "The system's name in RocketLauncher, read from its own settings. Change it if yours is named differently."
+msgstr ""
+
+msgid "Games folder for RocketLauncher"
+msgstr ""
+
+msgid "RocketLauncher finds a game in its own ROM folders for this system. When this console's games folder is one of them, the game goes by its name (its 7z and multi-disc handling work); otherwise it's sent the game's full path."
+msgstr ""
+
+msgid "Use"
+msgstr ""
+
+msgid "Use RetroArch"
+msgstr ""
+
+msgid "Choose RetroArch (retroarch.exe)"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "(none)"
+msgstr ""
+
+msgid "The black loading screen hides the emulator's windows while it starts. It lifts as soon as the game is fullscreen; this is only the longest it waits. 0 turns it off."
+msgstr ""
+
+msgid "What (T)rustyShelf passes to the emulator when you play. {rom} is the game file."
+msgstr ""
+
+msgid "A folder with this console's covers, if you keep them separately. Name images after the game file, like Pikmin (USA).png; add -back for the back cover."
+msgstr ""
+
+msgid "Checking"
+msgstr ""
+
+msgid "How far the whole download is, every console together."
+msgstr ""
+
+msgid ". Open them in Art Studio to choose another version or use a picture of your own."
+msgstr ""
+
+msgid "No more art could be saved there. Free some space, then download again"
+msgstr ""
+
+msgid "The games on that drive were left as they were; the other drives carried on."
+msgstr ""
+
+msgid "Keeps going while you look at other pages; the list is here when you come back."
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Disc art, or the cartridge, UMD or floppy disk for consoles whose games come on one."
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Box art download cancelled · Resume picks it up again"
+msgstr ""
+
+msgid "Every console has its box art already"
+msgstr ""
+
+msgid "These games keep their guide inside the game; (T)rustyShelf makes a booklet instead."
+msgstr ""
+
+msgid "Looks again at every manual you have: another game's, or one with thumbnail pages, is set aside (kept in .manual-originals) and looked up again; huge pages are made smaller. Manuals you picked yourself are left alone."
+msgstr ""
+
+msgid "Enter"
+msgstr ""
+
+msgid "Bring games in"
+msgstr ""
+
+msgid "Add programs"
+msgstr ""
+
+msgid "Decomps and recomps (Ship of Harkinian, 2 Ship 2 Harkinian, Zelda 64 Recompiled, a Mario 64 PC port…), PC ports, a game from another launcher: pick its program, or several at once (hold Ctrl or Shift). You check their names before they're added."
+msgstr ""
+
+msgid "Point at the folder your PC games, decomps or ports are in (like D:\\Games). Each game folder in it becomes one game, its main program picked for you; you tick which ones to add."
+msgstr ""
+
+msgid "Every app Quiver Launcher has installed (recomps, PC ports) gets a case on the Custom shelf. (T)rustyShelf starts them from their own folders; updates stay in Quiver."
+msgstr ""
+
+msgid "Every way in on one page, with what was found to tick, and one program added straight away."
+msgstr ""
+
+msgid "Game name"
+msgstr ""
+
+msgid "The name shown on its shelf."
+msgstr ""
+
+msgid "Launch arguments"
+msgstr ""
+
+msgid "Passed to the program when it starts, for example -dx12. Put quotes around anything with spaces."
+msgstr ""
+
+msgid "Which shelf it sits on: Custom (games you added), PC (with your Steam and store games) or a console's, beside its games. (T)rustyShelf starts the program itself either way: a console's shelf doesn't run it through the emulator."
+msgstr ""
+
+msgid "Removed from its shelf (nothing was deleted)"
+msgstr ""
+
+msgid "PC shelf"
+msgstr ""
+
+msgid "PC games folder"
+msgstr ""
+
+msgid "(T)rustyShelf tells a Linux game (a start script, an AppRun, an AppImage, a Linux program) from a Windows one, which plays through Wine / Proton."
+msgstr ""
+
+msgid "(T)rustyShelf starts the game's own program from it."
+msgstr ""
+
+msgid "Choose your PC games folder"
+msgstr ""
+
+msgid "No games found in it"
+msgstr ""
+
+msgid "Your own copies"
+msgstr ""
+
+msgid "A folder of games for you alone (a game that keeps its saves in its own folder). A folder here with the same name as one in the PC games folder is used instead of the shared one."
+msgstr ""
+
+msgid "Choose the folder of your own copies"
+msgstr ""
+
+msgid "Program for each game"
+msgstr ""
+
+msgid "(T)rustyShelf picks the game's own program by itself; choose another for a game here."
+msgstr ""
+
+msgid "For a game folder with more than one program: which one Play starts."
+msgstr ""
+
+msgid "Found by itself"
+msgstr ""
+
+msgid "Couldn't read the Epic library."
+msgstr ""
+
+msgid "Standard size"
+msgstr ""
+
+msgid "No clock"
+msgstr ""
+
+msgid "Nothing saved"
+msgstr ""
+
+msgid "Keeps the theme, size, clock, order, filter and sound you have now as a new look."
+msgstr ""
+
+msgid "20 looks is the most: delete one first"
+msgstr ""
+
+msgid "No looks saved yet"
+msgstr ""
+
+msgid "Set the shelf up the way you like it, then press Save the current look."
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "The look's name."
+msgstr ""
+
+msgid "Saves the look you have now over this one."
+msgstr ""
+
+msgid "Press again to replace it with the look you have now"
+msgstr ""
+
+msgid "Forgets the look. The shelf stays as it is."
+msgstr ""
+
+msgid "Press again to delete it"
+msgstr ""
+
+msgid "Counting the games' folders…"
+msgstr ""
+
+msgid "No installed PC games with a folder"
+msgstr ""
+
+msgid "Steam, Epic, GOG, HoYoPlay and PC games folder games show up here once they're installed."
+msgstr ""
+
+msgid "Count again"
+msgstr ""
+
+msgid "Reads the folders' sizes again (a game's size is measured in the background and kept for a week)."
+msgstr ""
+
+msgid "Windows games (Wine / Proton)"
+msgstr ""
+
+msgid "Run Windows games with"
+msgstr ""
+
+msgid "Best one found"
+msgstr ""
+
+msgid "(Wine)"
+msgstr ""
+
+msgid "Windows games (Epic's, the PC games folder's, the programs on the Custom shelf) run through this. Proton (GE-Proton, UMU-Proton) suits most games: it brings DXVK and VKD3D."
+msgstr ""
+
+msgid "No Wine or Proton found · install Wine or GE-Proton"
+msgstr ""
+
+msgid "· Proton runs through umu-run"
+msgstr ""
+
+msgid "Wine prefixes folder"
+msgstr ""
+
+msgid "Each Windows game gets a Wine prefix of its own (its own little Windows: saves, settings), a folder named after the game, in this folder. Empty: (T)rustyShelf's own Prefixes folder."
+msgstr ""
+
+msgid "Choose a folder for Wine prefixes"
+msgstr ""
+
+msgid "Game data folder"
+msgstr ""
+
+msgid "Linux games get this folder as their home: their saves and settings go there, kept apart from yours. Empty: your own home folder."
+msgstr ""
+
+msgid "Epic games need legendary, a small open-source Epic Games client. (T)rustyShelf downloads its official release from GitHub into its tools folder and checks it before using it."
+msgstr ""
+
+msgid "legendary is ready: sign in to Epic Games"
+msgstr ""
+
+msgid "Or choose legendary"
+msgstr ""
+
+msgid "A legendary program you have already."
+msgstr ""
+
+msgid "Epic Games account"
+msgstr ""
+
+msgid "Signing in…"
+msgstr ""
+
+msgid "Sign in"
+msgstr ""
+
+msgid "Sign in with Epic's own page. (T)rustyShelf keeps only legendary's sign-in; your password never reaches it."
+msgstr ""
+
+msgid "Signed out of Epic Games"
+msgstr ""
+
+msgid "Press again to sign out of Epic Games"
+msgstr ""
+
+msgid "Signed in to Epic Games as"
+msgstr ""
+
+msgid "Not signed in"
+msgstr ""
+
+msgid "Epic library"
+msgstr ""
+
+msgid "Every game on your Epic account. Installed games are on the PC shelf; installs and updates run in the background, one at a time."
+msgstr ""
+
+msgid "Install, update and uninstall the games on your Epic account."
+msgstr ""
+
+msgid "Updating"
+msgstr ""
+
+msgid "Installing"
+msgstr ""
+
+msgid "Install, update and uninstall"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "The Epic downloads, one at a time. Pause stops a download without losing what's done: Resume goes on from there. A game asked for while another downloads waits its turn."
+msgstr ""
+
+msgid "The Epic installs and updates, in order: pause, resume, move up or remove."
+msgstr ""
+
+msgid "Nothing downloading"
+msgstr ""
+
+msgid "Epic install folder"
+msgstr ""
+
+msgid "Where new Epic games are installed. Empty: the PC games folder when there's one, else (T)rustyShelf's own Epic Games folder."
+msgstr ""
+
+msgid "Choose where Epic games install"
+msgstr ""
+
+msgid "PC game covers"
+msgstr ""
+
+msgid "Every PC game's cover and where it comes from (your pick, Epic's box art, Steam's, or a made-up case). Pick a game to change it. Also in Box art & manuals."
+msgstr ""
+
+msgid "Waiting for its turn"
+msgstr ""
+
+msgid "No downloads"
+msgstr ""
+
+msgid "Install or update a game from the Epic library and it shows up here, with its progress."
+msgstr ""
+
+msgid "Downloading now"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "Update ·"
+msgstr ""
+
+msgid "Moves it ahead of the downloads before it."
+msgstr ""
+
+msgid "Up"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Takes it off the list. What it downloaded so far stays, so a later install goes on from there."
+msgstr ""
+
+msgid "Clear finished"
+msgstr ""
+
+msgid "Takes the finished, failed and stopped ones off the list."
+msgstr ""
+
+msgid "It keeps going while you play or browse the shelf. Pause stops it without losing what's done; the Downloads page above resumes it."
+msgstr ""
+
+msgid "Asking Epic for your library…"
+msgstr ""
+
+msgid "Asks Epic for the library again."
+msgstr ""
+
+msgid "Retry"
+msgstr ""
+
+msgid "Checks Epic for an update and installs it."
+msgstr ""
+
+msgid "Installed · on the PC shelf"
+msgstr ""
+
+msgid "Deletes the game's files. Its Wine prefix (saves, settings) is kept."
+msgstr ""
+
+msgid "Uninstall"
+msgstr ""
+
+msgid "Press again to delete its files"
+msgstr ""
+
+msgid "Install"
+msgstr ""
+
+msgid "Looking for your emulators…"
+msgstr ""
+
+msgid "No Switch 2 emulators yet: add one below"
+msgstr ""
+
+msgid "+ Add an emulator"
+msgstr ""
+
+msgid "Choose one emulator's program (eglantine.exe, lichii.exe, orchid.exe…), wherever it is. It joins this list and the one Play shows."
+msgstr ""
+
+msgid "Choose a Switch 2 emulator (eglantine.exe, lichii.exe, orchid.exe…)"
+msgstr ""
+
+msgid "That emulator is already in the list"
+msgstr ""
+
+msgid "Emulator added"
+msgstr ""
+
+msgid "Switches the list above to Remove: press an emulator twice to take it off the list. Nothing is deleted."
+msgstr ""
+
+msgid "Puts every emulator you removed back on the list."
+msgstr ""
+
+msgid "Removed emulators are back on the list"
+msgstr ""
+
+msgid "Folders of emulators"
+msgstr ""
+
+msgid "Add a folder of emulators"
+msgstr ""
+
+msgid "A folder holding several emulators (your forks): every one inside it is listed. (T)rustyShelf looks four folders deep."
+msgstr ""
+
+msgid "Choose a folder of Switch 2 emulators"
+msgstr ""
+
+msgid "Looking for emulators in"
+msgstr ""
+
+msgid "Layout"
+msgstr ""
+
+msgid "Shift"
+msgstr ""
+
+msgid "Nothing to paste: copy the text first"
+msgstr ""
+
+msgid "Pasted"
+msgstr ""
+
+msgid "Choose the folder your emulators are in"
+msgstr ""
+
+msgid "Couldn't look through that folder"
+msgstr ""
+
+msgid "· PC kept awake"
+msgstr ""
+
+msgid "Working out the size…"
+msgstr ""
+
+msgid "Choose where to put the export"
+msgstr ""
+
+msgid "Exporting… (a big collection takes a while)"
+msgstr ""
+
+msgid "Export cancelled. What was copied stays in the folder: export there again to carry on."
+msgstr ""
+
+msgid "The export didn't finish"
+msgstr ""
+
+msgid "Choose the (T)rustyShelf export folder"
+msgstr ""
+
+msgid "The import didn't finish"
+msgstr ""
+
+msgid "Press again: the export's settings and downloads replace these"
+msgstr ""
+
+msgid "Getting it ready…"
+msgstr ""
+
+msgid "Close to update"
+msgstr ""
+
+msgid "Restart to update"
+msgstr ""
+
+msgid "Update now"
+msgstr ""
+
+msgid "Restarting with your settings from before the update…"
+msgstr ""
+
+msgid "Couldn't start the update"
+msgstr ""
+
+msgid "Saved with your keys (keep it private):"
+msgstr ""
+
+msgid "Settings restored. Art Studio and manual picks come back the next time (T)rustyShelf starts"
+msgstr ""
+
+msgid "A game's name to look up in the box art databases (LaunchBox, libretro). Enter searches."
+msgstr ""
+
+msgid "The best one there is: a gameplay clip from ScreenScraper (with your account), then IGDB's trailers (with your IGDB key), then LaunchBox's link and a YouTube search. Videos that look like another game's are skipped."
+msgstr ""
+
+msgid "Found for this game"
+msgstr ""
+
+msgid "Looking for trailers…"
+msgstr ""
+
+msgid "Nothing found"
+msgstr ""
+
+msgid "Paste a YouTube link below"
+msgstr ""
+
+msgid "Trailer"
+msgstr ""
+
+msgid "Your YouTube link"
+msgstr ""
+
+msgid "Your own"
+msgstr ""
+
+msgid "Paste a YouTube link"
+msgstr ""
+
+msgid "A YouTube link (or a video's id) to play as this game's trailer. Enter saves it."
+msgstr ""
+
+msgid "No trailer"
+msgstr ""
+
+msgid "No video for this game: its screenshots instead."
+msgstr ""
+
+msgid "Trailer: automatic"
+msgstr ""
+
+msgid "No trailer for this game"
+msgstr ""
+
+msgid "Trailer chosen"
+msgstr ""
+
+msgid "Windows didn't answer with its Store apps · try again in a moment"
+msgstr ""
+
+msgid "No Microsoft Store apps found"
+msgstr ""
+
+msgid "Point at the folder your games are in (like D:\\Games). Each game folder in it becomes one game, its main program picked for you; you tick which ones to add."
+msgstr ""
+
+msgid "Add Microsoft Store apps"
+msgstr ""
+
+msgid "Lists the Microsoft Store apps on this PC. Tick the games you want on the Custom shelf; each starts as the Store app it is."
+msgstr ""
+
+msgid "Deselect all"
+msgstr ""
+
+msgid "Ticks or unticks every game found that isn't already on the shelf."
+msgstr ""
+
+msgid "Forgets the folders left out."
+msgstr ""
+
+msgid "Update now downloads it and restarts into it. Your settings, games and data folder stay as they are."
+msgstr ""
+
+msgid "Your versions"
+msgstr ""
+
+msgid "Console trailers don't play until you get this. It's a free helper, yt-dlp (about 25 MB), that finds each trailer's video. It's fetched once from yt-dlp's own GitHub page, checked, and kept in (T)rustyShelf's data folder; it updates itself when YouTube changes."
+msgstr ""
+
+msgid "Steam's controller layout for (T)rustyShelf"
+msgstr ""
+
+msgid "Gamepad with mouse trackpad"
+msgstr ""
+
+msgid "In Steam, (T)rustyShelf's controller layout (the controller icon on its page, or the Steam button → Controller settings) should be \"Gamepad with mouse trackpad\": (T)rustyShelf then sees a normal gamepad. Layouts that send keyboard keys or the mouse instead make the controller act oddly in the shelf and in your games."
+msgstr ""
+
+msgid "Adds (T)rustyShelf to Steam's Library as a non-Steam game, so you can start it from Steam and Game Mode. Started from Steam, the controller works as a gamepad in your games (outside Steam on a Steam Deck, B is the Esc key, and most emulators quit their game on it). Steam closes and opens again while it's added; its old list is backed up first."
+msgstr ""
+
+msgid "Picture"
+msgstr ""
+
+msgid "Points the emulator at one shared BIOS folder (TrustyShelf\\BIOS), only when its own BIOS folder is empty."
+msgstr ""
+
+msgid "Changes how your games look, with the choices below. Off unless you switch it on."
+msgstr ""
+
+msgid "Screen shape"
+msgstr ""
+
+msgid "Leave as it is"
+msgstr ""
+
+msgid "Widescreen"
+msgstr ""
+
+msgid "Original (4:3)"
+msgstr ""
+
+msgid "Original"
+msgstr ""
+
+msgid "Original: the console's own shape. Widescreen: 16:9, drawn wide where the game allows it."
+msgstr ""
+
+msgid "Original: the console's own shape."
+msgstr ""
+
+msgid "Sharp pixels"
+msgstr ""
+
+msgid "Grows the picture in whole steps only, so every pixel is crisp and the same size. It may leave a border around it."
+msgstr ""
+
+msgid "Scanlines and a soft glow, like an old TV. Undo takes it off again."
+msgstr ""
+
+msgid "New shelf"
+msgstr ""
+
+msgid "That's the most shelves there can be (50)."
+msgstr ""
+
+msgid "Search your games and switch them on to put them on this shelf. It shows beside Home once it has a game on it."
+msgstr ""
+
+msgid "Fill it automatically"
+msgstr ""
+
+msgid "Off: the games you pick. Or the shelf fills itself, with every game of a Status, genre or console, or the ones you never played."
+msgstr ""
+
+msgid "Games join and leave by themselves. Off brings back the ones you picked."
+msgstr ""
+
+msgid "Type part of a game's name, then Enter: the games that match show below, each with a switch to put it on this shelf."
+msgstr ""
+
+msgid "Zelda, Mario Kart, Crash…"
+msgstr ""
+
+msgid "On this shelf"
+msgstr ""
+
+msgid "Search above and switch a game on to add it"
+msgstr ""
+
+msgid "The shelf's name, as it shows beside Home. Enter renames it."
+msgstr ""
+
+msgid "Removes the shelf (its games stay everywhere else). Press twice."
+msgstr ""
+
+msgid "Not started"
+msgstr ""
+
+msgid "Abandoned"
+msgstr ""
+
+msgid "Off (you pick)"
+msgstr ""
+
+msgid "Status: Playing"
+msgstr ""
+
+msgid "Status: Finished"
+msgstr ""
+
+msgid "Status: Not started"
+msgstr ""
+
+msgid "Status: Abandoned"
+msgstr ""
+
+msgid "Never played"
+msgstr ""
+
+msgid "Add a tag shelf"
+msgstr ""
+
+msgid "No genres yet"
+msgstr ""
+
+msgid "They come with your games' details (box art downloads fetch them)"
+msgstr ""
+
+msgid "The games you played last, newest first."
+msgstr ""
+
+msgid "Up to 30"
+msgstr ""
+
+msgid "The games you played longest, most first."
+msgstr ""
+
+msgid "Playing"
+msgstr ""
+
+msgid "Every game whose Status is Playing."
+msgstr ""
+
+msgid "From each game's Details"
+msgstr ""
+
+msgid "Every game whose Status is Finished."
+msgstr ""
+
+msgid "By genre"
+msgstr ""
+
+msgid "Games you haven't started yet, A to Z."
+msgstr ""
+
+msgid "Up to 60"
+msgstr ""
+
+msgid "A shelf for each genre with 4 games or more."
+msgstr ""
+
+msgid "The 8 biggest"
+msgstr ""
+
+msgid "It shows after Home."
+msgstr ""
+
+msgid "Automatic shelves"
+msgstr ""
+
+msgid "Shelves you make"
+msgstr ""
+
+msgid "Make a new shelf"
+msgstr ""
+
+msgid "Give it a name and press Enter; then search your games and switch them on."
+msgstr ""
+
+msgid "No shelves of your own yet"
+msgstr ""
+
+msgid "Make one above, or press My shelves in any game's Details"
+msgstr ""
+
+msgid "Your shelves"
+msgstr ""
+
+msgid "Put this game on shelves of your own. Each one is a shelf beside Home."
+msgstr ""
+
+msgid "Art match"
+msgstr ""
+
+msgid "Where this game's trailer in Details (and behind the shelf) comes from."
+msgstr ""
+
+msgid "Couldn't save your settings:"
+msgstr ""
+
+msgid "Low-res"
+msgstr ""
+
+msgid "(T)rustyShelf took too long to list them"
+msgstr ""
+
+msgid "Type part of a game's title, then press Enter."
+msgstr ""
+
+msgid "No PC games in your library"
+msgstr ""
+
+msgid "Choose a cover, back, spine or disc."
+msgstr ""
+
+msgid "Search by title to narrow the list."
+msgstr ""
+
+msgid "Every PC game's cover as the shelf shows it, and where it comes from: your pick, the store's box art (Epic), Steam's art, or a made-up case. Pick a game to change its cover."
+msgstr ""
+
+msgid "Prime"
+msgstr ""
+
+msgid "Zelda"
+msgstr ""
+
+msgid "Choose an image"
+msgstr ""
+
+msgid "Connect ScreenScraper"
+msgstr ""
+
+msgid "Fronts, backs, full boxes, discs · one-time download, about 110 MB"
+msgstr ""
+
+msgid "Every part for most consoles · free account"
+msgstr ""
+
+msgid "No online artwork found for this part"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Preparing the preview…"
+msgstr ""
+
+msgid "Saving artwork…"
+msgstr ""
+
+msgid "Apply the preview to this game’s artwork."
+msgstr ""
+
+msgid "Choose this image to apply it."
+msgstr ""
+
+msgid "Updating the framing…"
+msgstr ""
+
+msgid "Top"
+msgstr ""
+
+msgid "Bottom"
+msgstr ""
+
+msgid "This preview has expired. Choose the image again."
+msgstr ""
+
+msgid "Console"
+msgstr ""
+
+msgid "A uses it (your pick: a new console choice replaces it unless the manual is locked); the manual it replaces is kept."
+msgstr ""
+
+msgid "Tab"
+msgstr ""
+
+msgid "Del"
+msgstr ""
+
+msgid "Esc"
+msgstr ""
+
+msgid "Pick one. It changes every game except locked ones, your picks too (Lock this game keeps a game as it is). Replaced pictures go to the replaced folder; Undo brings them back."
+msgstr ""
+
+msgid "Apply artwork"
+msgstr ""
+
+msgid "A or B"
+msgstr ""
+
+msgid "Enter or Esc"
+msgstr ""
+
+msgid "Use the keyboard below. Results update as you type; press"
+msgstr ""
+
+msgid "Standalone games; no emulator is needed."
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "Backspace"
+msgstr ""
+
+msgid "Escape"
+msgstr ""
+
+msgid "Blue Shift"
+msgstr ""
+
+msgid "Swirl"
+msgstr ""
+
+msgid "OLED"
+msgstr ""
+
+msgid "Synthwave"
+msgstr ""
+
+msgid "Nebula"
+msgstr ""
+
+msgid "Abyss"
+msgstr ""
+
+msgid "Ember"
+msgstr ""
+
+msgid "Prism"
+msgstr ""
+
+msgid "Hologram"
+msgstr ""
+
+msgid "Starfield"
+msgstr ""
+
+msgid "Rainy Night"
+msgstr ""
+
+msgid "Cherry Blossom"
+msgstr ""
+
+msgid "Snowfall"
+msgstr ""
+
+msgid "Event Horizon"
+msgstr ""
+
+msgid "Glass Lake"
+msgstr ""
+
+msgid "Neon City"
+msgstr ""
+
+msgid "Deep Sea"
+msgstr ""
+
+msgid "Thunderstorm"
+msgstr ""
+
+msgid "Fireflies"
+msgstr ""
+
+msgid "Desert Night"
+msgstr ""
