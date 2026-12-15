@@ -137,8 +137,8 @@ and new `t/tp/tn/tnp` calls use the PO catalogs above.
 
 - `locales/ru-templates.json` is an object mapping a pt legacy template id
   (its index in the `shared/i18n-pt.json` `t` array, 0..630) to a Russian
-  template string. A missing id means "not translated yet" and falls back to
-  English; the file may be `{}` while translation is in progress.
+  template string. The committed file covers all 631 active ids (0..630); a
+  missing id still falls back to English in the compiler.
 - Tokens in a Russian template:
   - `<g>` — insert regex capture group `g` (0-based, the same group numbers
     as the old pt template regex). Plain substitutions keep the old `tr()`
@@ -146,10 +146,13 @@ and new `t/tp/tn/tnp` calls use the PO catalogs above.
   - `[[<g>|form1|form2|form3]]` — plural selected by the numeric value of
     group `g` (digits are stripped from the captured text and
     `Intl.PluralRules` + `pluralMap` picks the form). Russian needs at least
-    three non-empty forms. `g` must be the **count group** from the worklist
-    (`plurals[].countGroup`), never `plurals[].g`/`suffixGroup`: those are
+    three non-empty forms. For a plural piece from the worklist use its
+    `plurals[].countGroup`, never `plurals[].g`/`suffixGroup`: those are
     the old two-form suffix choice groups (for example the `s` in
-    `game(s)`), and the compiler rejects them with the template id.
+    `game(s)`), and the compiler rejects them with the template id. A
+    numeric group that the old pt template did not inflect (for example id 38
+    `pvFound` or id 184's episode total) may also use a plural token; select
+    only numeric count expressions, never text/choice groups.
     The old pt two-form `{g,a,b,o}` pieces keep the `a`/`b` suffix logic
     unchanged, so pt/en behavior stays the same.
   - Everything else is literal text. Unknown syntax, an out-of-range group,
