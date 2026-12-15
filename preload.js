@@ -5,6 +5,11 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 const call = (name, arg) => ipcRenderer.invoke(name, arg).then(r => { if (!r.ok) throw new Error(r.error); return r.data; });
 
+// ((T)rustyShelf) the UI language chosen in Settings: main answers from shared/i18n.js; English if it isn't there yet.
+let bsLocale = 'en';
+try { const l = ipcRenderer.sendSync('i18n:language'); if (typeof l === 'string' && l) bsLocale = l; } catch {}
+contextBridge.exposeInMainWorld('bsLocale', bsLocale);
+
 contextBridge.exposeInMainWorld('trustyshelf', {
   // What this build can do (docs/PLATFORM-API.md). The Android build reports os 'android' and turns off what it can't do.
   // (Linux / Steam Deck: no in-game Home menu, Windows emulator-settings fixes, Dolphin IPL setup, RetroArch auto-config or

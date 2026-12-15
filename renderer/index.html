@@ -21,7 +21,9 @@
 <link rel="stylesheet" href="details2.css">
   <link rel="stylesheet" href="picker.css">
 <link rel="stylesheet" href="find.css">
-<script src="i18n-pt-data.js"></script>
+<script src="../shared/i18n-core.js"></script>
+<script src="i18n-data-pt.js"></script>
+<script src="i18n-data-ru.js"></script>
 <script src="i18n.js"></script>
 <script src="splash.js"></script>
 </head>
@@ -72,7 +74,7 @@
   </header>
 
   <div class="info" id="info">
-    <div class="g-title" id="gTitle"></div>
+    <div class="g-title" id="gTitle" data-no-tr></div>
     <div class="g-meta" id="gMeta"></div>
   </div>
 
@@ -92,8 +94,8 @@
       <button class="d-x" type="button" id="dClose" aria-label="Close" title="Close (B / Esc)">✕</button>
       <div class="d-hero-row"><img class="d-cover" id="dCover" alt=""><div class="d-head">
         <div class="d-kicker" id="dKicker"></div>
-        <img class="d-logo" id="dLogo" alt="" hidden>
-        <div class="d-title" id="dTitle"></div>
+        <img class="d-logo" id="dLogo" alt="" hidden data-no-tr>
+        <div class="d-title" id="dTitle" data-no-tr></div>
         <div class="d-chips" id="dChips"></div>
       </div></div>
       <div class="d-stats" id="dStats"></div>
@@ -144,7 +146,7 @@
         <div class="isp-case">
           <div class="isp-face isp-inner"><div class="isp-ring"></div><div class="isp-hub"></div></div>
           <div class="isp-face isp-backout"><img alt="" id="ispBack"></div>
-          <div class="isp-face isp-spine"><img alt="" id="ispSpine"><span id="ispSpineText"></span></div>
+          <div class="isp-face isp-spine"><img alt="" id="ispSpine"><span id="ispSpineText" data-no-tr></span></div>
           <div class="isp-face isp-edge-r"></div><div class="isp-face isp-edge-t"></div><div class="isp-face isp-edge-b"></div>
           <div class="isp-lid">
             <div class="isp-face isp-lid-front"><img alt="" id="ispFront"></div>
@@ -158,7 +160,7 @@
       <div class="rd-book" id="rdBook"><img class="rd-page" id="rdLeft" alt=""><img class="rd-page" id="rdRight" alt=""></div>
       <div class="rd-count" id="rdCount"></div>
     </div>
-    <div class="isp-hud"><div class="isp-hold" id="ispHold"><div class="isp-hold-bar" id="ispHoldBar"></div><span>Starting…</span></div><div class="isp-step" id="ispStep"></div><div class="isp-title" id="ispTitle"></div><nav class="isp-hints" id="ispHints" aria-label="Inspect controls"></nav></div>
+    <div class="isp-hud"><div class="isp-hold" id="ispHold"><div class="isp-hold-bar" id="ispHoldBar"></div><span>Starting…</span></div><div class="isp-step" id="ispStep"></div><div class="isp-title" id="ispTitle" data-no-tr></div><nav class="isp-hints" id="ispHints" aria-label="Inspect controls"></nav></div>
   </div>
 
   <div class="insert" id="insert" aria-hidden="true">
@@ -170,7 +172,7 @@
         <div class="bs-text">
           <div class="bs-boot" id="bsBoot"></div>
           <div class="bs-word" id="bsWord"></div><img class="bs-logo" id="bsLogo" alt="" hidden>
-          <div class="bs-title" id="bsTitle"></div>
+          <div class="bs-title" id="bsTitle" data-no-tr></div>
           <div class="bs-emu" id="bsEmu"></div>
           <div class="bs-bar" id="bsBar"><i></i></div>
         </div>
@@ -205,7 +207,7 @@
         <div class="cube-shadow"></div>
       </div>
     </div>
-    <div class="ins-text"><span class="l-emu" id="insEmu"></span><div class="l-title" id="insTitle"></div></div>
+    <div class="ins-text"><span class="l-emu" id="insEmu"></span><div class="l-title" id="insTitle" data-no-tr></div></div>
   </div>
 
   <div class="launch" id="launch">
@@ -247,7 +249,7 @@
   </div>
 
   <div class="achv" id="achv" aria-hidden="true">
-    <div class="ach-head"><img id="achIcon" alt="" hidden><div class="ach-head-main"><div class="d-kicker">RetroAchievements</div><div class="ach-title" id="achTitle"></div><div class="ach-bar"><i id="achBar"></i></div><div class="ach-sub" id="achSub"></div></div></div>
+    <div class="ach-head"><img id="achIcon" alt="" hidden><div class="ach-head-main"><div class="d-kicker">RetroAchievements</div><div class="ach-title" id="achTitle" data-no-tr></div><div class="ach-bar"><i id="achBar"></i></div><div class="ach-sub" id="achSub"></div></div></div>
     <div class="ach-tabs" id="achTabs"></div>
     <div class="ach-body">
       <div class="ach-list" id="achList"></div>
@@ -272,6 +274,7 @@
 </div>
 <script src="perf.js"></script>
   <script src="picker.js"></script>
+<script src="keyboards.js"></script>
 <script src="find.js"></script>
 <script src="vendor/three.bundle.js"></script>
 <script src="consolefit.js"></script>

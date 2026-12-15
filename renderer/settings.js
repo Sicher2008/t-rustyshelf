@@ -12,6 +12,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const eq=(a,b)=>a===b||(a!=null&&b!=null&&String(a)===String(b))||(typeof a==="number"&&typeof b==="number"&&Math.abs(a-b)<1e-6);
 const shelf=(name,...a)=>{const S=window.Shelf;if(!S||typeof S[name]!=="function")return undefined;try{return S[name](...a)}catch(e){console.warn("settings: Shelf."+name,e)}};
 const applyUi=o=>shelf("applyUi",o);
+const openFolderUi=fn=>{try{Promise.resolve(fn()).catch(e=>toast(errMsg(e)))}catch(e){toast(errMsg(e))}};
 const errMsg=e=>String(e&&e.message||e||"").replace(/^Error invoking remote method '[^']+': (Error: )?/,"");
 
 const IC={
@@ -73,9 +74,10 @@ let root=null,stage=null,E={};
 let isOpen=false,active=false,closing=false,info=null,cfg=null,SECTIONS=[];
 let saveT=0,pending=false,needRescan=false,raChanged=false;
 let secI=0,rowI=0,focus="side",sub=null,subRet=0,query="",results=null,resultTotal=0,preSearch=null;
-let oskI=0,oskLayer=0,edit=null,grab=null,infoOpen=false,device="key",padId="",ci=0;
+let oskI=0,oskLayer=0,oskLayout=null,edit=null,grab=null,infoOpen=false,device="key",padId="",ci=0;
 let det=null,detecting=false,status={},svcBusy={},displays=null,outputs=null,autostart=null,homeApp=null,hidden=null,ipl=null,sw2b=null,pathOk={},pathAsk=new Set();
 let askT={},toastT=0,peekT=0,themeT=0,rafId=0,primed=false,openId=0;const held={};
+const uiLangNow=()=>{try{const i=window.__bsI18n,l=i&&(i.language||(typeof i.getLanguage==="function"?i.getLanguage():""));return l||window.bsLocale||"en"}catch{return "en"}};
 
 /* ---------- config access ---------- */
 function gp(path){let o=cfg;for(const k of path.split(".")){if(o==null||typeof o!=="object")return undefined;o=o[k]}return o}
@@ -225,7 +227,7 @@ function build(){
   {g:"Games",id:"custom",name:"Custom games",ic:"pc",lead:"Recomps, PC ports and any other program. Each goes on the Custom shelf, or on PC or a console's shelf if you choose its Platform. Quiver Launcher's games stay on Custom.",rows:[{t:"dyn",fn:customRows}]},
   {g:"Games",id:"apps",name:"Apps",ic:"apps",dot:()=>Object.values(cfg.apps||{}).some(a=>a&&a.enabled!==false&&a.path)?"ok":null,lead:"Stremio and Nuvio, launched from the Media shelf.",rows:appRows},
   {g:"Look & sound",id:"display",name:"Display",ic:"display",lead:"How the shelf looks from the couch.",rows:[
-    C("Language","ui.language",[["en","English"],["pt","Português (Brasil)"]],"en","The language the screen and the system windows (open, save, errors) are shown in. The screen reloads to switch.",{keys:"language idioma portuguese portugues brasil translate english",live:()=>{(async()=>{try{await save()}catch{}location.reload()})()}}),
+    C("Language","ui.language",[["en","English"],["pt","Português (Brasil)"],["ru","Русский"]],"en","The language the screen and the system windows (open, save, errors) are shown in. Changes apply immediately.",{keys:"language idioma portuguese portugues brasil translate english russian русский",live:v=>{(async()=>{try{await save()}catch{}__bsI18n.setLanguage(v);searchIdx=null;if(results)runSearch();render()})()}}),
     // ((T)rustyShelf, Discord Rich Presence: main/presence.js) "Playing …" on your Discord profile while a game runs
     T("Show what I'm playing on Discord","ui.discordPresence",false,"While a game runs, your Discord profile says \"Playing <title>\". It needs a Discord application id (below): make one free at discord.com/developers, and paste its id.",{keys:"discord presence rich status playing activity"}),
     X("Discord application ID","ui.discordAppId","The number from your Discord application's page (General Information). Nothing is sent anywhere else: (T)rustyShelf only talks to the Discord app on this computer.",{ph:"Paste the id here",keys:"discord application id client"}),
@@ -308,7 +310,7 @@ function build(){
       T("Room tone in the museum","ui.museumRoom",true,"A quiet room sound while you walk the museum."),
       H("Songs",{when:melody}),
       T("Include the built-in songs","ui.builtInSongs",true,"With Melody, (T)rustyShelf's own songs play along with any MIDI files in your Songs folder.",{when:melody,live:v=>{if(window.Sound&&Sound.set)Sound.set({builtInSongs:v})}}),
-      A("Songs folder","Open","Drop .mid files here (piano versions of game themes work great), then press Reload.",()=>api.openSongsFolder&&api.openSongsFolder(),{when:melody,keys:"midi"}),
+      A("Songs folder","Open","Drop .mid files here (piano versions of game themes work great), then press Reload.",()=>openFolderUi(()=>api.openSongsFolder&&api.openSongsFolder()),{when:melody,keys:"midi"}),
       A("Reload songs","Reload","Reads your Songs folder again.",async()=>{const r=await shelf("reloadSongs");if(r)toast(`${r.songs} song${r.songs===1?"":"s"} loaded`+(r.skipped&&r.skipped.length?` · ${r.skipped.length} couldn't be read`:""))},{when:melody}),
     ]),
   ]},
@@ -450,8 +452,8 @@ function build(){
     A("Find on the Internet Archive","Browse","Search and download classic magazines and strategy guides. Only scans anyone may download are shown.",()=>legacy("reading"),{keys:"nintendo power game informer magazines guides archive.org download"}),
     H("Folders"),
     F("Magazines & guides folder","ui.readingLibrary","folder","Magazines\\ and Guides\\ are kept in this folder. Changing it doesn't move anything already downloaded: copy the two folders across yourself.",{ph:"Beside (T)rustyShelf",d:"",want:"dir",pickTitle:"Choose a folder for your magazines and guides",keys:"reading corner folder path location",sub:()=>({text:readFolder("Magazines").replace(/[\\/]Magazines$/,"")})}),
-    A("Magazines folder","Open","PDF, CBZ / CBR, or a folder of page images per issue. Sub-folders become series (Magazines\\Nintendo Power\\Issue 12.pdf).",()=>api.openLibraryFolder&&api.openLibraryFolder("magazine"),{keys:"reading corner",sub:()=>({text:readFolder("Magazines")})}),
-    A("Guides folder","Open","Strategy guides for the reading corner, in the same formats.",()=>api.openLibraryFolder&&api.openLibraryFolder("guide"),{keys:"reading corner strategy",sub:()=>({text:readFolder("Guides")})}),
+    A("Magazines folder","Open","PDF, CBZ / CBR, or a folder of page images per issue. Sub-folders become series (Magazines\\Nintendo Power\\Issue 12.pdf).",()=>openFolderUi(()=>api.openLibraryFolder&&api.openLibraryFolder("magazine")),{keys:"reading corner",sub:()=>({text:readFolder("Magazines")})}),
+    A("Guides folder","Open","Strategy guides for the reading corner, in the same formats.",()=>openFolderUi(()=>api.openLibraryFolder&&api.openLibraryFolder("guide")),{keys:"reading corner strategy",sub:()=>({text:readFolder("Guides")})}),
     {t:"dyn",fn:readingOldRows}, // last: rows that turn up later must not move the ones a deep link counted
   ]},
   {g:"Library",id:"acct",name:"Accounts & services",ic:"acct",dot:acctDot,lead:"Sign-ins and keys that add extra art and features. Keys are stored encrypted on this PC.",rows:[
@@ -505,7 +507,7 @@ function build(){
     H("More"),
     M("Advanced","sys-more","Run setup again, the app folder, clearing the play history and restoring emulator settings.","Setup, folders and resets you rarely need.",[
       A("Run setup again","Start","Walks through the first-time setup.",()=>legacy("welcome",{wizard:true}),{keys:"wizard first"}),
-      A("App folder","Open","Settings, covers and the log that records launches, downloads and errors.",()=>api.openAppFolder&&api.openAppFolder(),{keys:"logs data"}),
+      A("App folder","Open","Settings, covers and the log that records launches, downloads and errors.",()=>openFolderUi(()=>api.openAppFolder&&api.openAppFolder()),{keys:"logs data"}),
       A("Clear play history",()=>asking("hist")?"Press again":"Clear","Forgets last played and play time for every game (Recently played and Most played start over).",()=>twice("hist",clearHistory,"Press again to clear the play history"),{when:()=>!!api.clearHistory,warnBtn:()=>asking("hist"),keys:"privacy history reset recently played"}),
       A("Restore emulator settings","Restore","Puts back Eden's, PCSX2's and RPCS3's own settings from before (T)rustyShelf first changed them.",async()=>{try{const r=await api.restoreEmuSettings();toast(r&&r.length?`Restored ${r.length} emulator settings file${r.length>1?"s":""}`:"Nothing to restore")}catch(e){toast(errMsg(e))}},{when:()=>!!api.restoreEmuSettings,keys:"backup eden pcsx2 rpcs3"}),
     ]),
@@ -532,7 +534,7 @@ function regroup(S){
   const rest=id=>{const s=secOf(id);if(!s)return [];const R=s.rows.filter(r=>r&&!used.has(r)&&r.t!=="head");R.forEach(r=>used.add(r));return R};
   const whole=id=>{const s=secOf(id);if(!s)return [];const R=s.rows.filter(r=>r&&!used.has(r));R.forEach(r=>used.add(r));return R}; // (a tab that becomes a page keeps its headings: the phone's pairing code is one)
   const more=(id,rows,lead)=>{rows=rows.filter(Boolean);if(!rows.length)return null;
-    return M("More options","more-"+id,"Everything else on this tab: settings you set once, or rarely need.",lead||"Settings you set once, or rarely need.",rows,{ns:true,keys:"more options advanced other",sub:()=>({text:rows.filter(shown).map(r=>r.label||"").filter(Boolean).slice(0,4).join(" · ")})})};
+    return M("More options","more-"+id,"Everything else on this tab: settings you set once, or rarely need.",lead||"Settings you set once, or rarely need.",rows,{ns:true,keys:"more options advanced other",sub:()=>({text:rows.filter(shown).map(r=>uiTxt(r.label||"")).filter(Boolean).slice(0,4).join(" · ")})})};
   const mus=r=>{if(r)r._mus=true;return r};
   const dynOf=(id,k)=>{const s=secOf(id);const L=s?s.rows.filter(r=>r&&r.t==="dyn"&&!used.has(r)):[];const r=L[k||0];if(r)used.add(r);return r||null};
   const out=[];
@@ -1149,7 +1151,7 @@ async function mgStart(){
 let secMemo=null;const secDrop=()=>{secMemo=null};
 function sec(){if(secMemo)return secMemo;secMemo=secBuild();Promise.resolve().then(secDrop);return secMemo}
 function secBuild(){
-  if(results)return {g:"Search",id:"search",name:query?`Results for “${query}”`:"Search",lead:query?`${resultTotal>results.length?`Showing ${results.length} of ${resultTotal}`:`${results.length} setting${results.length===1?"":"s"} found`}. ${word("A","Enter","Click")} opens one on its own page.`:"Type a word, like “shadows”, “volume” or “overscan”.",rows:results};
+  if(results)return {g:"Search",id:"search",name:query?`Results for “${query}”`:"Search",lead:query?`${resultTotal>results.length?`Showing ${results.length} of ${resultTotal}`:`${__bsI18n.tn("{n} setting found", "{n} settings found", results.length, {n: results.length})}`}. ${__bsI18n.t("{word} opens one on its own page.", { word: word("A","Enter","Click") })}`:"Type a word, like “shadows”, “volume” or “overscan”.",rows:results};
   if(sub)return subPage(sub);
   return expand(SECTIONS[secI])}
 function subPage(s){if(s.kind==="cpage"){const P=cpOf(s.id),o=SECTIONS[secI]||{};return {g:o.g,id:o.id,ic:o.ic,name:P?P.title:"",lead:P&&P.lead||"",rows:[]}}if(s.kind==="console")return consolePage(s.id);if(s.kind==="conadv")return conAdvPage(s.id);if(s.kind==="svc")return svcPage(s.id);
@@ -1157,7 +1159,7 @@ function subPage(s){if(s.kind==="cpage"){const P=cpOf(s.id),o=SECTIONS[secI]||{}
 // a sub-page's own name, and where B goes from it (the hint and the crumb name it): the page it was opened from
 function subName(s){const c=()=>(consoleList().find(x=>x.id===s.id)||{name:s.id}).name;if(s.kind==="cpage")return (cpOf(s.id)||{}).title||"";return s.kind==="console"?c():s.kind==="conadv"?"Emulator & advanced":s.kind==="svc"?SVC_N[s.id]||s.id:s.kind==="more"?(MORE[s.id]||{}).name||"":"Console order"}
 function subUpName(s){if(!s)return "";if(artAcct&&s===artAcct.page)return "Art Studio";if(s.up)return subName(s.up);if(s.kind==="console"||s.kind==="conadv")return RG_SUB?"Library":"Consoles"; /* (beta.14: the tab is Library on Windows / Linux) */if(s.kind==="svc")return "Accounts";if(s.kind==="order")return "Shelf";return (SECTIONS[secI]||{}).name||""}
-function crumbOf(s){const L=[];let x=s;for(;x.up;x=x.up)L.unshift(subName(x.up));L.unshift(x.kind==="svc"?"Accounts & services":subUpName(x));L.push(subName(s));return L.join("  ›  ")}
+function crumbOf(s){const L=[];let x=s;for(;x.up;x=x.up)L.unshift(subName(x.up));L.unshift(x.kind==="svc"?"Accounts & services":subUpName(x));L.push(subName(s));return L.map(part=>__bsI18n.tr(part)).join("  ›  ")}
 function expand(s){const rows=[];s.rows.forEach(r=>{if(r.t==="dyn")rows.push(...r.fn());else rows.push(r)});if(s.extra)rows.push(...s.extra());return {...s,rows}}
 const rowsOf=s=>s.rows.filter(r=>r.t!=="head"&&shown(r));
 const curRow=()=>focus==="page"||focus==="edit"||(focus==="osk"&&edit)?rowsOf(sec())[rowI]:null;
@@ -1304,7 +1306,7 @@ function linuxPcRows(){if(!onLinux()||!api.pcLinux)return[];lpcLoad();const L=lp
   rows.push(H("Windows games (Wine / Proton)"));
   rows.push(C("Run Windows games with","pc.runner",()=>[["","Best one found"],...(L.runners||[]).map(r=>[r.id,r.kind==="wine"?r.name+" (Wine)":r.name])],"",
     "Windows games (Epic's, the PC games folder's, the programs on the Custom shelf) run through this. Proton (GE-Proton, UMU-Proton) suits most games: it brings DXVK and VKD3D.",
-    {rescan:false,keys:"wine proton runner ge-proton umu windows exe compatibility",sub:()=>lpc==null?{text:"Looking…"}:!(L.runners||[]).length?{text:"No Wine or Proton found · install Wine or GE-Proton",cls:"warn"}:{text:`${L.runners.length} found${L.umu?" · Proton runs through umu-run":" · umu-run not found: Proton runs on its own"}`}}));
+    {rescan:false,keys:"wine proton runner ge-proton umu windows exe compatibility",sub:()=>lpc==null?{text:"Looking…"}:!(L.runners||[]).length?{text:"No Wine or Proton found · install Wine or GE-Proton",cls:"warn"}:{text:L.umu?__bsI18n.t("{n} found · Proton runs through umu-run",{n:L.runners.length}):__bsI18n.t("{n} found · umu-run not found: Proton runs on its own",{n:L.runners.length})}}));
   rows.push(F("Wine prefixes folder","pc.prefixDir","folder","Each Windows game gets a Wine prefix of its own (its own little Windows: saves, settings), a folder named after the game, in this folder. Empty: (T)rustyShelf's own Prefixes folder.",{ph:L.prefixDir||"",want:"dir",pickTitle:"Choose a folder for Wine prefixes",keys:"wine prefix prefixes folder"}));
   rows.push(H("Linux games"));
   rows.push(F("Game data folder","pc.homeDir","folder","Linux games get this folder as their home: their saves and settings go there, kept apart from yours. Empty: your own home folder.",{want:"dir",pickTitle:"Choose a folder for Linux games' saves and settings",keys:"home saves settings data native linux games folder"}));
@@ -1380,7 +1382,7 @@ function sw2BuildRows(){sw2Want();const c=sysCfg("sw2"),fx=sw2Fixed(),L=sw2b||[]
     rows.push(A(b.label,()=>sw2Rm?"Remove":on()?"✓ Always":"Always use",`Always start Switch 2 games in this emulator (with Remove an emulator on: take it off the list).\n${b.exe}`,()=>sw2Rm?twice("sw2r:"+b.exe,()=>removeOne(b),"Press again to remove it"):choose(b.exe),
       {ns:true,ask:"sw2r:"+b.exe,keys:"build fork emulator "+b.label,sub:()=>({text:`${day(b.date)}${b.nup?" · opens .nup":""}${first()?" · Play offers it first":""}`})}))});
   if(L.length)rows.push(A("Remove an emulator",()=>sw2Rm?"Done":"Choose…","Switches the list above to Remove: press an emulator twice to take it off the list. Nothing is deleted.",()=>{sw2Rm=!sw2Rm;play("tick",1);bump()},{ns:true,keys:"remove delete hide emulator fork"}));
-  if(arr("buildHidden").length)rows.push(A(`Show removed emulators (${arr("buildHidden").length})`,"Show","Puts every emulator you removed back on the list.",()=>{c.buildHidden=[];changed(null);sw2Reload();toast("Removed emulators are back on the list")},{ns:true}));
+  if(arr("buildHidden").length){const hiddenN=arr("buildHidden").length;rows.push(A(__bsI18n.t("Show removed emulators ({n})",{n:hiddenN}),"Show","Puts every emulator you removed back on the list.",()=>{c.buildHidden=[];changed(null);sw2Reload();toast("Removed emulators are back on the list")},{ns:true}));}
   rows.push({t:"head",text:"Folders of emulators"});
   rows.push(A("Add a folder of emulators","Browse…","A folder holding several emulators (your forks): every one inside it is listed. (T)rustyShelf looks four folders deep.",async()=>{const f=await pick({kind:"folder",title:"Choose a folder of Switch 2 emulators"}),d=typeof f==="string"?f:f&&f.path;if(!d)return;
     if(has(arr("buildDirs"),d))return toast("That folder is already in the list");c.buildDirs=[...arr("buildDirs"),d].slice(0,20);changed(null);sw2Reload();toast("Looking for emulators in "+folderName(d))}));
@@ -1388,26 +1390,38 @@ function sw2BuildRows(){sw2Want();const c=sysCfg("sw2"),fx=sw2Fixed(),L=sw2b||[]
   return rows}
 
 /* ---------- search ---------- */
+// The index holds English originals and the current-language translations of labels, descriptions, option names and
+// the row's place. Translations are used for matching and for what a result shows; setting values and the row object
+// (the result's go reference) are not translated, and stay the original.
+const uiTxt=s=>{if(typeof s!=="string"||!s)return s;try{const i=window.__bsI18n;return i&&typeof i.tr==="function"?i.tr(s):s}catch{return s}};
+const uiWhere=parts=>parts.filter(p=>p!==undefined&&p!==null&&p!=="").map(p=>uiTxt(String(p))).join(" › ");
+const uiOpts=r=>r.opts&&typeof r.opts!=="function"?r.opts.map(o=>o[1]).join(" "):"";
+const uiOptsT=r=>r.opts&&typeof r.opts!=="function"?r.opts.map(o=>uiTxt(o[1])).join(" "):"";
 function allSettings(){const out=[];
   SECTIONS.forEach((s,si)=>{let k=0,grp="";const rs=expand(s).rows;rs.forEach(r=>{if(r.t==="head"){grp=r.text;return}if(!shown(r))return;const i=k++;
-    if(r.t==="consoles"){consoleList().forEach(c=>out.push({sec:si,console:c.id,label:c.name,where:"Games › Consoles",text:`${c.name} ${c.emulatorName||""} emulator console`}));return}
-    if(r.ns&&!r.keys)return;out.push({sec:si,i,row:r,label:r.label,where:`${s.g?s.g+" › ":""}${s.name}${grp?" › "+grp:""}`,text:[r.label,r.info,r.keys,s.name,grp,r.opts&&typeof r.opts!=="function"?r.opts.map(o=>o[1]).join(" "):""].join(" ")})})});
+    if(r.t==="consoles"){consoleList().forEach(c=>out.push({sec:si,console:c.id,label:c.name,tlabel:uiTxt(c.name),where:"Games › Consoles",twhere:uiWhere(["Games","Consoles"]),text:`${c.name} ${uiTxt(c.name)} ${c.emulatorName||""} emulator console`}));return}
+    if(r.ns&&!r.keys)return;
+    const where=`${s.g?s.g+" › ":""}${s.name}${grp?" › "+grp:""}`,twhere=uiWhere([s.g,s.name,grp]),ol=uiOpts(r),olt=uiOptsT(r);
+    out.push({sec:si,i,row:r,label:r.label,tlabel:uiTxt(r.label),info:r.info,tinfo:uiTxt(r.info),where,twhere,text:[r.label,uiTxt(r.label),r.info,uiTxt(r.info),r.keys,s.name,uiTxt(s.name),grp,uiTxt(grp),s.g||"",uiTxt(s.g||""),ol,olt].join(" ")})})});
   // the sections' own sub-pages (Screen & TV, Art Studio, Advanced…): found here, opened on the row inside
   SECTIONS.forEach((s,si)=>{const top=rowsOf(expand(s));top.forEach((m,at)=>{const pg=m.pg&&MORE[m.pg];if(!pg)return;let k=0,grp="";expand(pg).rows.forEach(r=>{if(r.t==="head"){grp=r.text;return}if(!shown(r))return;const i=k++;if(r.ns&&!r.keys)return;
-    out.push({sec:si,more:pg.id,at,i,row:r,label:r.label,where:`${s.name} › ${pg.name}${grp?" › "+grp:""}`,text:[r.label,r.info,r.keys,s.name,pg.name,grp,r.opts&&typeof r.opts!=="function"?r.opts.map(o=>o[1]).join(" "):""].join(" ")})})})});
+    const where=`${s.name} › ${pg.name}${grp?" › "+grp:""}`,twhere=uiWhere([s.name,pg.name,grp]),ol=uiOpts(r),olt=uiOptsT(r);
+    out.push({sec:si,more:pg.id,at,i,row:r,label:r.label,tlabel:uiTxt(r.label),info:r.info,tinfo:uiTxt(r.info),where,twhere,text:[r.label,uiTxt(r.label),r.info,uiTxt(r.info),r.keys,s.name,uiTxt(s.name),pg.name,uiTxt(pg.name),grp,uiTxt(grp),ol,olt].join(" ")})})})});
   const ai0=SECTIONS.findIndex(s=>s.id==="acct");if(ai0>=0)Object.keys(SVC_N).forEach(id=>{const p=svcPage(id);let k=0,grp="";p.rows.forEach(r=>{if(r.t==="head"){grp=r.text;return}if(r.t==="dyn"||!shown(r))return;const i=k++;if(r.ns&&!r.keys)return;
-    out.push({sec:ai0,svc:id,i,row:r,label:r.label,where:`Accounts & services › ${p.name}${grp?" › "+grp:""}`,text:[r.label,r.info,r.keys,p.name,grp].join(" ")})})});
+    out.push({sec:ai0,svc:id,i,row:r,label:r.label,tlabel:uiTxt(r.label),info:r.info,tinfo:uiTxt(r.info),where:`Accounts & services › ${p.name}${grp?" › "+grp:""}`,twhere:uiWhere(["Accounts & services",p.name,grp]),text:[r.label,uiTxt(r.label),r.info,uiTxt(r.info),r.keys,p.name,uiTxt(p.name),grp,uiTxt(grp)].join(" ")})})});
   const ci0=SECTIONS.findIndex(s=>s.id==="consoles");
   consoleList().forEach(c=>{const P=conPages(c.id);[P.main,P.adv].forEach(p=>{const adv=p===P.adv;let k=0,grp="";p.rows.forEach(r=>{if(r.t==="head"){grp=r.text;return}if(!shown(r))return;const i=k++;if(r.ns)return;
-    out.push({sec:ci0,console:c.id,adv,i,row:r,label:r.label,where:`Consoles › ${c.name}${adv?" › "+p.name:""}${grp&&grp!==c.emulatorName?" › "+grp:""}`,text:[r.label,r.info,r.keys,c.name,c.emulatorName,adv?"advanced":""].join(" ")})})})});
+    const where=`Consoles › ${c.name}${adv?" › "+p.name:""}${grp&&grp!==c.emulatorName?" › "+grp:""}`,twhere=uiWhere(["Consoles",c.name,adv?p.name:"",grp&&grp!==c.emulatorName?grp:""]);
+    out.push({sec:ci0,console:c.id,adv,i,row:r,label:r.label,tlabel:uiTxt(r.label),info:r.info,tinfo:uiTxt(r.info),where,twhere,text:[r.label,uiTxt(r.label),r.info,uiTxt(r.info),r.keys,c.name,uiTxt(c.name),c.emulatorName,adv?"advanced":"",uiTxt("advanced")].join(" ")})})})});
   return out}
 // (beta.9) the search index is built once per search (every section, sub-page and console page), not on every key
-let searchIdx=null;
+let searchIdx=null,searchLang="";
 function runSearch(){secDrop();const q=query.trim().toLowerCase();if(!q){results=[];resultTotal=0;rowI=0;return}
+  const lang=uiLangNow();if(!searchIdx||searchLang!==lang){searchIdx=allSettings();searchLang=lang}
   const words=q.split(/\s+/);
-  const scored=(searchIdx||(searchIdx=allSettings())).map(e=>{const t=e.text.toLowerCase(),l=e.label.toLowerCase();if(!words.every(w=>t.includes(w)))return null;
-    return {...e,score:(l.startsWith(q)?3:0)+(l.includes(q)?2:0)+(words.every(w=>l.includes(w))?1:0)}}).filter(Boolean).sort((a,b)=>b.score-a.score);
-  resultTotal=scored.length;results=scored.slice(0,40).map(e=>({t:"result",label:e.label,where:e.where,go:e,info:e.row?e.row.info:"Opens this console's page.",row:e.row}));rowI=0}
+  const scored=searchIdx.map(e=>{const t=String(e.text||"").toLowerCase(),l=String(e.label||"").toLowerCase(),tl=String(e.tlabel||e.label||"").toLowerCase();if(!words.every(w=>t.includes(w)))return null;
+    return {...e,score:(tl.startsWith(q)||l.startsWith(q)?3:0)+(tl.includes(q)||l.includes(q)?2:0)+(words.every(w=>tl.includes(w)||l.includes(w))?1:0)}}).filter(Boolean).sort((a,b)=>b.score-a.score);
+  resultTotal=scored.length;results=scored.slice(0,40).map(e=>({t:"result",label:e.tlabel||e.label,where:e.twhere||e.where,go:e,info:e.row?(e.tinfo!==undefined?e.tinfo:uiTxt(e.row.info)):uiTxt("Opens this console's page."),row:e.row}));rowI=0}
 function hi(label){const ws=query.trim().split(/\s+/).filter(Boolean).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));if(!ws.length)return esc(label);
   const re=new RegExp("("+ws.sort((a,b)=>b.length-a.length).join("|")+")","ig");return String(label).split(re).map((p,j)=>j%2?`<mark>${esc(p)}</mark>`:esc(p)).join("")}
 // (beta.10) the real GameCube startup (IPL.bin) needs Dolphin's Windows folders: Linux and Android say dolphinIpl:false
@@ -1430,25 +1444,34 @@ function goResult(r){const e=r.go;results=null;closeOsk();preSearch=null;query="
 function flashCur(){const el=E.list.querySelector(".bss-row.cur");if(el){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}}
 
 /* ---------- on-screen keyboard (search, and typing into a setting) ---------- */
-const L0=[["1","2","3","4","5","6","7","8","9","0"],["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l","'"],["z","x","c","v","b","n","m","-",".","⌫"]];
-const L1=[["1","2","3","4","5","6","7","8","9","0"],["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L","\""],["Z","X","C","V","B","N","M","_",":","⌫"]];
-const L2=[["!","@","#","$","%","^","&","*","(",")"],["\\","/",":",";","_","=","+","{","}","~"],["[","]","<",">","|","?",",","`","'","\""],["€","£","¥","§","°","·","…","-",".","⌫"]];
+// Rows come from renderer/keyboards.js (BSKeyboards): the current layout's normal/shift/symbols layers. The layouts
+// available are the current interface language's own plus English; the Layout key cycles them and shows the current one.
+const OSK_LAYOUT_KEY="Layout",OSK_LAYERS=["normal","shift","symbols"];
+const oskLayouts=()=>{const K=window.BSKeyboards;return K&&typeof K.layoutsFor==="function"?K.layoutsFor(uiLangNow()):[]};
+function oskLayoutNow(){const A=oskLayouts();if(!A.length)return null;let L=A.find(x=>x.id===oskLayout);if(!L){L=A[0];oskLayout=L.id}return L}
+const oskLabel=(k,L)=>k===OSK_LAYOUT_KEY?((L&&(L.short||L.label))||OSK_LAYOUT_KEY):k;
 let oskMode="search",oskSig="";
 /* (beta.13) Paste: where the platform can read the clipboard (Android: an API key copied from a browser) */
 const canPaste=()=>!!(api&&typeof api.clipRead==="function");
-function keysNow(){const P=canPaste()?["Paste"]:[];if(oskMode==="search")return [...L0,["Space",...P,"Clear","Done"]];return [...[L0,L1,L2][oskLayer],["Shift","#+=","Space",...P,"Clear","Cancel","Done"]]}
+function keysNow(){const P=canPaste()?["Paste"]:[],L=oskLayoutNow(),layers=(L&&L.layers)||{},rows=((oskMode==="search"?layers.normal:layers[OSK_LAYERS[oskLayer]||"normal"])||layers.normal||[]).map(row=>row.slice());
+  if(oskMode==="search")return [...rows,["Space",...P,"Clear",OSK_LAYOUT_KEY,"Done"]];
+  return [...rows,["Shift","#+=","Space",...P,"Clear","Cancel",OSK_LAYOUT_KEY,"Done"]]}
 async function pasteClip(){let t="";try{t=String(await api.clipRead()||"")}catch{}t=t.replace(/[\r\n\t]+/g," ").trim();if(!t){toast("Nothing to paste: copy the text first");return}
   if(edit){edit.value+=t;paintEdit()}else{query+=t;runSearch()}play("tick",1);toast("Pasted");render()}
-function openOsk(mode){oskMode=mode||"search";oskLayer=0;E.osk.classList.add("on");focus="osk";const n=keysNow().flat().length;if(oskI>=n)oskI=0;oskSig=""}
+function openOsk(mode){oskMode=mode||"search";oskLayer=0;oskLayout=null;E.osk.classList.add("on");focus="osk";const n=keysNow().flat().length;if(oskI>=n)oskI=0;oskSig=""}
 function closeOsk(){E.osk.classList.remove("on");if(focus==="osk")focus=edit?"page":"search"}
-function renderOsk(){if(!E.osk.classList.contains("on"))return;const K=keysNow(),sig=oskMode+oskLayer+(device==="pad")+swapAB()+padStyle();
+function renderOsk(){if(!E.osk.classList.contains("on"))return;const L=oskLayoutNow(),K=keysNow(),sig=oskMode+oskLayer+(L?L.id:"")+(window.__bsI18n&&window.__bsI18n.language||"")+(device==="pad")+swapAB()+padStyle();
   if(sig!==oskSig){oskSig=sig;let i=0;
-    E.osk.innerHTML=K.map(row=>`<div class="bss-krow">${row.map(k=>{const j=i++,cls=k==="Space"?"wide":k.length>1&&k!=="⌫"?"mid":"";return `<div class="bss-key ${cls} ${k==="Done"?"go":""} ${(k==="Shift"&&oskLayer===1)||(k==="#+="&&oskLayer===2)?"lit":""}" data-j="${j}">${esc(k)}</div>`}).join("")}</div>`).join("");
+    E.osk.innerHTML=K.map(row=>`<div class="bss-krow">${row.map(k=>{const j=i++,cls=k==="Space"?"wide":k.length>1&&k!=="⌫"?"mid":"";return `<div class="bss-key ${cls} ${k==="Done"?"go":""} ${(k==="Shift"&&oskLayer===1)||(k==="#+="&&oskLayer===2)?"lit":""}" data-j="${j}">${esc(oskLabel(k,L))}</div>`}).join("")}</div>`).join("");
     E.osk.querySelectorAll(".bss-key").forEach(k=>k.onclick=e=>{e.stopPropagation();oskI=+k.dataset.j;focus="osk";pressKey(keysNow().flat()[oskI]);render()})}
   E.osk.querySelectorAll(".bss-key").forEach(k=>k.classList.toggle("cur",focus==="osk"&&+k.dataset.j===oskI))}
 function pressKey(k){if(k==="⌫")backspace();else if(k==="Space")typeChar(" ");else if(k==="Clear"){if(edit){edit.value="";paintEdit()}else{query="";runSearch()}}
   else if(k==="Paste")pasteClip();else if(k==="Done")oskDone();else if(k==="Cancel")cancelEdit();else if(k==="Shift"){oskLayer=oskLayer===1?0:1}else if(k==="#+="){oskLayer=oskLayer===2?0:2}
+  else if(k===OSK_LAYOUT_KEY)switchOskLayout();
   else{typeChar(k);if(oskLayer===1)oskLayer=0}}
+// the layout key: next layout available for the interface language (own -> English -> own), cursor stays on it
+function switchOskLayout(){const A=oskLayouts();if(A.length<2)return;const K=window.BSKeyboards,cur=oskLayoutNow(),next=K&&typeof K.next==="function"?K.next(uiLangNow(),cur&&cur.id):A[(A.findIndex(x=>x.id===(cur&&cur.id))+1)%A.length]||A[0];
+  if(!next||next.id===(cur&&cur.id))return;oskLayout=next.id;oskSig="";const at=keysNow().flat().indexOf(OSK_LAYOUT_KEY);if(at>=0)oskI=at;play("tick",1)}
 function oskDone(){if(edit){commitEdit();return}closeOsk();focus=results&&results.length?"page":"search";rowI=0}
 function oskMove(a){const K=keysNow(),pos=[];K.forEach((row,ri)=>row.forEach((k,c)=>pos.push([ri,c])));if(!pos[oskI])oskI=0;const [ri,c]=pos[oskI];
   if(a==="left"||a==="right"){const n=K[ri].length,nc=(c+(a==="right"?1:-1)+n)%n;oskI=pos.findIndex(p=>p[0]===ri&&p[1]===nc)}
@@ -1776,7 +1799,7 @@ function wnRows(){updBtn();const sig=(upd&&upd.latest||"")+"|"+(info.version||""
     for(const s of order){rows.push(H(forMe(s)?s.h:s.h+" (not this device)"));for(const [h,more] of s.items)rows.push(infoRow(h,"",{text:""},{info:more||h}))}
     const n=secs.filter(forMe).reduce((a,s)=>a+s.items.length,0);
     R.push(M(`(T)rustyShelf ${v}`,"wn-"+v.replace(/[^\w]+/g,"-"),e.title,`${e.title}${e.date?" · "+e.date:""}. Select a change to read more about it.`,rows,
-      {keys:"version "+v,sub:()=>({text:[me?"This version":"",e.date||"",n?`${n} changes`:""].filter(Boolean).join(" · "),cls:me?"ok":""})}))}
+      {keys:"version "+v,sub:()=>{const ch=n?__bsI18n.tn("{n} change", "{n} changes", n, {n}):"";return {text:[me?"This version":"",e.date||"",ch].filter(Boolean).join(" · "),cls:me?"ok":""}}}))}
   if(!R.length)R.push(infoRow("No notes yet","",{text:""}));
   return wnRowsKept=R}
 // (beta.7) Your preview videos: how many games of each console have a video, your own videos folders (add / remove),
@@ -2080,7 +2103,7 @@ function resume(){if(!isOpen)return;if(legacyKey()!==legacySnap||(Setup.download
 const sysMedia=id=>((window.BS_SYSTEMS_EXTRA&&BS_SYSTEMS_EXTRA.media)||{})[id]||{},isFloppySys=id=>sysMedia(id).form==="floppy";
 const MEDIA_WORD=id=>isFloppySys(id)?"Floppy disk":isCartSys(id)?"Cartridge":id==="psp"?"UMD":"Disc",isCartSys=id=>id==="sw"||id==="sw2"||id==="n3ds"||sysMedia(id).kind==="cart";
 const partWord=(base)=>new Proxy(base,{get:(t,k)=>k==="disc"?MEDIA_WORD(studio&&studio.sys):t[k]});
-const PARTS=["front","back","spine","disc"],PART_N=partWord({front:"Front",back:"Back",spine:"Spine",disc:"Disc"}),PART_L=partWord({front:"Front cover",back:"Back cover",spine:"Spine",disc:"Disc"});
+const PARTS=["front","back","spine","disc"],PART_N=partWord({front:"Front",get back(){return __bsI18n.tp("case-part", "Back")},spine:"Spine",disc:"Disc"}),PART_L=partWord({front:"Front cover",back:"Back cover",spine:"Spine",disc:"Disc"});
 const REGS=[["usa","USA"],["eur","Europe"],["jpn","Japan"]],REG_S={usa:"USA",eur:"EUR",jpn:"JPN",world:"World"};
 const PRESETS=[["authentic","Authentic","Real scans of the original box and disc for every game"],["hd","Sharpest HD","The highest-resolution art for every game, clean and crisp"],["region","Region","Every game in one region's version"],["special","Special editions","Collector's and limited cases where a game had one, else authentic"],["sets","Complete sets","Front, back, spine and disc from one release, where a game has them"],["mix","Your mix","Choose a look per part below, or per game"]];
 const SREGS=[["usa","USA"],["eur","Europe"],["jpn","Japan"],["hd","HD"]],SET_I=()=>PRESETS.findIndex(p=>p[0]==="sets"); // the Complete sets card's choices
@@ -2326,7 +2349,7 @@ function gamesBuild(st){const c=conOf(st.sys),e=sGames[st.sys],T=gTop(st),mw=MED
   sEls.hl=document.createElement("div");sEls.hl.className="bsa-thl";sEls.hl.style.cssText=`width:${gg.tw}px;height:${gg.th}px`;sEls.grid.prepend(sEls.hl)}
 function tileHtml(g,gg){const fz=isFrozen(g);
   // a locked game: the padlock on its cover and every chip in the lock colour (a missing part stays missing, locked too)
-  return `<div class="in${fz?" fz":""}"><div class="cv" style="height:${gg.cvH}px"></div>${fz?`<div class="lock" title="Locked">${LOCK_SVG}</div>`:""}<div class="t">${esc(g.title)}</div><div class="slots">${PARTS.map(p=>{const cls=slCls(g,p);return `<span class="sl ${cls}">${partIcon(p,studio&&studio.sys)}<b>${SL_MARK[cls]||"✓"}</b></span>`}).join("")}</div></div>`}
+  return `<div class="in${fz?" fz":""}"><div class="cv" style="height:${gg.cvH}px"></div>${fz?`<div class="lock" title="Locked">${LOCK_SVG}</div>`:""}<div class="t" data-no-tr>${esc(g.title)}</div><div class="slots">${PARTS.map(p=>{const cls=slCls(g,p);return `<span class="sl ${cls}">${partIcon(p,studio&&studio.sys)}<b>${SL_MARK[cls]||"✓"}</b></span>`}).join("")}</div></div>`}
 function slCls(g,p){const have=g.art&&g.art[p],fz=isFrozen(g);return !have?(fz?"miss lk":"miss"):fz||lockOf(g,p)?"lk":g.low&&g.low[p]?"lo":""}
 // the strip under the grid: the highlighted game's full name and each part in words
 function giPaint(st,g){const el=sEls.gi;if(!el)return;const mw=MEDIA_WORD(st.sys);
@@ -2695,7 +2718,7 @@ function pickUpdate(st){const g=gameOf(st.sys,st.file),c=sCands[ck(st.sys,st.fil
     const lk=lockOf(g,st.part),best=!st.pcGame&&!fltOn()&&st.view!=="sets"&&L.length>1&&L[0]&&!L[0].act&&!L[0].inUse?L[0]:null;sEls.cards.forEach(d=>{const x=d._x,u=d.querySelector(".use"),t=x.inUse?(lk&&lk.look==="exact"&&lk.key===x.key?"In use · your pick":"In use"):x===best?"Best match":"";if(u.textContent!==t){u.textContent=t;u.classList.toggle("on",!!t);u.classList.toggle("best",x===best&&!x.inUse)}})}
   pickPreview()}
 const hue=s=>[...String(s||"")].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360;
-const spinePh=g=>`<div class="bsa-ph spine" style="background:hsl(${hue(g.title)},38%,22%)"><span>${esc(g.title)}</span></div>`;
+const spinePh=g=>`<div class="bsa-ph spine" style="background:hsl(${hue(g.title)},38%,22%)"><span data-no-tr>${esc(g.title)}</span></div>`;
 // the neighbours strip: up to three games before this one and two after, as they stand on the shelf; this game's spine
 // shows the version under the cursor while you're choosing a spine
 function nbPaint(st,x){const P=sEls.P;if(!P||!P.nb)return;const e=sGames[st.sys],L=e&&e.list||[],f=String(st.file).toLowerCase(),k=L.findIndex(g=>String(g.file).toLowerCase()===f);
@@ -2994,7 +3017,7 @@ function mgBuild(st){const e=mGames[st.sys];
   const gg=gGeo();sEls.grid.style.height=Math.ceil(L.length/gg.cols)*gg.rowH+"px";if(st.i>=L.length)st.i=L.length-1;if(!st.zone)st.zone="grid";
   sEls.hl=document.createElement("div");sEls.hl.className="bsa-thl";sEls.hl.style.cssText=`width:${gg.tw}px;height:${gg.th}px`;sEls.grid.prepend(sEls.hl)}
 function mgTileHtml(g,gg){const s=M_ST[g.status]||M_ST.have;
-  return `<div class="in${g.locked?" fz":""}"><div class="cv" style="height:${gg.cvH}px"></div>${g.locked?`<div class="lock" title="Locked">${LOCK_SVG}</div>`:""}<div class="t">${esc(g.title)}</div><div class="slots"><span class="sl ${s[0]}">${s[1]}${g.pages&&g.status!=="missing"?` · ${g.pages} p`:""}</span>${g.locked?'<span class="sl lk">Locked</span>':""}</div></div>`}
+  return `<div class="in${g.locked?" fz":""}"><div class="cv" style="height:${gg.cvH}px"></div>${g.locked?`<div class="lock" title="Locked">${LOCK_SVG}</div>`:""}<div class="t" data-no-tr>${esc(g.title)}</div><div class="slots"><span class="sl ${s[0]}">${s[1]}${g.pages&&g.status!=="missing"?` · ${g.pages} p`:""}</span>${g.locked?'<span class="sl lk">Locked</span>':""}</div></div>`}
 function mgTileFill(d,g,gg){const h=mgTileHtml(g,gg),u=g.page||g.cover;if(d._h===h&&d._u===u)return;if(d._h!==h){d._h=h;d.innerHTML=h}d._u=u;slot(d.querySelector(".cv"),u,phTitle(g.title))}
 function mgRow(st,L,gg,r){for(let i=r*gg.cols;i<Math.min(L.length,(r+1)*gg.cols);i++){if(sEls.tiles.has(i))continue;const g=L[i],d=document.createElement("div");d.className="bsa-tile"+(i===sEls.selI?" sel":"");d.style.width=gg.tw+"px";d.style.transform=`translate(${(i%gg.cols)*(gg.tw+gg.gap)}px,${r*gg.rowH}px)`;
     mgTileFill(d,g,gg);d.onmouseenter=()=>{if(device==="mouse"&&!(studio.zone==="grid"&&studio.i===i)){studio.zone="grid";studio.i=i;render()}};d.onclick=()=>{studio.zone="grid";studio.i=i;mgInput("a")};
@@ -3142,7 +3165,7 @@ function msHints(st){const L=[],H=(ks,label,a)=>`<div class="h"${a?` data-a="${a
     if(st.zone==="parts")L.push(H(dirs(1,0),"Move"),H(G("a","Enter"),st.pr===1?(locked?"Unlock":"Lock"):"Choose a manual","a"));
     else{const x=msList(c)[st.i];L.push(H(dirs(1,1),"Manuals"));if(x)L.push(H(G("a","Enter"),x.act?M_ACT_L[x.act]:x.inUse?"In use":"Use this","a"));L.push(H(G("y","Del"),locked?"Unlock":"Lock","y"))}
     L.push(H(G("x","F1"),"Console choice","x"))}
-  L.push(H(G("b","Esc"),"Back","b"));return L.join("")}
+  L.push(H(G("b","Esc"),__bsI18n.tp("nav", "Back"),"b"));return L.join("")}
 function msInput(a,rep){const st=studio;
   // (beta.9) B from the manual cards goes straight back to where you came from (the game's art page, or the games grid):
   // it used to stop on the Manual row first, which looked like nothing happened (the row is a Left / Up away)
@@ -3180,7 +3203,7 @@ function studioHints(){if(MV[studio.v])return msHints(studio);const st=studio,L=
   else{const c=sCands[ck(st.sys,st.file,st.part)],g=gameOf(st.sys,st.file),x=pkList(st,c)[st.i];L.push(H(lbrb,"Part","rb"),H(dirs(1,1),"Versions"));if(st.fItems&&st.fItems.length)L.push(H(G("view","F"),fltOn()?"Filters ·  on":"Filters","flt"));
     if(x)L.push(H(G("a","Enter"),st.pcGame&&pcArtDraftFor(st,x)?"Apply artwork":x.act?ACT_L[x.act]:st.pcGame?(x.inUse?"In use":st.part==="front"?"Use this":"Preview"):x.inUse&&lockOf(g,st.part)?"In use":"Use this","a"));
     if(lockOf(g,st.part))L.push(H(G("x","F1"),"Back to shelf style","x"));if(g&&!st.pcGame)L.push(H(G("y","Del"),isFrozen(g)?"Unlock game":"Lock game","y"))}
-  L.push(H(G("b","Esc"),st.v==="pick"&&st.zone!=="parts"?"Parts":"Back","b"));return L.join("")}
+  L.push(H(G("b","Esc"),st.v==="pick"&&st.zone!=="parts"?"Parts":__bsI18n.tp("nav", "Back"),"b"));return L.join("")}
 function studioInput(a,rep){const st=studio;if(MV[st.v]){msInput(a,rep);return}
   if(a==="b"&&st.v==="pick"&&st.zone==="flt"){st.zone=st.fPrev===undefined?"parts":st.fPrev;if(st.zone==="parts")st.pr=prOf(st);play("back");render();return} // the filter row → where the cursor was
   if(a==="b"&&st.v==="pick"&&st.zone!=="parts"){st.zone="parts";st.pr=prOf(st);play("back");render();return} // the cards → this game's parts list (not out of the game)
@@ -3315,7 +3338,7 @@ const sameRow=(a,b)=>a===b||!!(a&&b&&a.path&&a.t===b.t&&a.path===b.path);
 function renderPage(){
   const s=sec(),pageKey=(results?"r":secI)+"|"+(sub?sub.kind+(sub.id||""):""),shownRows=s.rows.filter(shown);
   const sig=pageKey+"|"+(results?query:"")+"|"+shownRows.map(r=>r.t+":"+(r.label||(typeof r.text==="string"?r.text:"")||"")).join("\u0001")+"|"+(edit?focus+":"+edit.row.label:"");
-  E.crumb.textContent=results?"Search":sub?crumbOf(sub):s.g;if(E.title.textContent!==s.name)E.title.textContent=s.name;E.lead.textContent=s.lead||"";
+  E.crumb.textContent=results?__bsI18n.t("Search"):sub?crumbOf(sub):__bsI18n.tr(s.g);if(E.title.textContent!==s.name)E.title.textContent=s.name;E.lead.textContent=s.lead||"";
   let jump=false;
   if(sig!==listSig){const newPage=pageKey!==listPage;listSig=sig;listPage=pageKey;rowEls=[];gridEl=null;jump=newPage;const list=E.list;list.innerHTML="";
     E.hl=document.createElement("div");E.hl.className="bss-hl jump";list.append(E.hl);let k=0;
@@ -3416,16 +3439,16 @@ const startWord=()=>({ps:"Options",nintendo:"+"})[padStyle()]||"Menu",viewWord=(
 function renderHints(){const r=curRow(),L=[],R2=[];const H=(ks,label,a,cls)=>`<div class="h${cls?" "+cls:""}"${a?` data-a="${a}"`:""}><span class="ks">${ks}</span>${esc(label)}</div>`;
   const cpH=focus==="page"&&cpNow();
   if(studio&&focus==="page")L.push(studioHints());
-  else if(cpH){let hs=[];try{hs=cpH.hints?cpH.hints(CP_CTX)||[]:[]}catch{}hs.forEach(([b,key,label,a])=>L.push(H(b==="lr"||b==="ud"?(device==="pad"?G(b):kc(key)):G(b,key),label,a)));L.push(H(G("b","Esc"),sub?subUpName(sub):"Back","b"));R2.push(H(device==="pad"?G("view"):kc("Type"),"Search","search"),H(device==="pad"?G("lb")+G("rb"):kc("Tab"),"Section",null,"wide-only"))}
+  else if(cpH){let hs=[];try{hs=cpH.hints?cpH.hints(CP_CTX)||[]:[]}catch{}hs.forEach(([b,key,label,a])=>L.push(H(b==="lr"||b==="ud"?(device==="pad"?G(b):kc(key)):G(b,key),label,a)));L.push(H(G("b","Esc"),sub?subUpName(sub):__bsI18n.tp("nav", "Back"),"b"));R2.push(H(device==="pad"?G("view"):kc("Type"),"Search","search"),H(device==="pad"?G("lb")+G("rb"):kc("Tab"),"Section",null,"wide-only"))}
   else if(focus==="edit"){L.push(H(kc("Enter"),"Save"),H(kc("Esc"),"Cancel"))}
   else if(focus==="osk"){L.push(H(G("a","Enter"),"Type","a"),H(G("x","Backspace"),"Delete","x"),H(G("y","Space"),"Space","y"),H(device==="pad"?G("start"):kc("Tab"),edit?"Save":"Done","start"),H(G("b","Esc"),edit?"Cancel":"Close keyboard","b"))}
-  else if(focus==="search"){if(device==="pad"){L.push(H(G("a"),"Keyboard","a"),H(G("b"),results?"Clear search":"Back","b"));if(results&&results.length)L.push(H(G("ud"),"Results"))}
-    else{L.push(window.bsPlatform&&bsPlatform.os==="android"?H(kc("A–Z"),"Keyboard","a"):H(kc("A–Z"),"Type"));if(results&&results.length)L.push(H(kc("↓"),"Results"));L.push(H(kc("Esc"),query?"Clear":"Back","b"))}}
+  else if(focus==="search"){if(device==="pad"){L.push(H(G("a"),"Keyboard","a"),H(G("b"),results?"Clear search":__bsI18n.tp("nav", "Back"),"b"));if(results&&results.length)L.push(H(G("ud"),"Results"))}
+    else{L.push(window.bsPlatform&&bsPlatform.os==="android"?H(kc("A–Z"),"Keyboard","a"):H(kc("A–Z"),"Type"));if(results&&results.length)L.push(H(kc("↓"),"Results"));L.push(H(kc("Esc"),query?"Clear":__bsI18n.tp("nav", "Back"),"b"))}}
   else{let a="Open";if(r){a=r.t==="toggle"?(r.get()?"Turn off":"Turn on"):r.t==="action"?(r.emu?(emuAsk===r.emu?"Open emulator":"How to fix"):r.open?"Open":r.status?"Test":(typeof r.btn==="function"?r.btn():r.btn)):r.t==="folder"?"Remove":({choice:"Next",slider:"Adjust",path:"Change",text:"Edit",theme:"Choose",consoles:"Open",result:"Go to setting",order:grab?"Put down":"Pick up"})[r.t]||"Select"}
     if(r&&!grab&&["choice","slider","theme","consoles"].includes(r.t))L.push(H(device==="pad"?G("lr"):kc("← →"),r.t==="consoles"?"Move":"Change"));
     if(grab)L.push(H(device==="pad"?G("ud"):kc("↑ ↓"),"Move"));
     if(!(r&&r.dim))L.push(H(G("a","Enter"),a,"a"));
-    L.push(H(G("b","Esc"),grab?"Put down":sub?subUpName(sub):results?"Search box":focus==="page"?"Back":"Close","b"));
+    L.push(H(G("b","Esc"),grab?"Put down":sub?subUpName(sub):results?"Search box":focus==="page"?__bsI18n.tp("nav", "Back"):"Close","b"));
     const RD=r&&(r.t==="result"?r.row:r);if(RD&&RD.d!==undefined&&RD.get&&!eq(RD.get(),RD.d))L.push(H(G("y","Del"),"Reset","y"));
     if(RD&&RD.more)L.push(H(G("x","F1"),infoOpen?"Less":"Learn more","x"));
     R2.push(H(device==="pad"?G("view"):kc("Type"),"Search","search"),H(device==="pad"?G("lb")+G("rb"):kc("Tab"),"Section",null,"wide-only"))}
@@ -3433,7 +3456,7 @@ function renderHints(){const r=curRow(),L=[],R2=[];const H=(ks,label,a,cls)=>`<d
   if(E.hints._h!==html){E.hints._h=html;E.hints.innerHTML=html;E.hints.querySelectorAll(".h[data-a]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();device="mouse";input(e.dataset.a)})}}
 function render(){secDrop();if(!root||!isOpen)return;E.root.classList.toggle("studio",!!studio);if(!studio)E.title.removeAttribute("data-game");
   E.root.classList.toggle("tgrid",tgrid); /* (beta.14) the open theme grid's highlight (settings.css) */
-  {const cp=cpNow();E.root.classList.toggle("cpage",!!cp);if(cp){renderSide();const s=sec();E.crumb.textContent=sub?crumbOf(sub):s.g||"Settings";if(E.title.textContent!==s.name)E.title.textContent=s.name;E.lead.textContent="";
+  {const cp=cpNow();E.root.classList.toggle("cpage",!!cp);if(cp){renderSide();const s=sec();E.crumb.textContent=sub?crumbOf(sub):__bsI18n.tr(s.g||"Settings");if(E.title.textContent!==s.name)E.title.textContent=s.name;E.lead.textContent="";
     try{cp.render(E.cp,CP_CTX,focus==="page")}catch(e){console.warn("settings page",e)}renderOsk();renderHints();E.mus.classList.remove("on");return}else if(E.cp&&E.cp._on){E.cp._on=false;E.cp.innerHTML="";E.cp._h="";const P=window.BS_SETPAGES;if(P)for(const k in P)try{P[k].hide&&P[k].hide()}catch{}}}
   if(focus==="page"&&!studio){const n=rowsOf(sec()).length;if(rowI>n-1)rowI=Math.max(0,n-1)} // (beta.8) the focused row went (the last hidden game shown again, the last collection deleted): focus the row now last, never nothing
   if(studio){renderSide();renderStudio();renderOsk();renderHints();E.mus.classList.remove("on");return}
@@ -3535,7 +3558,10 @@ function key(e){if(!active){return}
   {const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.closest&&ae.closest(".bsx")){if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();device="key";input(e.key==="Enter"?"a":"b")}return}} /* (beta.14) typing into a box on a soundpage.js page (Rename) */
   if(focus==="edit"){device="key";if(e.key==="Enter"||e.key==="Tab"){e.preventDefault();const inp=E.list.querySelector(".bss-edit");if(inp&&edit)edit.value=inp.value;commitEdit()}else if(e.key==="Escape"){e.preventDefault();cancelEdit()}return}
   if(device!=="key"){device="key";oskSig=""}
-  const typingKey=e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&/[\w '.\-]/.test(e.key);
+  if(e.isComposing)return;
+  const typingKey=e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.isComposing&&/^[\p{L}\p{N}\p{M}\p{P}\p{S} ]$/u.test(e.key);
+  // "/" opens search where it is the shortcut; inside the search field it is an ordinary character
+  if(e.key==="/"&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!edit&&!grab&&focus!=="search"&&focus!=="osk"){e.preventDefault();openSearch(false);return}
   // typing into a setting with the on-screen keyboard up: switch to the real keyboard instead
   if(focus==="osk"&&edit){if(typingKey||e.key==="Backspace"){e.preventDefault();const r=edit.row,v=edit.value;edit=null;closeOsk();focus="page";startEdit(r,null,e.key==="Backspace"?v.slice(0,-1):v+e.key);return}}
   else if(studio&&studio.v==="pick"&&focus==="page"&&(e.key==="f"||e.key==="F")&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();input("flt");return} // F: the picker's filters (not a search)
@@ -3594,5 +3620,5 @@ window.Settings={show,close,key,input,prewarm,bindv,bindb,active:()=>active,isOp
   setTheme:id=>{if(!cfg)return;sp("ui.theme",id);applyTint();clearTimeout(themeT);shelf("setTheme",id);changed(null)},
   setUi:(k,v)=>{if(!cfg||!/^[A-Za-z]\w{0,40}$/.test(String(k)))return;sp("ui."+k,v);changed(null)},
   
-  _state:()=>({secI,sec:SECTIONS[secI]&&SECTIONS[secI].id,rowI,focus,sub:sub&&(sub.id||sub.kind),query,results:results&&results.length,device,osk:!!(E.osk&&E.osk.classList.contains("on")),edit:edit&&edit.value,row:curRow()&&curRow().label,needRescan,pending,studio:studio&&{v:studio.v,sys:studio.sys}})};
+  _state:()=>({secI,sec:SECTIONS[secI]&&SECTIONS[secI].id,rowI,focus,sub:sub&&(sub.id||sub.kind),query,results:results&&results.length,device,osk:!!(E.osk&&E.osk.classList.contains("on")),edit:edit&&edit.value,row:curRow()&&curRow().label,needRescan,pending,oskLayout:(oskLayoutNow()||{}).id,oskLayouts:oskLayouts().map(l=>l.id),studio:studio&&{v:studio.v,sys:studio.sys}})};
 })();

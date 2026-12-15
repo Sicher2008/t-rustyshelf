@@ -432,7 +432,7 @@ const pickFound=sc=>!!(sc&&((sc.romDirs||[]).length||(sc.emulator&&!isRA(sc.emul
 function pickItems(){
   const L=info.consoles.map(c=>{const sc=cfg.systems[c.id];return {id:c.id,name:c.name,
     found:()=>pickFound(sc),ra:()=>!pickFound(sc)&&isRA(sc.emulator),on:()=>sc.enabled!==false,set:v=>{sc.enabled=v},
-    status:()=>{const n=sc.romDirs.length,e=c.emulatorName||"Emulator";return sc.emulator?`${e} found${n?` · ${n} game folder${n===1?"":"s"}`:""}`:n?`Games found · ${e} not found yet`:`${e} not found`},
+    status:()=>{const n=sc.romDirs.length,e=c.emulatorName||"Emulator";return sc.emulator?__bsI18n.t("{name} found",{name:e})+(n?__bsI18n.tn(" · {n} game folder", " · {n} game folders", n, {n}):""):n?__bsI18n.t("Games found · {name} not found yet",{name:e}):__bsI18n.t("{name} not found",{name:e})},
     // (beta.11) the Windows tiles: [what runs it, its state, the dot's tone]
     ready:()=>!!(sc.emulator&&sc.romDirs.length),tile:()=>{const n=sc.romDirs.length;
       return [c.emulatorName||"Emulator",sc.emulator&&n?`Ready · ${n} folder${n===1?"":"s"}`:sc.emulator?"No games folder yet":n?"Emulator not found":"Not found",sc.emulator&&n?"ok":sc.emulator||n?"warn":""]}}});
@@ -1022,7 +1022,7 @@ function readingSection(b){
   head(b,"Library","Magazines & guides","Your reading corner in the museum. Add your own files, or find scans on the Internet Archive.");
   const where=el("div",{class:"hint-text ia-where"});
   b.append(card("Your folders","PDF, CBZ / CBR, or a folder of page images per issue. Sub-folders become series (Magazines\\Nintendo Power\\Issue 12.pdf).",
-    el("div",{class:"row-btns"},el("button",{type:"button",class:"btn small",onclick:()=>api.openLibraryFolder&&api.openLibraryFolder("magazine")},"Open Magazines folder"),el("button",{type:"button",class:"btn small",onclick:()=>api.openLibraryFolder&&api.openLibraryFolder("guide")},"Open Guides folder")),where));
+    el("div",{class:"row-btns"},el("button",{type:"button",class:"btn small",onclick:()=>api.openLibraryFolder&&api.openLibraryFolder("magazine").catch(e=>Shelf.toast(e.message||String(e)))},"Open Magazines folder"),el("button",{type:"button",class:"btn small",onclick:()=>api.openLibraryFolder&&api.openLibraryFolder("guide").catch(e=>Shelf.toast(e.message||String(e)))},"Open Guides folder")),where));
   if(api.readingWhere)Promise.resolve(api.readingWhere()).then(w=>{if(w&&where.isConnected)where.textContent=`Magazines: ${w.magazines}  ·  Guides: ${w.guides}`}).catch(()=>{});
   iaBox=el("div",{class:"ia-box"});
   b.append(card("Find on the Internet Archive","Shows only scans the Internet Archive lets anyone download (borrow-only books are left out). They're still copyrighted works, so it's your call what to keep. Searching sends your words to archive.org.",iaBox));

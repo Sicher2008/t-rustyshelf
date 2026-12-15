@@ -1,0 +1,333 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Project-Id-Version: TrustyShelf\n"
+
+#: renderer/find.js:142
+msgid " · Hidden: choose to unhide"
+msgstr ""
+
+#: renderer/app.js:1199
+msgid " · via {name}"
+msgstr ""
+
+#: renderer/app.js:1199
+msgid " · {i} of {n}"
+msgstr ""
+
+#: renderer/setup.js:435
+msgid " · {n} game folder"
+msgid_plural " · {n} game folders"
+msgstr[0] ""
+
+#: renderer/find.js:128
+msgid " · {n} hidden"
+msgstr ""
+
+#: renderer/app.js:1177
+msgid "(co-op)"
+msgstr ""
+
+#: renderer/app.js:5560
+msgid ", co-op"
+msgstr ""
+
+#: main/manualcoll.js:314
+msgid ", {n} blank"
+msgstr ""
+
+#: renderer/app.js:1161
+msgid "1 player"
+msgstr ""
+
+#: renderer/app.js:1161
+msgid "1–{n} player"
+msgid_plural "1–{n} players"
+msgstr[0] ""
+
+#: renderer/app.js:5339
+msgid "Art match: {name}"
+msgstr ""
+
+#: renderer/app.js:1261
+msgid "Box size: {pct}%"
+msgstr ""
+
+#: renderer/app.js:2237
+msgid "Cartridge out"
+msgstr ""
+
+#: renderer/app.js:2237
+msgid "Closed"
+msgstr ""
+
+#: renderer/app.js:2164 renderer/app.js:3649
+msgid "Cover · {pages}"
+msgstr ""
+
+#: renderer/app.js:5553
+msgid "Critics {score}"
+msgstr ""
+
+#: renderer/app.js:5547
+msgid "Details"
+msgstr ""
+
+#: renderer/app.js:2237
+msgid "Disc out"
+msgstr ""
+
+#: renderer/app.js:5501
+msgid "Emulator"
+msgstr ""
+
+#: renderer/app.js:2237
+msgid "Floppy out"
+msgstr ""
+
+#: renderer/setup.js:435
+msgid "Games found · {name} not found yet"
+msgstr ""
+
+#: renderer/app.js:95
+msgid "Never"
+msgstr ""
+
+#: renderer/app.js:2016
+msgid "No description yet. Download box art and info in Settings to fill this page."
+msgstr ""
+
+#: main.js:1111
+msgid "No file manager is installed on this server. Folder: {path}"
+msgstr ""
+
+#: renderer/app.js:3050
+msgid "Not played yet"
+msgstr ""
+
+#: renderer/find.js:152
+msgid "Nothing called “{q}” on your shelves."
+msgstr ""
+
+#: renderer/app.js:1163
+msgid "Page {page} of {total}"
+msgstr ""
+
+#: renderer/app.js:2164 renderer/app.js:3649
+msgid "Pages {from}–{to} of {total}"
+msgstr ""
+
+#: renderer/app.js:1246
+msgid "Plays in {emulator} after the boot {kind}. Close the emulator to come back here."
+msgstr ""
+
+#: renderer/app.js:1246
+msgid "Plays in {emulator}. Close the emulator to come back here."
+msgstr ""
+
+#: renderer/app.js:5555
+msgid "Rated {rating}"
+msgstr ""
+
+#: renderer/find.js:151
+msgid "Recently played"
+msgstr ""
+
+#: renderer/settings.js:3341
+msgid "Search"
+msgstr ""
+
+#: renderer/settings.js:1385
+msgid "Show removed emulators ({n})"
+msgstr ""
+
+#: renderer/app.js:3008
+msgid "Sounds off"
+msgstr ""
+
+#: renderer/app.js:5473
+msgid "Status: {status} (press for the next one)"
+msgstr ""
+
+#: renderer/app.js:5473
+msgid "Status: {status}. Press for the next one"
+msgstr ""
+
+#: renderer/find.js:151
+msgid "The first {n} of {total} matches"
+msgstr ""
+
+#: renderer/app.js:3009
+msgid "Theme · {keys} to change"
+msgstr ""
+
+#: renderer/find.js:152
+msgid "There are no games on your shelves yet."
+msgstr ""
+
+#: renderer/app.js:2020
+msgid "This game shipped without a printed manual; its controls and guide are inside the game."
+msgstr ""
+
+#: renderer/app.js:95
+msgid "Today"
+msgstr ""
+
+#: renderer/find.js:152
+msgid "Type a few letters of a title. Every shelf is searched."
+msgstr ""
+
+#: renderer/app.js:95
+msgid "Yesterday"
+msgstr ""
+
+#: renderer/app.js:5339
+msgid "automatic"
+msgstr ""
+
+#: renderer/app.js:5503
+msgid "back"
+msgstr ""
+
+#: renderer/app.js:3101
+msgid "current"
+msgstr ""
+
+#: renderer/app.js:5503
+msgid "front"
+msgstr ""
+
+#: renderer/app.js:1246
+msgid "intro"
+msgstr ""
+
+#: renderer/app.js:3050
+msgid "last played {date}"
+msgstr ""
+
+#: renderer/app.js:96
+msgid "never"
+msgstr ""
+
+#: main/manualcoll.js:314
+msgid "replaced an incomplete manual ({pages} pages{blank})"
+msgstr ""
+
+#: renderer/app.js:5503
+msgid "spine"
+msgstr ""
+
+#: renderer/app.js:96
+msgid "today"
+msgstr ""
+
+#: renderer/app.js:5007
+msgid "under a minute"
+msgstr ""
+
+#: renderer/app.js:1246
+msgid "video"
+msgstr ""
+
+#: renderer/app.js:96
+msgid "yesterday"
+msgstr ""
+
+#: renderer/app.js:5007
+msgid "{h} h {m} min"
+msgstr ""
+
+#: renderer/app.js:5503
+msgid "{list} and {last}"
+msgstr ""
+
+#: renderer/setup.js:435
+msgid "{name} found"
+msgstr ""
+
+#: renderer/setup.js:435
+msgid "{name} not found"
+msgstr ""
+
+#: renderer/app.js:3256
+msgid "{name} · its own"
+msgstr ""
+
+#: renderer/app.js:5501
+msgid "{name}, the shelf's"
+msgstr ""
+
+#: renderer/settings.js:1802
+msgid "{n} change"
+msgid_plural "{n} changes"
+msgstr[0] ""
+
+#: renderer/app.js:95
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] ""
+
+#: renderer/settings.js:1309
+msgid "{n} found · Proton runs through umu-run"
+msgstr ""
+
+#: renderer/settings.js:1309
+msgid "{n} found · umu-run not found: Proton runs on its own"
+msgstr ""
+
+#: renderer/find.js:151
+msgid "{n} game"
+msgid_plural "{n} games"
+msgstr[0] ""
+
+#: renderer/find.js:128
+msgid "{n} game on your shelves"
+msgid_plural "{n} games on your shelves"
+msgstr[0] ""
+
+#: renderer/app.js:5007
+msgid "{n} h"
+msgstr ""
+
+#: renderer/app.js:5007
+msgid "{n} min"
+msgstr ""
+
+#: renderer/app.js:1162
+msgid "{n} page"
+msgid_plural "{n} pages"
+msgstr[0] ""
+
+#: renderer/app.js:1161
+msgid "{n} player"
+msgid_plural "{n} players"
+msgstr[0] ""
+
+#: renderer/settings.js:1154
+msgid "{n} setting found"
+msgid_plural "{n} settings found"
+msgstr[0] ""
+
+#: renderer/app.js:3050 renderer/app.js:5549
+msgid "{time} played"
+msgstr ""
+
+#: renderer/settings.js:1154
+msgid "{word} opens one on its own page."
+msgstr ""
+
+#: renderer/app.js:5414 renderer/settings.js:2106
+msgctxt "case-part"
+msgid "Back"
+msgstr ""
+
+#: renderer/app.js:2237
+msgctxt "inspect-state"
+msgid "Open"
+msgstr ""
+
+#: renderer/settings.js:3168 renderer/settings.js:3206 renderer/settings.js:3442 renderer/settings.js:3445 renderer/settings.js:3446 renderer/settings.js:3451
+msgctxt "nav"
+msgid "Back"
+msgstr ""

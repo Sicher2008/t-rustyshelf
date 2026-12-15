@@ -1,0 +1,502 @@
+[
+  {
+    "id": 27,
+    "en": "Added \"<0>\" to the sound list",
+    "ru": "Звук \"<0>\" добавлен в список звуков"
+  },
+  {
+    "id": 179,
+    "en": "Stopped part way · <0> console<1> to finish",
+    "ru": "Остановлено на полпути · осталось <0> [[<0>|консоль|консоли|консолей]]"
+  },
+  {
+    "id": 210,
+    "en": "Holds the <0> where it is (nothing is lost), and carries on from there.",
+    "ru": "Останавливает <0> на текущем месте (ничего не теряется) и продолжает с этого места."
+  },
+  {
+    "id": 211,
+    "en": "Stops the <0> between two files. What was copied stays where it is; exporting into the same folder again carries on from there.",
+    "ru": "Останавливает <0> между двумя файлами. Уже скопированное остаётся на месте; при повторном экспорте в ту же папку работа продолжится с того же места."
+  },
+  {
+    "id": 249,
+    "en": "After <0> min",
+    "ru": "Через <0> мин"
+  },
+  {
+    "id": 262,
+    "en": "Sign in once per emulator: <0>",
+    "ru": "Войдите один раз в каждый эмулятор: <0>"
+  },
+  {
+    "id": 290,
+    "en": "On: the <0> shelf shows while Kid mode is on.",
+    "ru": "Вкл.: при включённом детском режиме показывается полка <0>."
+  },
+  {
+    "id": 382,
+    "en": "Turn its achievement notifications on in <0>'s settings.",
+    "ru": "Включите уведомления о достижениях в настройках <0>."
+  },
+  {
+    "id": 383,
+    "en": "All set: <0> is signed in, so achievements unlock as you play and its pop-up shows each one.",
+    "ru": "Всё готово: вход в <0> выполнен, поэтому достижения открываются по мере игры, а всплывающее окно показывает каждое."
+  },
+  {
+    "id": 386,
+    "en": "Achievements unlock in <0>, but its pop-ups are off. Press to see how to turn them on.",
+    "ru": "Достижения открываются в <0>, но всплывающие окна отключены. Нажмите, чтобы узнать, как их включить."
+  },
+  {
+    "id": 387,
+    "en": "Achievements unlock in <0> for <1>, with a pop-up as you get each one.",
+    "ru": "Достижения открываются в <0> для <1>, с всплывающим окном при получении каждого."
+  },
+  {
+    "id": 388,
+    "en": "Achievements won't unlock in <0> until it's signed in.",
+    "ru": "Достижения не будут открываться в <0>, пока в нём не выполнен вход."
+  },
+  {
+    "id": 404,
+    "en": "RomM: <0> game<1>",
+    "ru": "RomM: [[<0>|игра|игры|игр]]"
+  },
+  {
+    "id": 416,
+    "en": "Add a program in Settings → Custom games, then choose <0> under Platform. (T)rustyShelf starts it directly; no emulator is involved.",
+    "ru": "Добавьте программу в Настройки → Свои игры, затем выберите <0> в поле «Платформа». (T)rustyShelf запускает её напрямую; эмулятор не задействован."
+  },
+  {
+    "id": 417,
+    "en": "A shelf for <0> ports and recompilations that run as PC programs. No emulator is needed.",
+    "ru": "Полка для портов и рекомпиляций <0>, которые запускаются как программы для ПК. Эмулятор не нужен."
+  },
+  {
+    "id": 418,
+    "en": "Using shared RetroArch (<0>)",
+    "ru": "Используется общий RetroArch (<0>)"
+  },
+  {
+    "id": 431,
+    "en": "Use <0>",
+    "ru": "Использовать <0>"
+  },
+  {
+    "id": 432,
+    "en": "(T)rustyShelf found <0> here. Use it for this shelf (one game can still use another: Details → Emulator).",
+    "ru": "(T)rustyShelf нашёл здесь <0>. Использовать его для этой полки (одна игра всё равно может использовать другой: Подробности → Эмулятор)."
+  },
+  {
+    "id": 435,
+    "en": "Runs <0> games in RetroArch, with the core you pick, instead of <1>. Point to retroarch.exe; it's kept as your RetroArch for the other retro consoles too if you haven't set one.",
+    "ru": "Запускает игры <0> в RetroArch с выбранным ядром вместо <1>. Укажите путь к retroarch.exe; он сохранится как ваш RetroArch и для других ретро-консолей, если он ещё не задан."
+  },
+  {
+    "id": 437,
+    "en": "The core RetroArch runs <0> games in. A core that isn't there yet is downloaded the first time you play. Save states made in one core don't load in another; in-game saves usually carry over.",
+    "ru": "Ядро, в котором RetroArch запускает игры <0>. Отсутствующее ядро скачивается при первом запуске. Сохранённые состояния, сделанные в одном ядре, не загружаются в другом; внутриигровые сохранения обычно переносятся."
+  },
+  {
+    "id": 439,
+    "en": "(T)rustyShelf sets <0> up the way the shelf works best. Each switch is one kind of change; your files are backed up first, and Undo puts them back.",
+    "ru": "(T)rustyShelf настраивает <0> так, как полке удобнее всего. Каждый переключатель — один вид изменения; ваши файлы сначала сохраняются в резервной копии, а «Отменить» возвращает их на место."
+  },
+  {
+    "id": 452,
+    "en": "The <0> of each case.",
+    "ru": "<0> каждого корпуса."
+  },
+  {
+    "id": 471,
+    "en": "Microsoft Store app: <0>",
+    "ru": "Приложение Microsoft Store: <0>"
+  },
+  {
+    "id": 472,
+    "en": "Program: <0>",
+    "ru": "Программа: <0>"
+  },
+  {
+    "id": 475,
+    "en": "Every folder in it is a game, named after the folder. <0> Epic games installed there come with your Epic account instead.",
+    "ru": "Каждая папка в ней — игра, названная по имени папки. <0> Установленные там игры Epic вместо этого приходят из вашего аккаунта Epic."
+  },
+  {
+    "id": 486,
+    "en": "Which program in <0> Play starts.<1>",
+    "ru": "Какую программу в <0> запускает Play.<1>"
+  },
+  {
+    "id": 491,
+    "en": "Theme <0>",
+    "ru": "Тема <0>"
+  },
+  {
+    "id": 492,
+    "en": "Filter <0>",
+    "ru": "Фильтр <0>"
+  },
+  {
+    "id": 493,
+    "en": "Music <0>",
+    "ru": "Музыка <0>"
+  },
+  {
+    "id": 495,
+    "en": "Applying <0>…",
+    "ru": "Применение <0>…"
+  },
+  {
+    "id": 498,
+    "en": "Saved as Look <0>",
+    "ru": "Сохранено как облик <0>"
+  },
+  {
+    "id": 501,
+    "en": "Your looks (<0>)",
+    "ru": "Ваши облики (<0>)"
+  },
+  {
+    "id": 553,
+    "en": "Paused · <0>%",
+    "ru": "На паузе · <0>%"
+  },
+  {
+    "id": 554,
+    "en": "Failed · <0>",
+    "ru": "Ошибка · <0>"
+  },
+  {
+    "id": 571,
+    "en": "Installed (<0>)",
+    "ru": "Установлено (<0>)"
+  },
+  {
+    "id": 576,
+    "en": "Uninstalling <0>…",
+    "ru": "Удаление <0>…"
+  },
+  {
+    "id": 577,
+    "en": "Couldn't uninstall <0>",
+    "ru": "Не удалось удалить <0>"
+  },
+  {
+    "id": 579,
+    "en": "Not installed (<0>)",
+    "ru": "Не установлено (<0>)"
+  },
+  {
+    "id": 580,
+    "en": "Downloads it into <0>. It joins the PC shelf when it's done.",
+    "ru": "Загружает её в <0>. По завершении она появится на полке ПК."
+  },
+  {
+    "id": 583,
+    "en": "Your Switch 2 emulators (<0>)",
+    "ru": "Ваши эмуляторы Switch 2 (<0>)"
+  },
+  {
+    "id": 590,
+    "en": "Always start Switch 2 games in this emulator (with Remove an emulator on: take it off the list). <0>",
+    "ru": "Всегда запускать игры Switch 2 в этом эмуляторе (при включённом режиме «Удалить эмулятор»: убрать его из списка). <0>"
+  },
+  {
+    "id": 599,
+    "en": "Emulators in this folder are listed. Remove takes the folder off the list; nothing is deleted. <0>",
+    "ru": "Эмуляторы из этой папки в списке. «Удалить» убирает папку из списка; ничего не удаляется. <0>"
+  },
+  {
+    "id": 605,
+    "en": "No emulators found in <0>",
+    "ru": "В <0> эмуляторы не найдены"
+  },
+  {
+    "id": 606,
+    "en": "Found emulators for <0>, which already have one set",
+    "ru": "Найдены эмуляторы для <0>, у которых эмулятор уже настроен"
+  },
+  {
+    "id": 609,
+    "en": "About <0> · <1> files",
+    "ru": "Около <0> · <1> [[<1>|файл|файла|файлов]]"
+  },
+  {
+    "id": 613,
+    "en": "Updated <0>: <1> new or changed files (<2>), <3> already there",
+    "ru": "Обновлено <0>: <1> [[<1>|новый или изменённый файл|новых или изменённых файла|новых или изменённых файлов]] (<2>), <3> уже на месте"
+  },
+  {
+    "id": 614,
+    "en": "Exported <0> (<1> files) to <2>",
+    "ru": "Экспортировано <0> (<1> [[<1>|файл|файла|файлов]]) в <2>"
+  },
+  {
+    "id": 618,
+    "en": "Imported<0>. (T)rustyShelf starts again in a moment…",
+    "ru": "Импортировано<0>. (T)rustyShelf через мгновение перезапустится…"
+  },
+  {
+    "id": 621,
+    "en": "Downloading <0>% · cancel",
+    "ru": "Загрузка <0>% · отмена"
+  },
+  {
+    "id": 630,
+    "en": "LaunchBox · <0> picture<1>",
+    "ru": "LaunchBox · <0> [[<0>|изображение|изображения|изображений]]"
+  },
+  {
+    "id": 632,
+    "en": "Nothing found for \"<0>\". The LaunchBox box art database isn't downloaded yet (Box art & manuals builds it the first time box art is fetched).",
+    "ru": "Ничего не найдено по запросу \"<0>\". База обложек LaunchBox ещё не загружена (раздел «Обложки и руководства» строит её при первой загрузке обложек)."
+  },
+  {
+    "id": 633,
+    "en": "Nothing found for \"<0>\". Try fewer words, or another spelling.",
+    "ru": "Ничего не найдено по запросу \"<0>\". Попробуйте меньше слов или другое написание."
+  },
+  {
+    "id": 634,
+    "en": "Found (<0>)",
+    "ru": "Найдено (<0>)"
+  },
+  {
+    "id": 652,
+    "en": "From Playnite: <0> game<1> on the Custom shelf<2>",
+    "ru": "Из Playnite: <0> [[<0>|игра|игры|игр]] на полке «Свои»<2>"
+  },
+  {
+    "id": 653,
+    "en": "Removed <0> imported game<1><2>",
+    "ru": "Удалено: <0> [[<0>|импортированная игра|импортированные игры|импортированных игр]]<2>"
+  },
+  {
+    "id": 659,
+    "en": "Left out: <0> folder<1>",
+    "ru": "Пропущено: <0> [[<0>|папка|папки|папок]]"
+  },
+  {
+    "id": 663,
+    "en": "(T)rustyShelf <0>",
+    "ru": "(T)rustyShelf <0>"
+  },
+  {
+    "id": 665,
+    "en": "The trailer helper is ready. <0> Cleared clips are made again when you next rest on a game.",
+    "ru": "Помощник для трейлеров готов. <0> Удалённые ролики создаются заново при следующем наведении на игру."
+  },
+  {
+    "id": 673,
+    "en": "Fast: the console's own resolution. Balanced: about twice that. Pretty: three to four times, for a strong graphics card. For this PC picks one from your graphics card<0>.",
+    "ru": "Быстро: собственное разрешение консоли. Сбалансированно: примерно вдвое больше. Красиво: в три-четыре раза больше, для мощной видеокарты. «Для этого ПК» подбирает вариант по вашей видеокарте<0>."
+  },
+  {
+    "id": 689,
+    "en": "Fills itself: <0>",
+    "ru": "Заполняется сама: <0>"
+  },
+  {
+    "id": 693,
+    "en": "On: <0> is on <1>.",
+    "ru": "Вкл.: <0> на полке <1>."
+  },
+  {
+    "id": 694,
+    "en": "Games matching “<0>”",
+    "ru": "Игры по запросу “<0>”"
+  },
+  {
+    "id": 695,
+    "en": "No game matches “<0>”",
+    "ru": "Нет игр по запросу “<0>”"
+  },
+  {
+    "id": 702,
+    "en": "Status: <0>",
+    "ru": "Статус: <0>"
+  },
+  {
+    "id": 703,
+    "en": "Genre: <0>",
+    "ru": "Жанр: <0>"
+  },
+  {
+    "id": 704,
+    "en": "Console: <0>",
+    "ru": "Консоль: <0>"
+  },
+  {
+    "id": 714,
+    "en": "A shelf of every <0> game, from every console. You can still add other games to it from their Details (Collections).",
+    "ru": "Полка всех игр жанра <0> со всех консолей. Другие игры можно добавить в неё из их «Подробностей» (Коллекции)."
+  },
+  {
+    "id": 715,
+    "en": "There's a <0> shelf already",
+    "ru": "Полка «<0>» уже есть"
+  },
+  {
+    "id": 737,
+    "en": "My shelves: <0>",
+    "ru": "Мои полки: <0>"
+  },
+  {
+    "id": 739,
+    "en": "Which game <0>'s box art comes from. For a ROM hack, a translation or a mod whose file name or serial isn't the original game's: search its original name and pick it. It's remembered for this game.",
+    "ru": "Из какой игры взята обложка для <0>. Для ROM-хака, перевода или мода, чьё имя файла или серийный номер не совпадает с оригинальной игрой: найдите оригинальное название и выберите его. Это запоминается для этой игры."
+  },
+  {
+    "id": 741,
+    "en": "Trailer: <0>",
+    "ru": "Трейлер: <0>"
+  },
+  {
+    "id": 750,
+    "en": "No game has a pick of yours or is locked yet. Using a version in a game makes it your pick; <0> on a game locks it as it is.",
+    "ru": "Пока ни у одной игры нет вашего выбора и она не заблокирована. Использование версии в игре делает её вашим выбором; <0> на игре блокирует её в текущем виде."
+  },
+  {
+    "id": 759,
+    "en": "Front, back, spine and disc together<0>. A puts all four in as your picks.",
+    "ru": "Лицевая обложка, задняя обложка, корешок и диск вместе<0>. A сразу добавляет все четыре как ваш выбор."
+  },
+  {
+    "id": 779,
+    "en": "Uses <0>.",
+    "ru": "Использует <0>."
+  },
+  {
+    "id": 780,
+    "en": "<0>: its emulator needs a BIOS",
+    "ru": "<0>: его эмулятору нужен BIOS"
+  },
+  {
+    "id": 781,
+    "en": "<0>: <1> needs a BIOS",
+    "ru": "<0>: <1> нужен BIOS"
+  },
+  {
+    "id": 782,
+    "en": "<0> has no emulator",
+    "ru": "У <0> нет эмулятора"
+  },
+  {
+    "id": 783,
+    "en": "<0> has no games folder",
+    "ru": "У <0> нет папки с играми"
+  },
+  {
+    "id": 784,
+    "en": "<0> game has no cover",
+    "ru": "<0> [[<0>|игра без обложки|игры без обложки|игр без обложки]]"
+  },
+  {
+    "id": 785,
+    "en": "<0> games have no cover",
+    "ru": "<0> [[<0>|игра без обложки|игры без обложки|игр без обложки]]"
+  },
+  {
+    "id": 786,
+    "en": "<0> emulator isn't set up for your controller",
+    "ru": "<0> [[<0>|эмулятор не настроен|эмулятора не настроены|эмуляторов не настроены]] для вашего контроллера"
+  },
+  {
+    "id": 787,
+    "en": "<0> emulators aren't set up for your controller",
+    "ru": "<0> [[<0>|эмулятор не настроен|эмулятора не настроены|эмуляторов не настроены]] для вашего контроллера"
+  },
+  {
+    "id": 788,
+    "en": "<0>: achievements pop-ups are off",
+    "ru": "<0>: достижения открываются, но всплывающие окна отключены"
+  },
+  {
+    "id": 789,
+    "en": "<0>: achievements won't unlock",
+    "ru": "<0>: достижения не открываются"
+  },
+  {
+    "id": 790,
+    "en": "<0> emulators aren't ready for achievements",
+    "ru": "<0> [[<0>|эмулятор не готов|эмулятора не готовы|эмуляторов не готовы]] к достижениям"
+  },
+  {
+    "id": 791,
+    "en": "<0> of <1> set up",
+    "ru": "Настроено: <0> из <1>"
+  },
+  {
+    "id": 792,
+    "en": "<0> of <1>",
+    "ru": "<0> из <1>"
+  },
+  {
+    "id": 793,
+    "en": "<0> changes",
+    "ru": "<0> [[<0>|изменение|изменения|изменений]]"
+  },
+  {
+    "id": 794,
+    "en": "<0> found to tick",
+    "ru": "Найдено для выбора: <0>"
+  },
+  {
+    "id": 795,
+    "en": "<0> console with their own",
+    "ru": "<0> [[<0>|консоль|консоли|консолей]] со своим звуком"
+  },
+  {
+    "id": 796,
+    "en": "<0> consoles with their own",
+    "ru": "<0> [[<0>|консоль|консоли|консолей]] со своим звуком"
+  },
+  {
+    "id": 797,
+    "en": "<0> not set up yet",
+    "ru": "Не настроено: <0>"
+  },
+  {
+    "id": 798,
+    "en": "Move up <0>",
+    "ru": "Переместить выше <0>"
+  },
+  {
+    "id": 799,
+    "en": "Uninstall <0>",
+    "ru": "Удалить <0>"
+  },
+  {
+    "id": 800,
+    "en": "Update <0>",
+    "ru": "Обновить <0>"
+  },
+  {
+    "id": 801,
+    "en": "<0> · Enter to choose a theme",
+    "ru": "<0> · Enter — выбрать тему"
+  },
+  {
+    "id": 802,
+    "en": "<0> · A to choose a theme",
+    "ru": "<0> · A — выбрать тему"
+  },
+  {
+    "id": 803,
+    "en": "<0> · Enter or Esc when you're done",
+    "ru": "<0> · Enter или Esc — готово"
+  },
+  {
+    "id": 804,
+    "en": "<0> · A or B when you're done",
+    "ru": "<0> · A или B — готово"
+  },
+  {
+    "id": 805,
+    "en": "— <0>×<1> (main)",
+    "ru": "— <0>×<1> (основной)"
+  }
+]

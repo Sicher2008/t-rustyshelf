@@ -22,6 +22,8 @@
 !/android-app/
 !/linux/
 !/scripts/
+!/test/
+!/locales/
 !/release-extras/
 !/.github/
 !/README.md
@@ -68,3 +70,7 @@ renderer/models/*.glb
 # ((T)rustyShelf issue 26) the ScreenScraper developer login CI writes from secrets: never in git
 main/ss-dev.json
 android-app/android/app/src/main/assets/ss-dev.json
+
+# Generated gettext catalogs (scripts/i18n/build.mjs from locales/*.po): never commit
+shared/i18n-data/
+renderer/i18n-data-*.js

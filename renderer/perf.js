@@ -59,7 +59,7 @@ window.Perf = (() => {
     const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 8, strong = tier === 'high' && !!gpu;
     const cap = t => { if (tier === 'high' || (tier === 'balanced' && t === 'low')) tier = t; };
     // (beta.12) a few cores or little memory only count with weak graphics: a 4-thread i5 with a GeForce has room for it all
-    if (cores <= 2) { cap('low'); why.push(cores + ' cores'); } else if (cores <= 4 && !strong) { cap('balanced'); why.push(cores + ' cores'); }
+    if (cores <= 2) { cap('low'); why.push(cores + ' CPU core' + (cores === 1 ? '' : 's')); } else if (cores <= 4 && !strong) { cap('balanced'); why.push(cores + ' CPU core' + (cores === 1 ? '' : 's')); }
     if (mem <= 2) { cap('low'); why.push(mem + ' GB memory'); } else if (mem <= 4 && !strong) { cap('balanced'); why.push(mem + ' GB memory'); }
     guess = { tier, why: why.join(', ') || 'dedicated graphics', gpu, noGl: why.includes('no WebGL'), at: performance.now() };
     return guess;

@@ -21,8 +21,11 @@ paths.setAppRoot(linux.isLinux ? linux.appRoot(app.isPackaged, __dirname) : app.
 const config = require('./main/config');
 const windowmode = require('./main/windowmode'); // (a PC game's own window mode: Details → Window)
 const presence = require('./main/presence'); // (Discord Rich Presence while a game runs: Settings → Display)
-const i18nMain = require('./shared/i18n-main'); // ((T)rustyShelf) the system windows in Português (Brasil) when that's the language
+const i18n = require('./shared/i18n'); // ((T)rustyShelf) main-process text through the gettext catalog (pt, ru; English is the source text)
+const i18nMain = require('./shared/i18n-main'); // ((T)rustyShelf) the system windows follow the chosen language (pt/ru)
 i18nMain.install(require('electron'));
+// ((T)rustyShelf) preload.js asks once for the UI language (window.bsLocale); answer before the window exists.
+ipcMain.on('i18n:language', e => { e.returnValue = i18n.getLanguage(); });
 const { CONSOLES, APPS } = require('./main/systems');
 const { detectAll, detectSystem, findSteam } = require('./main/detect');
 const { scanSystem: scanFolders, scanSystemAsync: scanFoldersAsync, forget: scanForget, setLog: scanSetLog } = require('./main/scanner'); // (beta.9: scanForget clears the scanner's kept scans)
@@ -400,7 +403,9 @@ function createWindow() {
       Menu.buildFromTemplate([{ role: 'cut', enabled: !!f.canCut }, { role: 'copy', enabled: !!f.canCopy }, { role: 'paste', enabled: !!f.canPaste }, { type: 'separator' }, { role: 'selectAll', enabled: !!f.canSelectAll }]).popup({ window: win }); } catch {} });
   try { win.on('resize', applyScaleSoon); win.on('moved', applyScaleSoon); } catch {} // another screen, fullscreen on/off, a resized window
   try { screen.on('display-metrics-changed', applyScaleSoon); } catch {}
-  win.webContents.on('will-navigate', e => e.preventDefault());
+  // ((T)rustyShelf) the screen reloads itself after a Settings language or look change (location.reload()):
+  // let that navigation to its own page through; any other navigation in this window is still blocked.
+  win.webContents.on('will-navigate', (e, url) => { let cur = ''; try { cur = win.webContents.getURL(); } catch {} if (!cur || url !== cur) e.preventDefault(); });
   // the shelf's page crashed (out of memory, a graphics driver reset): load it again rather than leave a dead screen on the
   // TV. Not while a game runs (it comes back once the game ends), and at most 3 times in 2 minutes (a page that crashes
   // straight away again shouldn't loop)
@@ -1094,7 +1099,31 @@ function handle(name, fn) {
 }
 // (beta.9) the Paste buttons beside the key boxes (setup's Accounts page): the clipboard's text, one line, read only when
 // pressed (the page itself may not read the clipboard). Never logged.
-handle('clipboard:text', () => { const { clipboard } = require('electron'); return String(clipboard.readText() || '').split(/\r?\n/)[0].trim().slice(0, 512); });
+// Electron's Linux shell.openPath can leave its promise pending (the xdg-open child never reports back). Bound the
+// wait so an IPC handler always replies instead of making ipcRenderer.invoke fail with "reply was never sent".
+function openPathBounded(p) {
+  p = String(p);
+  if (process.platform === 'linux') {
+    // xdg-open is the only folder opener here. Start it ourselves (with detached stdio) so a missing file manager
+    // (exit 3) or a missing xdg-open is reported instead of Electron's shell.openPath promise never settling.
+    return new Promise((resolve, reject) => {
+      let done = false;
+      const fail = () => { if (done) return; done = true; reject(new Error(i18n.t('No file manager is installed on this server. Folder: {path}', { path: p }))); };
+      let child;
+      try { child = spawn('xdg-open', [p], { detached: true, stdio: 'ignore' }); }
+      catch (e) { fail(); return; }
+      child.on('error', fail);
+      child.on('exit', code => { if (done) return; if (code === 0) { done = true; resolve(''); } else fail(); });
+      const timer = setTimeout(() => { if (!done) { done = true; resolve(''); } }, 1500);
+      if (timer.unref) timer.unref();
+      child.unref();
+    });
+  }
+  return Promise.race([
+    Promise.resolve().then(() => shell.openPath(p)).catch(e => { throw new Error(String((e && e.message) || e || '')); }),
+    new Promise((_, reject) => { const t = setTimeout(() => reject(new Error('Opening the folder took too long. Folder: ' + p)), 3000); if (t.unref) t.unref(); })
+  ]);
+}handle('clipboard:text', () => { const { clipboard } = require('electron'); return String(clipboard.readText() || '').split(/\r?\n/)[0].trim().slice(0, 512); });
 
 // ((T)rustyShelf) the 3D PC model isn't in the public source (renderer/models/*.glb is left out): the page uses it only when a copy is here
 const builtinModels = (() => { try { return { pc: fs.existsSync(path.join(__dirname, 'renderer', 'models', 'pc.glb')) }; } catch { return {}; } })();
@@ -1111,7 +1140,7 @@ handle('config:save', next => { if (!next || typeof next !== 'object' || !next.s
 // the player cleared on purpose is one main didn't just find, so it stays cleared)
 let steamAuto = ''; // Art Studio styles and locks change through art:* only: a Settings save with its older copy mustn't undo them. (beta.8) The same for what main itself keeps: each game's own name and emulator (Details → Rename / Emulator), Set up for me's waiting list and Switch 2's last build: a screen's older copy saved later used to undo a rename, or bring back a setup that was already done
 // settings saved (or restored from a backup): store them and put every change into effect now
-function applyCfg(next) { const prev = cfg, hadMenu = cfg.ui.homeMenu !== false; next = rememberEmus(prev, next); const x = o => o && o.systems && o.systems.x360 && o.systems.x360.emulator; if (x(next) !== x(prev)) next = fixXenia(next); /* (the folder walk only when that path changed) */ cfg = persistCfg(config.normalize(next)); i18nMain.setActive(cfg.ui.language === 'pt'); presence.configure({ enabled: cfg.ui.discordPresence, appId: cfg.ui.discordAppId, logger: log }); applyArtLibrary(); applyScale(); setTimeout(watchRoms, 0); if (cfg.ui.wiimote === false) wiimote.stop(); else if (wmReady) wmStart(); /* (Settings → Controller → Wii remote, at once) */
+function applyCfg(next) { const prev = cfg, hadMenu = cfg.ui.homeMenu !== false; next = rememberEmus(prev, next); const x = o => o && o.systems && o.systems.x360 && o.systems.x360.emulator; if (x(next) !== x(prev)) next = fixXenia(next); /* (the folder walk only when that path changed) */ cfg = persistCfg(config.normalize(next)); i18n.setLanguage(cfg.ui.language); i18nMain.setActive(cfg.ui.language !== 'en'); presence.configure({ enabled: cfg.ui.discordPresence, appId: cfg.ui.discordAppId, logger: log }); applyArtLibrary(); applyScale(); setTimeout(watchRoms, 0); if (cfg.ui.wiimote === false) wiimote.stop(); else if (wmReady) wmStart(); /* (Settings → Controller → Wii remote, at once) */
   // Home menu switched on/off: start or stop the shelf's Guide watcher now (not after the next game)
   if (!launcher.isRunning() && hadMenu !== (cfg.ui.homeMenu !== false)) { if (cfg.ui.homeMenu === false) padwatch.stop(); else watchShelf(); }
   ra.setCredentials(cfg.ra && cfg.ra.enabled !== false ? cfg.ra.user : '', cfg.ra && cfg.ra.key);
@@ -2559,7 +2588,7 @@ handle('reading:import', async ({ root }) => {
   } finally { readingCopy = null; }
 });
 handle('reading:importStop', () => { if (readingCopy) readingCopy.stop = true; return true; });
-handle('library:open', ({ kind }) => { const d = library.folder(kind); fs.mkdirSync(d, { recursive: true }); return shell.openPath(d); });
+handle('library:open', ({ kind }) => { const d = library.folder(kind); fs.mkdirSync(d, { recursive: true }); return openPathBounded(d); });
 handle('themes:list', () => {
   const ids = [...CONSOLES.map(c => c.id), 'pc', 'media'];
   const raw = themes.list(ids);
@@ -2640,11 +2669,11 @@ handle('customThemes:export', ({ id }) => { let desk; try { desk = app.getPath('
 handle('customThemes:import', ({ file }) => customThemes.importZip(file));
 // Make a theme's live preview of a picture or video just chosen (not saved yet): that one file let through bsfile
 handle('customThemes:previewUrl', ({ file }) => { const k = path.resolve(String(file || '')).toLowerCase(); if (!/\.(jpe?g|png|webp|svg|mp4|webm)$/i.test(k) || !pickedFiles.has(k) || !fs.existsSync(file)) return null; previewOk.add(k); return fileUrl(file); }); // (only a file just chosen in (T)rustyShelf's own picker)
-handle('customThemes:open', () => { customThemes.ensureExamples(); fs.mkdirSync(customThemes.root(), { recursive: true }); return shell.openPath(customThemes.root()); });
-handle('themes:open', ({ systemId }) => { fs.mkdirSync(themes.dir(systemId), { recursive: true }); return shell.openPath(themes.dir(systemId)); });
+handle('customThemes:open', () => { customThemes.ensureExamples(); fs.mkdirSync(customThemes.root(), { recursive: true }); return openPathBounded(customThemes.root()); });
+handle('themes:open', ({ systemId }) => { fs.mkdirSync(themes.dir(systemId), { recursive: true }); return openPathBounded(themes.dir(systemId)); });
 handle('dolphin:ipl', ({ systemId }) => dolphin.findIpl(emuPath((cfg.systems[systemId || 'gc'] || {}).emulator)));
 // (beta.10) Linux: Dolphin's folders there aren't the Windows ones these look in, so no stray ~/AppData folder is made
-handle('dolphin:iplFolder', async ({ systemId, region }) => { if (linux.isLinux) throw new Error('Not available on Linux yet.'); const d = dolphin.ensureIplFolder(emuPath((cfg.systems[systemId || 'gc'] || {}).emulator), region); await shell.openPath(d); return d; });
+handle('dolphin:iplFolder', async ({ systemId, region }) => { if (linux.isLinux) throw new Error('Not available on Linux yet.'); const d = dolphin.ensureIplFolder(emuPath((cfg.systems[systemId || 'gc'] || {}).emulator), region); await openPathBounded(d); return d; });
 let coversBusy = false, autoJob = null;
 // the screen's list of console ids: a real array of strings (a plain string would match by substring: "gcwii".includes("gc"))
 const idList = v => (Array.isArray(v) ? v : []).filter(x => typeof x === 'string');
@@ -2947,11 +2976,11 @@ handle('autostart:set', async ({ enabled }) => {
   log('Autostart shortcut created', lnk);
   return { enabled: true, how: 'shortcut' };
 });
-handle('app:openFolder', () => shell.openPath(paths.appRoot()));
+handle('app:openFolder', () => openPathBounded(paths.appRoot()));
 const songs = require('./main/songs');
 handle('songs:list', () => songs.list());
 handle('songs:read', ({ file }) => new Uint8Array(songs.read(file)));
-handle('songs:open', () => { fs.mkdirSync(songs.folder(), { recursive: true }); return shell.openPath(songs.folder()); });
+handle('songs:open', () => { fs.mkdirSync(songs.folder(), { recursive: true }); return openPathBounded(songs.folder()); });
 // (beta.14) Settings > Sound: sound packs, Kenney's free packs, real instruments and Your music (main/soundpacks.js)
 const soundpacks = require('./main/soundpacks');
 soundpacks.init(log);
@@ -2971,7 +3000,7 @@ handle('sounds:export', async ({ id }) => {
   const p = soundpacks.list().find(x => x.id === id); if (!p) throw new Error('That pack is gone.');
   const r = await dialog.showSaveDialog(alive() ? win : undefined, { title: 'Share a sound pack', defaultPath: path.join(app.getPath('documents'), p.name.replace(/[<>:"/\\|?*]/g, '_') + '.zip'), filters: [{ name: 'ZIP', extensions: ['zip'] }] });
   if (!r || r.canceled || !r.filePath) return null; soundpacks.exportZip(id, r.filePath); shell.showItemInFolder(r.filePath); return r.filePath; });
-handle('sounds:openFolder', ({ id }) => { const d = id && /^[a-z0-9-]{1,48}$/.test(id) ? path.join(soundpacks.packsDir(), id) : soundpacks.packsDir(); fs.mkdirSync(d, { recursive: true }); return shell.openPath(d); });
+handle('sounds:openFolder', ({ id }) => { const d = id && /^[a-z0-9-]{1,48}$/.test(id) ? path.join(soundpacks.packsDir(), id) : soundpacks.packsDir(); fs.mkdirSync(d, { recursive: true }); return openPathBounded(d); });
 handle('sounds:kenney', ({ id }) => soundpacks.kenneyStart(String(id || ''), (err, p) => sndSend('sounds:kenney', err ? { id, error: err.message === 'timeout' ? 'No download arrived. Press Download to try again.' : err.message } : { id, done: true, pack: p })));
 handle('sounds:kenneyStop', () => { soundpacks.kenneyStop(); return true; });
 handle('sounds:inst', () => soundpacks.instStatus());
@@ -2980,7 +3009,7 @@ handle('sounds:instRemove', () => soundpacks.instRemove());
 handle('sounds:instRead', ({ inst, midi }) => new Uint8Array(soundpacks.instRead(String(inst || ''), midi)));
 handle('music:list', () => soundpacks.musicList());
 handle('music:read', ({ file }) => new Uint8Array(soundpacks.musicRead(file)));
-handle('music:open', () => { fs.mkdirSync(soundpacks.musicDir(), { recursive: true }); return shell.openPath(soundpacks.musicDir()); });
+handle('music:open', () => { fs.mkdirSync(soundpacks.musicDir(), { recursive: true }); return openPathBounded(soundpacks.musicDir()); });
 // Add songs…: kind 'music' (Your music) or 'midi' (the Songs folder the Instrument plays); copies the picked files in
 handle('music:add', async ({ kind }) => {
   const midi = kind === 'midi', r = await openDialog(alive() ? win : undefined, { title: midi ? 'Choose MIDI files' : 'Choose songs', properties: ['openFile', 'multiSelections'], filters: [midi ? { name: 'MIDI', extensions: ['mid', 'midi'] } : { name: 'Music', extensions: ['mp3', 'ogg', 'flac', 'wav', 'mid', 'midi'] }] });
@@ -3268,7 +3297,7 @@ handle('bios:open', async ({ systemId }) => {
   if (!emu) throw new Error('Choose this console\'s emulator first.');
   const exe = emuPath(emu), k = emusetup.kindOf(exe), d = (k && emusetup.biosDirOf(k, exe)) || emusetup.sharedBiosDir();
   try { fs.mkdirSync(d, { recursive: true }); } catch {}
-  const e = await shell.openPath(d); if (e) throw new Error(e); return d;
+  const e = await openPathBounded(d); if (e) throw new Error(e); return d;
 });
 handle('emusetup:plan', async ({ systemId }) => {
   if (!setupOn()) return { ok: false, why: 'Windows only for now', changes: [] };
@@ -3846,7 +3875,7 @@ function startUp() {
   config.init(app.getPath('userData'), log);
   arcadenames.init(app.getPath('userData'), log); // (beta.7) arcade game names, main/arcadenames.js
   emusetup.init({ log, dataDir: app.getPath('userData'), appRoot: paths.appRoot() }); racores.init({ log }); previews.init({ log, dataDir: app.getPath('userData'), appRoot: paths.appRoot() }); ytclips.init({ log, dataDir: app.getPath('userData') }); addgames.init({ log });
-  cfg = unsealed(config.load()); i18nMain.setActive(cfg.ui.language === 'pt'); presence.configure({ enabled: cfg.ui.discordPresence, appId: cfg.ui.discordAppId, logger: log }); { const fx = fixXenia(cfg); if (fx !== cfg) { cfg = fx; try { persistCfg(cfg); } catch {} } } applyArtLibrary();
+  cfg = unsealed(config.load()); i18n.init(cfg.ui.language); i18nMain.setActive(cfg.ui.language !== 'en'); presence.configure({ enabled: cfg.ui.discordPresence, appId: cfg.ui.discordAppId, logger: log }); { const fx = fixXenia(cfg); if (fx !== cfg) { cfg = fx; try { persistCfg(cfg); } catch {} } } applyArtLibrary();
   // (beta.12) a Steam Deck's 7" 1280x800 screen: TV-sized labels came out ~1.4 mm, and the automatic scale (by height, 800)
   // stays at 1. Once (deckScaled), Interface size starts at 115%; a size chosen in Settings later is never changed again
   if (linux.isLinux && steamdeck.info().deck && !cfg.ui.deckScaled) { cfg = { ...cfg, ui: { ...cfg.ui, uiScale: Math.max(1.15, +cfg.ui.uiScale || 1), deckScaled: true } }; try { persistCfg(cfg); log('Steam Deck: Interface size starts at', cfg.ui.uiScale); } catch {} }

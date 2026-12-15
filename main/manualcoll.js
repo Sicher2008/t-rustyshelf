@@ -11,6 +11,7 @@ const { scanSystemAsync } = require('./scanner');
 const { artBase, manualDirFor: artDirFor } = require('./paths'); // manuals: their own folder in an art library
 const M = require('./manuals');
 const spreads = require('./spreads');
+const i18n = require('../shared/i18n'); // ((T)rustyShelf) main-process text through the gettext catalog
 
 // names: how a collection's files are named. Left out: "Title (Region).pdf" (No-Intro style). 'squash': one word with the
 // region at the end ("ProfessorLaytonAndTheUnwoundFutureusa.pdf"). 'loose': Nintendo's own short names
@@ -310,7 +311,7 @@ async function one(def, cfg, g, hit, m, key, opts, changes) {
     const prevW = ours ? (seen.oldW || 0) : old.width;
     m[key] = { v: VERSION, at: Date.now(), src, altTried, render: src.startsWith('gdb/') ? GDB_RENDER : undefined, w: neu.width, oldW: (ours ? seen.oldW : old.count) ? prevW : 0, pages: pages.length, title: g.title, system: def.name };
     if (!ours || src.startsWith('gdb/')) changes.push({ title: g.title, upgraded: !!old.count });
-    log('Manual collections:', path.basename(g.file), src.startsWith('gdb/') ? `swapped a small scan for a sharper one (${old.width}px -> ${neu.width}px)` : ours ? `re-downloaded at full resolution (${old.width}px -> ${neu.width}px)` : !old.count ? 'added' : incomplete ? `replaced an incomplete manual (${old.count} pages${old.junk ? ', ' + old.junk + ' blank' : ''})` : neu.width >= old.width ? `upgraded (${old.width}px -> ${neu.width}px)` : `swapped for the English edition (${old.width}px -> ${neu.width}px)`,
+    log('Manual collections:', path.basename(g.file), src.startsWith('gdb/') ? `swapped a small scan for a sharper one (${old.width}px -> ${neu.width}px)` : ours ? `re-downloaded at full resolution (${old.width}px -> ${neu.width}px)` : !old.count ? 'added' : incomplete ? i18n.t('replaced an incomplete manual ({pages} pages{blank})', { pages: old.count, blank: old.junk ? i18n.t(', {n} blank', { n: old.junk }) : '' }) : neu.width >= old.width ? `upgraded (${old.width}px -> ${neu.width}px)` : `swapped for the English edition (${old.width}px -> ${neu.width}px)`,
       'from', from, '-', pages.length, 'pages', n !== pages.length ? `(${n} scans, spreads split)` : '');
     return true;
   } finally { try { fs.rmSync(stage, { recursive: true, force: true }); } catch {} }

@@ -19,7 +19,7 @@
   const B = () => (window.Shelf && Shelf._find) || null;
   const ANDROID = () => !!(window.bsPlatform && bsPlatform.os === 'android');
   const LINUX = () => !!((window.bsPlatform && bsPlatform.os === 'linux') || (window.trustyshelf && trustyshelf.platform && trustyshelf.platform.os === 'linux'));
-  const S = { open: false, pad: false, zone: 'keys', kr: 0, kc: 0, sel: 0, q: '', list: null, res: [], total: 0, rows: new Map(), prev: null, rep: {}, eat: '', ptrAt: -1e9, gen: 0,
+  const S = { open: false, pad: false, zone: 'keys', kr: 0, kc: 0, sel: 0, q: '', list: null, res: [], total: 0, rows: new Map(), prev: null, rep: {}, eat: '', ptrAt: -1e9, gen: 0, layout: '',
     folT: 0, here: null, from: null, moved: false, eatClick: -1e9 };
   const E = {};
   let el = null;
@@ -30,10 +30,21 @@
   const I_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-6-6z"/><path d="M12 10l4 4M16 10l-4 4"/></svg>';
 
   // ---------- the letter grid (a controller's keyboard): 8 across, the last row ends in Space (two wide), Delete, Clear ----------
-  const GRID = ['ABCDEFGH', 'IJKLMNOP', 'QRSTUVWX', 'YZ012345'].map(r => [...r]);
-  const LAST = ['6', '7', '8', '9', 'space', 'space', 'back', 'clear'];
-  const keyAt = (r, c) => (r < GRID.length ? GRID[r][c] : LAST[c]);
-  const ROWS = GRID.length + 1, COLS = 8;
+  // The keys come from renderer/keyboards.js (BSKeyboards): each layout has its own 8-column grid. A language with
+  // more than one layout (ru, pt: its own plus English) gets a layout key that switches to the next one.
+  const COLS = 8;
+  const keyboardData = () => (typeof window !== 'undefined' && window.BSKeyboards) || null;
+  const uiLang = () => { try { const i = window.__bsI18n, l = i && (i.language || (typeof i.getLanguage === 'function' ? i.getLanguage() : '')); return l || window.bsLocale || 'en'; } catch { return 'en'; } };
+  const layouts = () => { const K = keyboardData(); return K && typeof K.layoutsFor === 'function' ? K.layoutsFor(uiLang()) : []; };
+  const layoutOf = id => { const L = layouts(); return L.find(x => x.id === id) || L[0] || null; };
+  let GROWS = [];
+  const keyAt = (r, c) => (GROWS[r] && c >= 0 && c < GROWS[r].length ? GROWS[r][c] : '');
+  function gridRows() {
+    const L = layoutOf(S.layout), rows = L && L.grid && Array.isArray(L.grid.rows) ? L.grid.rows.map(row => row.slice()) : [];
+    if (!rows.length) return rows;
+    if (layouts().length > 1) { const last = rows[rows.length - 1]; if (last.length < COLS) last.push('layout'); else rows.push(['layout']); }
+    return rows;
+  }
 
   function build() {
     if (el) return el;
@@ -48,10 +59,7 @@
     E.in.setAttribute('autocapitalize', 'off'); E.in.setAttribute('autocorrect', 'off'); E.in.setAttribute('enterkeyhint', 'search'); E.in.setAttribute('aria-label', 'Game title');
     E.clr = $('button', 'fg-clr', E.field); E.clr.type = 'button'; E.clr.setAttribute('aria-label', 'Clear'); E.clr.innerHTML = I_X; E.clr.hidden = true;
     E.keys = $('div', 'fg-keys', side); E.keys.setAttribute('aria-hidden', 'true'); E.key = {};
-    const key = (k, r, c) => { const b = $('button', 'fg-key', E.keys); b.type = 'button'; b.tabIndex = -1; b.dataset.k = k; b.dataset.r = r; b.dataset.c = c; E.key[k] = b; return b; };
-    GRID.forEach((row, r) => row.forEach((k, c) => { key(k, r, c).textContent = k; }));
-    LAST.forEach((k, c) => { if (E.key[k]) return; const b = key(k, GRID.length, c);
-      if (k === 'space') { b.classList.add('wide'); b.textContent = 'Space'; } else if (k === 'back') { b.innerHTML = I_BACK; b.title = 'Delete'; } else if (k === 'clear') { b.classList.add('word'); b.textContent = 'Clear'; } else b.textContent = k; });
+    renderKeys();
     const res = $('div', 'fg-res', main);
     E.cap = $('div', 'fg-cap', res); E.list = $('div', 'fg-list', res); E.empty = $('div', 'fg-empty', res);
     E.hints = $('div', 'fg-hints', box);
@@ -70,6 +78,25 @@
     // the field in use (a tap, a click): the keyboard's layout, the letter grid steps aside
     E.in.addEventListener('focus', () => { if (S.open && S.pad) setPad(false); });
     document.body.appendChild(el); return el;
+  }
+
+  // (re)draw the letter grid for the current layout; also called when the layout key changes it
+  function renderKeys() {
+    if (!E.keys) return;
+    GROWS = gridRows(); E.keys.replaceChildren(); E.key = {};
+    GROWS.forEach((row, r) => row.forEach((k, c) => {
+      if (E.key[k]) return;
+      const b = $('button', 'fg-key', E.keys); b.type = 'button'; b.tabIndex = -1; b.dataset.k = k; b.dataset.r = r; b.dataset.c = c; E.key[k] = b;
+      if (k === 'space') { b.classList.add('wide'); b.textContent = 'Space'; }
+      else if (k === 'back') { b.innerHTML = I_BACK; b.title = 'Delete'; }
+      else if (k === 'clear') { b.classList.add('word'); b.textContent = 'Clear'; }
+      else if (k === 'layout') { b.classList.add('word'); const L = layoutOf(S.layout); b.textContent = (L && (L.short || L.label)) || 'Layout'; b.title = 'Keyboard layout'; }
+      else b.textContent = k;
+    }));
+    // a cell the new layout doesn't have: clamp the cursor to the nearest one it does have
+    if (S.kr >= GROWS.length) S.kr = Math.max(0, GROWS.length - 1);
+    if (S.kr < 0) S.kr = 0;
+    if (S.kc >= (GROWS[S.kr] || []).length) S.kc = Math.max(0, (GROWS[S.kr] || []).length - 1);
   }
 
   // ---------- matching ----------
@@ -98,7 +125,7 @@
       let L = []; try { L = B().games() || []; } catch {}
       for (const g of L) { g.n = norm(g.title); g.c = g.n.replace(/ /g, ''); }
       const on = L.filter(g => !g.hidden).length, hid = L.length - on;
-      S.list = L; E.count.textContent = L.length ? on + (on === 1 ? ' game' : ' games') + ' on your shelves' + (hid ? ` · ${hid} hidden` : '') : '';
+      S.list = L; E.count.textContent = L.length ? __bsI18n.tn("{n} game on your shelves", "{n} games on your shelves", on, { n: on }) + (hid ? __bsI18n.t(" · {n} hidden", { n: hid }) : '') : '';
       update();
     };
     run(0);
@@ -112,7 +139,7 @@
       // (decoded off the main thread, and only once the row is near the part of the list in view)
       const im = new Image(); im.decoding = 'async'; im.loading = 'lazy'; im.alt = ''; im.draggable = false;
       im.onload = () => { th.classList.add('has'); }; im.onerror = () => { im.remove(); }; im.src = u; th.append(im); }
-    $('span', 'fg-t', b).textContent = g.title; $('span', 'fg-s', b).textContent = g.hidden ? g.sys + ' · Hidden: choose to unhide' : g.sys;
+    const tt = $('span', 'fg-t', b); tt.setAttribute('data-no-tr', ''); tt.textContent = g.title; $('span', 'fg-s', b).textContent = g.hidden ? g.sys + __bsI18n.t(' · Hidden: choose to unhide') : g.sys;
     if (g.hidden) b.classList.add('hid'); // (beta.14) a hidden game: dimmed, and choosing it brings it back to its shelf
     return b;
   }
@@ -121,8 +148,8 @@
     S.res.forEach((g, i) => { let r = S.rows.get(g.id); if (!r) { r = row(g); S.rows.set(g.id, r); } r.dataset.i = i; out.push(r); });
     E.list.replaceChildren(...out); E.list.scrollTop = 0; E.list.scrollLeft = 0;
     const typed = !!norm(S.q), n = S.res.length;
-    E.cap.textContent = !S.list ? '' : !typed ? (n ? 'Recently played' : '') : !n ? '' : S.total > n ? `The first ${n} of ${S.total} matches` : n === 1 ? '1 game' : n + ' games';
-    E.empty.textContent = !S.list ? '' : n ? '' : typed ? `Nothing called “${S.q.trim()}” on your shelves.` : S.list.length ? 'Type a few letters of a title. Every shelf is searched.' : 'There are no games on your shelves yet.';
+    E.cap.textContent = !S.list ? '' : !typed ? (n ? __bsI18n.t('Recently played') : '') : !n ? '' : S.total > n ? __bsI18n.t('The first {n} of {total} matches', { n: n, total: S.total }) : __bsI18n.tn('{n} game', '{n} games', n, { n: n });
+    E.empty.textContent = !S.list ? '' : n ? '' : typed ? __bsI18n.t('Nothing called “{q}” on your shelves.', { q: S.q.trim() }) : S.list.length ? __bsI18n.t('Type a few letters of a title. Every shelf is searched.') : __bsI18n.t('There are no games on your shelves yet.');
     E.empty.hidden = !!n || !S.list; E.clr.hidden = !S.q;
     paintSel();
   }
@@ -148,19 +175,40 @@
   function setZone(z) { if (z === 'list' && !S.res.length) return; if (S.zone === z) return; S.zone = z; paintKeys(); paintSel(true); hints(); snd('tick', { dir: z === 'list' ? 1 : -1 }); }
   function move(dx, dy) {
     if (S.zone === 'list') { if (dy) listMove(dy); else if (dx < 0) setZone('keys'); return; }
-    const r = S.kr + dy; let c = S.kc + dx;
-    if (r < 0 || r >= ROWS) return;
-    if (dx && r === ROWS - 1 && c >= 0 && c < COLS && keyAt(r, c) === keyAt(r, S.kc)) c += dx; // (Space is two wide: one press leaves it)
-    if (c >= COLS) { setZone('list'); return; }
-    if (c < 0) return;
+    const r = S.kr + dy;
+    if (r < 0 || r >= GROWS.length) return;
+    const row = GROWS[r]; let c;
+    if (dx) {
+      c = S.kc + dx;
+      if (c < 0 || c >= row.length) { if (c >= row.length) setZone('list'); return; }
+      const from = row[S.kc];
+      while (c >= 0 && c < row.length && row[c] === from) c += dx; // (a wide key is left in one press)
+      if (c < 0) return;
+      if (c >= row.length) { setZone('list'); return; }
+    } else {
+      c = Math.min(S.kc, row.length - 1);
+      if (c < 0) return;
+    }
     S.kr = r; S.kc = c; paintKeys(); snd('tick', { dir: dx + dy > 0 ? 1 : -1 });
   }
   function type(k) {
+    if (k === 'layout') { switchLayout(); return; }
     let q = S.q;
     if (k === 'back') q = q.slice(0, -1); else if (k === 'clear') q = '';
     else if (k === 'space') { if (q && !q.endsWith(' ')) q += ' '; }
     else q += !q || q.endsWith(' ') ? k : k.toLowerCase();
     if (q === S.q) return; setQ(q); snd('tick', { dir: k === 'back' || k === 'clear' ? -1 : 1 });
+  }
+  // the layout key: next layout available for the interface language (own -> English -> own), cursor stays on it
+  function switchLayout() {
+    const L = layouts(); if (L.length < 2) return;
+    const K = keyboardData();
+    const next = K && typeof K.next === 'function' ? K.next(uiLang(), S.layout) : L[(L.findIndex(x => x.id === S.layout) + 1) % L.length] || L[0];
+    if (!next || next.id === S.layout) return;
+    S.layout = next.id; renderKeys();
+    let found = false;
+    for (let r = 0; r < GROWS.length && !found; r++) for (let c = 0; c < GROWS[r].length; c++) if (GROWS[r][c] === 'layout') { S.kr = r; S.kc = c; found = true; break; }
+    paintKeys(); paintSel(); hints(); snd('tick', { dir: 1 });
   }
   function act() { if (S.zone === 'list') choose(S.sel); else type(keyAt(S.kr, S.kc)); }
   function setPad(on, zone) {
@@ -213,12 +261,12 @@
     const pad = !bottomKb && (how === 'pad' || deckTouch || (how !== 'kbd' && !ptr && !!b.pad()));
     Shelf.setMode('find');
     clearTimeout(S.folT);
-    Object.assign(S, { open: true, pad, zone: 'keys', kr: 0, kc: 0, sel: 0, q: '', list: null, res: [], total: 0, prev: null, rep: {}, gen: S.gen + 1, folT: 0, here: null, from: null, moved: false, padSeen: false });
+    Object.assign(S, { open: true, pad, zone: 'keys', kr: 0, kc: 0, sel: 0, q: '', list: null, res: [], total: 0, prev: null, rep: {}, gen: S.gen + 1, folT: 0, here: null, from: null, moved: false, padSeen: false, layout: (layouts()[0] && layouts()[0].id) || '' });
     S.rows.clear(); E.in.value = ''; E.count.textContent = '';
     el.classList.toggle('pad', pad); el.classList.toggle('bottomkb', bottomKb); el.classList.add('on'); el.setAttribute('aria-hidden', 'false');
     if (bottomKb) document.body.classList.add('find-slim'); // (the shelf's own hint bar steps aside under the slim bar: its keys go to Find meanwhile)
     E.in.placeholder = bottomKb ? 'Type on the bottom screen' : 'Type a title';
-    render(); paintKeys(); hints();
+    renderKeys(); render(); paintKeys(); hints();
     if (!pad && !bottomKb) focusIn();
     snd('panel'); load(S.gen);
     return true;
@@ -330,5 +378,6 @@
     return true;
   }
   window.BS_FIND = { isOpen: () => S.open, open, close: () => close(), pad, remote, top: n => S.res.slice(0, n).map((g, i) => ({ i, title: g.title, sys: g.sys })),
-    _st: () => ({ open: S.open, pad: S.pad, zone: S.zone, q: S.q, sel: S.sel, key: keyAt(S.kr, S.kc), total: S.total, loaded: !!S.list, res: S.res.map(g => g.title + ' · ' + g.sys) }) };
+    layouts: () => layouts().map(L => L.id), layout: () => S.layout,
+    _st: () => ({ open: S.open, pad: S.pad, zone: S.zone, q: S.q, sel: S.sel, kr: S.kr, kc: S.kc, cols: COLS, rows: GROWS.length, key: keyAt(S.kr, S.kc), layouts: layouts().map(L => L.id), layout: S.layout, total: S.total, loaded: !!S.list, res: S.res.map(g => g.title + ' · ' + g.sys) }) };
 })();
