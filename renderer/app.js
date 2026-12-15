@@ -2897,7 +2897,7 @@ function renderCustomize(){
         else if(act==="media"){const f=await api.pick({kind:"file",title:`Choose a ${name} ${id==="sw"||id==="sw2"?"cartridge":"disc"} model (.glb)`,filters:[{name:"3D models",extensions:["glb","gltf"]}]});if(f){await api.setTheme(id,"media",f);toast(`Model set for ${name}. Inspect a game to see it.`);reloadThemes()}}
         else if(act==="rmlogo"||act==="rmboot"||act==="rmconsole"||act==="rmmodel"||act==="rmmedia"||act==="rmcontroller"){await api.removeTheme(id,act.slice(2));if(act==="rmcontroller"&&themes[id]&&themes[id].modelOpts&&themes[id].modelOpts.controller==="file")await api.saveConsoleFit(id,{controller:null}).catch(()=>{});reloadThemes()}
         else if(act==="preview"){closeCustomize();runBoot({id,name},null)}
-        else if(act==="folder")api.openThemeFolder(id);
+        else if(act==="folder")Promise.resolve(api.openThemeFolder(id)).catch(e=>toast(e.message||String(e)));
         else if(act==="bootauto"){const c=cfgInfo&&cfgInfo.config;if(!c||!c.systems||!c.systems[id]){play_("error");toast(`Set up ${name} in Settings first`);return} /* (beta.10) a console not set up yet has no systems entry (no TypeError) */c.systems[id].bootOnLaunch=!(c.systems[id].bootOnLaunch!==false);await api.saveConfig(c);const sh=shelves.find(x=>x.id===id);if(sh)sh.bootOnLaunch=c.systems[id].bootOnLaunch;play_("tick",{dir:1});renderCustomize();const f=$("setRows").querySelector('[data-a="bootauto"]');if(f)padSet($("customize"),f)}
       }catch(err){toast(err.message)}});
     box.appendChild(row);

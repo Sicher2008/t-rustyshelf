@@ -98,6 +98,10 @@ msgstr ""
 msgid "No description yet. Download box art and info in Settings to fill this page."
 msgstr ""
 
+#: main.js:1111
+msgid "No file manager is installed on this server. Folder: {path}"
+msgstr ""
+
 #: renderer/app.js:3050
 msgid "Not played yet"
 msgstr ""
@@ -130,11 +134,11 @@ msgstr ""
 msgid "Recently played"
 msgstr ""
 
-#: renderer/settings.js:3340
+#: renderer/settings.js:3341
 msgid "Search"
 msgstr ""
 
-#: renderer/settings.js:1384
+#: renderer/settings.js:1385
 msgid "Show removed emulators ({n})"
 msgstr ""
 
@@ -254,7 +258,7 @@ msgstr ""
 msgid "{name}, the shelf's"
 msgstr ""
 
-#: renderer/settings.js:1801
+#: renderer/settings.js:1802
 msgid "{n} change"
 msgid_plural "{n} changes"
 msgstr[0] ""
@@ -264,11 +268,11 @@ msgid "{n} day ago"
 msgid_plural "{n} days ago"
 msgstr[0] ""
 
-#: renderer/settings.js:1308
+#: renderer/settings.js:1309
 msgid "{n} found · Proton runs through umu-run"
 msgstr ""
 
-#: renderer/settings.js:1308
+#: renderer/settings.js:1309
 msgid "{n} found · umu-run not found: Proton runs on its own"
 msgstr ""
 
@@ -300,7 +304,7 @@ msgid "{n} player"
 msgid_plural "{n} players"
 msgstr[0] ""
 
-#: renderer/settings.js:1153
+#: renderer/settings.js:1154
 msgid "{n} setting found"
 msgid_plural "{n} settings found"
 msgstr[0] ""
@@ -309,11 +313,11 @@ msgstr[0] ""
 msgid "{time} played"
 msgstr ""
 
-#: renderer/settings.js:1153
+#: renderer/settings.js:1154
 msgid "{word} opens one on its own page."
 msgstr ""
 
-#: renderer/app.js:5414 renderer/settings.js:2105
+#: renderer/app.js:5414 renderer/settings.js:2106
 msgctxt "case-part"
 msgid "Back"
 msgstr ""
@@ -323,7 +327,7 @@ msgctxt "inspect-state"
 msgid "Open"
 msgstr ""
 
-#: renderer/settings.js:3167 renderer/settings.js:3205 renderer/settings.js:3441 renderer/settings.js:3444 renderer/settings.js:3445 renderer/settings.js:3450
+#: renderer/settings.js:3168 renderer/settings.js:3206 renderer/settings.js:3442 renderer/settings.js:3445 renderer/settings.js:3446 renderer/settings.js:3451
 msgctxt "nav"
 msgid "Back"
 msgstr ""

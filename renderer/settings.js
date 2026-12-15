@@ -12,6 +12,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const eq=(a,b)=>a===b||(a!=null&&b!=null&&String(a)===String(b))||(typeof a==="number"&&typeof b==="number"&&Math.abs(a-b)<1e-6);
 const shelf=(name,...a)=>{const S=window.Shelf;if(!S||typeof S[name]!=="function")return undefined;try{return S[name](...a)}catch(e){console.warn("settings: Shelf."+name,e)}};
 const applyUi=o=>shelf("applyUi",o);
+const openFolderUi=fn=>{try{Promise.resolve(fn()).catch(e=>toast(errMsg(e)))}catch(e){toast(errMsg(e))}};
 const errMsg=e=>String(e&&e.message||e||"").replace(/^Error invoking remote method '[^']+': (Error: )?/,"");
 
 const IC={
@@ -309,7 +310,7 @@ function build(){
       T("Room tone in the museum","ui.museumRoom",true,"A quiet room sound while you walk the museum."),
       H("Songs",{when:melody}),
       T("Include the built-in songs","ui.builtInSongs",true,"With Melody, (T)rustyShelf's own songs play along with any MIDI files in your Songs folder.",{when:melody,live:v=>{if(window.Sound&&Sound.set)Sound.set({builtInSongs:v})}}),
-      A("Songs folder","Open","Drop .mid files here (piano versions of game themes work great), then press Reload.",()=>api.openSongsFolder&&api.openSongsFolder(),{when:melody,keys:"midi"}),
+      A("Songs folder","Open","Drop .mid files here (piano versions of game themes work great), then press Reload.",()=>openFolderUi(()=>api.openSongsFolder&&api.openSongsFolder()),{when:melody,keys:"midi"}),
       A("Reload songs","Reload","Reads your Songs folder again.",async()=>{const r=await shelf("reloadSongs");if(r)toast(`${r.songs} song${r.songs===1?"":"s"} loaded`+(r.skipped&&r.skipped.length?` · ${r.skipped.length} couldn't be read`:""))},{when:melody}),
     ]),
   ]},
@@ -451,8 +452,8 @@ function build(){
     A("Find on the Internet Archive","Browse","Search and download classic magazines and strategy guides. Only scans anyone may download are shown.",()=>legacy("reading"),{keys:"nintendo power game informer magazines guides archive.org download"}),
     H("Folders"),
     F("Magazines & guides folder","ui.readingLibrary","folder","Magazines\\ and Guides\\ are kept in this folder. Changing it doesn't move anything already downloaded: copy the two folders across yourself.",{ph:"Beside (T)rustyShelf",d:"",want:"dir",pickTitle:"Choose a folder for your magazines and guides",keys:"reading corner folder path location",sub:()=>({text:readFolder("Magazines").replace(/[\\/]Magazines$/,"")})}),
-    A("Magazines folder","Open","PDF, CBZ / CBR, or a folder of page images per issue. Sub-folders become series (Magazines\\Nintendo Power\\Issue 12.pdf).",()=>api.openLibraryFolder&&api.openLibraryFolder("magazine"),{keys:"reading corner",sub:()=>({text:readFolder("Magazines")})}),
-    A("Guides folder","Open","Strategy guides for the reading corner, in the same formats.",()=>api.openLibraryFolder&&api.openLibraryFolder("guide"),{keys:"reading corner strategy",sub:()=>({text:readFolder("Guides")})}),
+    A("Magazines folder","Open","PDF, CBZ / CBR, or a folder of page images per issue. Sub-folders become series (Magazines\\Nintendo Power\\Issue 12.pdf).",()=>openFolderUi(()=>api.openLibraryFolder&&api.openLibraryFolder("magazine")),{keys:"reading corner",sub:()=>({text:readFolder("Magazines")})}),
+    A("Guides folder","Open","Strategy guides for the reading corner, in the same formats.",()=>openFolderUi(()=>api.openLibraryFolder&&api.openLibraryFolder("guide")),{keys:"reading corner strategy",sub:()=>({text:readFolder("Guides")})}),
     {t:"dyn",fn:readingOldRows}, // last: rows that turn up later must not move the ones a deep link counted
   ]},
   {g:"Library",id:"acct",name:"Accounts & services",ic:"acct",dot:acctDot,lead:"Sign-ins and keys that add extra art and features. Keys are stored encrypted on this PC.",rows:[
@@ -506,7 +507,7 @@ function build(){
     H("More"),
     M("Advanced","sys-more","Run setup again, the app folder, clearing the play history and restoring emulator settings.","Setup, folders and resets you rarely need.",[
       A("Run setup again","Start","Walks through the first-time setup.",()=>legacy("welcome",{wizard:true}),{keys:"wizard first"}),
-      A("App folder","Open","Settings, covers and the log that records launches, downloads and errors.",()=>api.openAppFolder&&api.openAppFolder(),{keys:"logs data"}),
+      A("App folder","Open","Settings, covers and the log that records launches, downloads and errors.",()=>openFolderUi(()=>api.openAppFolder&&api.openAppFolder()),{keys:"logs data"}),
       A("Clear play history",()=>asking("hist")?"Press again":"Clear","Forgets last played and play time for every game (Recently played and Most played start over).",()=>twice("hist",clearHistory,"Press again to clear the play history"),{when:()=>!!api.clearHistory,warnBtn:()=>asking("hist"),keys:"privacy history reset recently played"}),
       A("Restore emulator settings","Restore","Puts back Eden's, PCSX2's and RPCS3's own settings from before (T)rustyShelf first changed them.",async()=>{try{const r=await api.restoreEmuSettings();toast(r&&r.length?`Restored ${r.length} emulator settings file${r.length>1?"s":""}`:"Nothing to restore")}catch(e){toast(errMsg(e))}},{when:()=>!!api.restoreEmuSettings,keys:"backup eden pcsx2 rpcs3"}),
     ]),

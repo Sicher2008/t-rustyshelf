@@ -12036,3 +12036,6 @@ msgstr ""
 
 msgid "How this game's window is shown: its own way, borderless (no frame, over the whole screen) or windowed (the taskbar stays)"
 msgstr ""
+
+msgid "No file manager is installed on this server. Folder: {path}"
+msgstr ""

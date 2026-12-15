@@ -16,8 +16,8 @@ const RU_PLURAL_FORMS =
   'nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);';
 // Snapshot counts: 2567 legacy exact strings + 10 Task 4 strings + 15 fixed choice/status strings + 6 dynamic pieces +
 // 729 Settings exact entries (Task 5b) + 53 mixed-string fix entries (Task 5b fix round 1) + 4 hold-exit strings +
-// 6 new plural entries + follow-up exact/context entries = 3506 entries.
-const ENTRY_COUNT = 3506;
+// 6 new plural entries + follow-up exact/context entries = 3507 entries.
+const ENTRY_COUNT = 3507;
 const LEGACY_EXACT_COUNT = 2567;
 const PLURAL_COUNT = 9;
 const CONTEXT_COUNT = 3;

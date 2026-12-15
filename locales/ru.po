@@ -12035,3 +12035,6 @@ msgstr "Считает ли полка эту игру Epic установлен
 
 msgid "How this game's window is shown: its own way, borderless (no frame, over the whole screen) or windowed (the taskbar stays)"
 msgstr "Как показывается окно этой игры: как у неё принято, без рамки (на весь экран) или в окне (панель задач остаётся)."
+
+msgid "No file manager is installed on this server. Folder: {path}"
+msgstr "На сервере не установлен файловый менеджер. Папка: {path}"

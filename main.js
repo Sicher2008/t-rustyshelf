@@ -1102,12 +1102,28 @@ function handle(name, fn) {
 // Electron's Linux shell.openPath can leave its promise pending (the xdg-open child never reports back). Bound the
 // wait so an IPC handler always replies instead of making ipcRenderer.invoke fail with "reply was never sent".
 function openPathBounded(p) {
+  p = String(p);
+  if (process.platform === 'linux') {
+    // xdg-open is the only folder opener here. Start it ourselves (with detached stdio) so a missing file manager
+    // (exit 3) or a missing xdg-open is reported instead of Electron's shell.openPath promise never settling.
+    return new Promise((resolve, reject) => {
+      let done = false;
+      const fail = () => { if (done) return; done = true; reject(new Error(i18n.t('No file manager is installed on this server. Folder: {path}', { path: p }))); };
+      let child;
+      try { child = spawn('xdg-open', [p], { detached: true, stdio: 'ignore' }); }
+      catch (e) { fail(); return; }
+      child.on('error', fail);
+      child.on('exit', code => { if (done) return; if (code === 0) { done = true; resolve(''); } else fail(); });
+      const timer = setTimeout(() => { if (!done) { done = true; resolve(''); } }, 1500);
+      if (timer.unref) timer.unref();
+      child.unref();
+    });
+  }
   return Promise.race([
-    Promise.resolve().then(() => shell.openPath(String(p))).catch(e => String((e && e.message) || e || '')),
-    new Promise(resolve => setTimeout(() => resolve(''), 1500))
+    Promise.resolve().then(() => shell.openPath(p)).catch(e => { throw new Error(String((e && e.message) || e || '')); }),
+    new Promise((_, reject) => { const t = setTimeout(() => reject(new Error('Opening the folder took too long. Folder: ' + p)), 3000); if (t.unref) t.unref(); })
   ]);
-}
-handle('clipboard:text', () => { const { clipboard } = require('electron'); return String(clipboard.readText() || '').split(/\r?\n/)[0].trim().slice(0, 512); });
+}handle('clipboard:text', () => { const { clipboard } = require('electron'); return String(clipboard.readText() || '').split(/\r?\n/)[0].trim().slice(0, 512); });
 
 // ((T)rustyShelf) the 3D PC model isn't in the public source (renderer/models/*.glb is left out): the page uses it only when a copy is here
 const builtinModels = (() => { try { return { pc: fs.existsSync(path.join(__dirname, 'renderer', 'models', 'pc.glb')) }; } catch { return {}; } })();

@@ -1022,7 +1022,7 @@ function readingSection(b){
   head(b,"Library","Magazines & guides","Your reading corner in the museum. Add your own files, or find scans on the Internet Archive.");
   const where=el("div",{class:"hint-text ia-where"});
   b.append(card("Your folders","PDF, CBZ / CBR, or a folder of page images per issue. Sub-folders become series (Magazines\\Nintendo Power\\Issue 12.pdf).",
-    el("div",{class:"row-btns"},el("button",{type:"button",class:"btn small",onclick:()=>api.openLibraryFolder&&api.openLibraryFolder("magazine")},"Open Magazines folder"),el("button",{type:"button",class:"btn small",onclick:()=>api.openLibraryFolder&&api.openLibraryFolder("guide")},"Open Guides folder")),where));
+    el("div",{class:"row-btns"},el("button",{type:"button",class:"btn small",onclick:()=>api.openLibraryFolder&&api.openLibraryFolder("magazine").catch(e=>Shelf.toast(e.message||String(e)))},"Open Magazines folder"),el("button",{type:"button",class:"btn small",onclick:()=>api.openLibraryFolder&&api.openLibraryFolder("guide").catch(e=>Shelf.toast(e.message||String(e)))},"Open Guides folder")),where));
   if(api.readingWhere)Promise.resolve(api.readingWhere()).then(w=>{if(w&&where.isConnected)where.textContent=`Magazines: ${w.magazines}  ·  Guides: ${w.guides}`}).catch(()=>{});
   iaBox=el("div",{class:"ia-box"});
   b.append(card("Find on the Internet Archive","Shows only scans the Internet Archive lets anyone download (borrow-only books are left out). They're still copyrighted works, so it's your call what to keep. Searching sends your words to archive.org.",iaBox));
