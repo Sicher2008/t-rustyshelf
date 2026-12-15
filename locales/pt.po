@@ -9232,3 +9232,48 @@ msgstr "Este jogo foi lançado sem manual impresso; os controles e o guia estão
 
 msgid "Read the booklet"
 msgstr "Ler o livreto"
+
+msgid "Couldn't take the screenshot"
+msgstr "Não foi possível tirar a captura de tela"
+
+msgid "Couldn't save the state"
+msgstr "Não foi possível salvar o estado"
+
+msgid "Couldn't load the state"
+msgstr "Não foi possível carregar o estado"
+
+msgid "(main)"
+msgstr "(principal)"
+
+msgid "· hardcore"
+msgstr "· no modo hardcore"
+
+msgid "Low"
+msgstr "Baixo"
+
+msgid "older Intel graphics"
+msgstr "gráficos Intel antigos"
+
+msgid "Intel graphics"
+msgstr "gráficos Intel"
+
+msgid "archive.org couldn't run that search. Try other words."
+msgstr "O archive.org não conseguiu fazer essa busca. Tente outras palavras."
+
+msgid "Type what to look for."
+msgstr "Digite o que procurar."
+
+msgid "timed out"
+msgstr "tempo esgotado"
+
+msgid "fetch failed"
+msgstr "falha na conexão"
+
+msgid "{name} found"
+msgstr "{name} encontrado"
+
+msgid "Games found · {name} not found yet"
+msgstr "Jogos encontrados · {name} ainda não encontrado"
+
+msgid "{name} not found"
+msgstr "{name} não encontrado"

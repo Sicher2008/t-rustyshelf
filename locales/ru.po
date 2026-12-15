@@ -9223,3 +9223,48 @@ msgstr "Назад"
 msgctxt "case-part"
 msgid "Back"
 msgstr "Задняя"
+
+msgid "Couldn't take the screenshot"
+msgstr "Не удалось сделать скриншот"
+
+msgid "Couldn't save the state"
+msgstr "Не удалось сохранить состояние"
+
+msgid "Couldn't load the state"
+msgstr "Не удалось загрузить состояние"
+
+msgid "(main)"
+msgstr "(основной)"
+
+msgid "· hardcore"
+msgstr "· в режиме хардкора"
+
+msgid "Low"
+msgstr "Низкий"
+
+msgid "older Intel graphics"
+msgstr "старая графика Intel"
+
+msgid "Intel graphics"
+msgstr "графика Intel"
+
+msgid "archive.org couldn't run that search. Try other words."
+msgstr "archive.org не смог выполнить этот поиск. Попробуйте другие слова."
+
+msgid "Type what to look for."
+msgstr "Введите, что искать."
+
+msgid "timed out"
+msgstr "время вышло"
+
+msgid "fetch failed"
+msgstr "не удалось подключиться"
+
+msgid "{name} found"
+msgstr "{name} найден"
+
+msgid "Games found · {name} not found yet"
+msgstr "Игры найдены · {name} ещё не найден"
+
+msgid "{name} not found"
+msgstr "{name} не найден"

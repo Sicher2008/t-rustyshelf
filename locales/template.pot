@@ -4,12 +4,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Project-Id-Version: TrustyShelf\n"
 
+#: renderer/setup.js:435
+msgid "Games found · {name} not found yet"
+msgstr ""
+
 #: renderer/app.js:1995
 msgid "No description yet. Download box art and info in Settings to fill this page."
 msgstr ""
 
 #: renderer/app.js:1999
 msgid "This game shipped without a printed manual; its controls and guide are inside the game."
+msgstr ""
+
+#: renderer/setup.js:435
+msgid "{name} found"
+msgstr ""
+
+#: renderer/setup.js:435
+msgid "{name} not found"
 msgstr ""
 
 #: renderer/settings.js:1153
