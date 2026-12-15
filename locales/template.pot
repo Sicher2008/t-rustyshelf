@@ -16,6 +16,10 @@ msgstr ""
 msgid "No description yet. Download box art and info in Settings to fill this page."
 msgstr ""
 
+#: renderer/settings.js:1384
+msgid "Show removed emulators ({n})"
+msgstr ""
+
 #: renderer/app.js:1999
 msgid "This game shipped without a printed manual; its controls and guide are inside the game."
 msgstr ""
@@ -30,6 +34,14 @@ msgstr ""
 
 #: renderer/setup.js:435
 msgid "{name} not found"
+msgstr ""
+
+#: renderer/settings.js:1308
+msgid "{n} found · Proton runs through umu-run"
+msgstr ""
+
+#: renderer/settings.js:1308
+msgid "{n} found · umu-run not found: Proton runs on its own"
 msgstr ""
 
 #: renderer/settings.js:1153

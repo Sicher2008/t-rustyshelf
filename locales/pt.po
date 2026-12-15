@@ -11482,3 +11482,162 @@ msgstr ""
 
 msgid "Desert Night"
 msgstr ""
+
+msgid "Needs attention"
+msgstr ""
+
+msgid "Console box art"
+msgstr ""
+
+msgid "Box color per console"
+msgstr ""
+
+msgid "Show the tour"
+msgstr ""
+
+msgid "Show game sizes"
+msgstr ""
+
+msgid "Show games that aren't on this device"
+msgstr ""
+
+msgid "Sound per console"
+msgstr ""
+
+msgid "Previews by console"
+msgstr ""
+
+msgid "Find emulators in a folder"
+msgstr ""
+
+msgid "Remove an emulator"
+msgstr ""
+
+msgid "Remove game"
+msgstr ""
+
+msgid "Your settings"
+msgstr ""
+
+msgid "Standalone games"
+msgstr ""
+
+msgid "Delete this shelf"
+msgstr ""
+
+msgid "Show what I'm playing on Discord"
+msgstr ""
+
+msgid "Save the current look"
+msgstr ""
+
+msgid "Set up all"
+msgstr ""
+
+msgid "Get box art"
+msgstr ""
+
+msgid "Download what's still missing: covers, backs, spines and discs. It keeps going while you look at other pages."
+msgstr ""
+
+msgid "Get all missing art"
+msgstr ""
+
+msgid "Get legendary"
+msgstr ""
+
+msgid "Other PC games"
+msgstr ""
+
+msgid "Scan a folder of games"
+msgstr ""
+
+msgid "Show installed HoYoPlay games"
+msgstr ""
+
+msgid "Show Quiver Launcher's games"
+msgstr ""
+
+msgid "Show Epic Games"
+msgstr ""
+
+msgid "Decomps, recomps, ports, any program"
+msgstr ""
+
+msgid "Found games to tick, or one program"
+msgstr ""
+
+msgid "Playnite, decomps, ports → Custom games"
+msgstr ""
+
+msgid "every console's games with that genre, on one shelf"
+msgstr ""
+
+msgid "The games you played last, newest first. It shows after Home."
+msgstr ""
+
+msgid "The games you played longest, most first. It shows after Home."
+msgstr ""
+
+msgid "Every game whose Status is Playing. It shows after Home."
+msgstr ""
+
+msgid "Every game whose Status is Finished. It shows after Home."
+msgstr ""
+
+msgid "Games you haven't started yet, A to Z. It shows after Home."
+msgstr ""
+
+msgid "A shelf for each genre with 4 games or more. It shows after Home."
+msgstr ""
+
+msgid "Paste the id here"
+msgstr ""
+
+msgid "Find covers in Art Studio, console by console"
+msgstr ""
+
+msgid "Its sign-in or key needs another look"
+msgstr ""
+
+msgid "1. Open Twitch's developer console"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Get your free key"
+msgstr ""
+
+msgid "Linux games"
+msgstr ""
+
+msgid "Retro TV look"
+msgstr ""
+
+msgid "Search PC games"
+msgstr ""
+
+msgid "Search games"
+msgstr ""
+
+msgid "Your progress in TrustyShelf (optional)"
+msgstr ""
+
+msgid "Show removed emulators ({n})"
+msgstr ""
+
+msgid "{n} found · Proton runs through umu-run"
+msgstr ""
+
+msgid "{n} found · umu-run not found: Proton runs on its own"
+msgstr ""
+
+msgid "Opens the shelf when you sign in to your desktop (on a Steam Deck: Desktop Mode; in Game Mode start it from your Library)."
+msgstr ""
+
+msgid "RetroArch, Dolphin, DuckStation, PCSX2 and PPSSPP"
+msgstr ""
+
+msgid "Nothing hidden"
+msgstr ""

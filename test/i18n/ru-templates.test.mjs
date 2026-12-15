@@ -153,7 +153,7 @@ test('buildCatalogs succeeds with the full Russian template files and leaves pt 
     const ruJson = JSON.parse(
       fs.readFileSync(path.join(root, 'shared', 'i18n-data', 'ru.json'), 'utf8'),
     );
-    assert.equal(ruJson.t.length, 705);
+    assert.equal(ruJson.t.length, 731);
     const id10 = ruJson.t[10][1].find(piece => piece && Array.isArray(piece.o));
     assert.ok(id10, 'id 10 plural piece is missing');
     assert.equal(id10.g, 0);
@@ -165,7 +165,7 @@ test('buildCatalogs succeeds with the full Russian template files and leaves pt 
       fs.readFileSync(path.join(root, 'renderer', 'i18n-data-ru.js'), 'utf8'),
       sandbox,
     );
-    assert.equal(sandbox.window.__BS_I18N.ru.t.length, 705);
+    assert.equal(sandbox.window.__BS_I18N.ru.t.length, 731);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

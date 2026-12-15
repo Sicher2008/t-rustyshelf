@@ -11473,3 +11473,162 @@ msgstr "Светлячки"
 
 msgid "Desert Night"
 msgstr "Ночь в пустыне"
+
+msgid "Needs attention"
+msgstr "Требуется внимание"
+
+msgid "Console box art"
+msgstr "Обложка консоли"
+
+msgid "Box color per console"
+msgstr "Цвет коробки по консолям"
+
+msgid "Show the tour"
+msgstr "Показать тур"
+
+msgid "Show game sizes"
+msgstr "Показать размеры игр"
+
+msgid "Show games that aren't on this device"
+msgstr "Показать игры, которых нет на этом устройстве"
+
+msgid "Sound per console"
+msgstr "Звук по консолям"
+
+msgid "Previews by console"
+msgstr "Превью по консолям"
+
+msgid "Find emulators in a folder"
+msgstr "Найти эмуляторы в папке"
+
+msgid "Remove an emulator"
+msgstr "Удалить эмулятор"
+
+msgid "Remove game"
+msgstr "Удалить игру"
+
+msgid "Your settings"
+msgstr "Ваши настройки"
+
+msgid "Standalone games"
+msgstr "Автономные игры"
+
+msgid "Delete this shelf"
+msgstr "Удалить эту полку"
+
+msgid "Show what I'm playing on Discord"
+msgstr "Показывать, во что я играю, в Discord"
+
+msgid "Save the current look"
+msgstr "Сохранить текущий вид"
+
+msgid "Set up all"
+msgstr "Настроить всё"
+
+msgid "Get box art"
+msgstr "Получить обложки"
+
+msgid "Download what's still missing: covers, backs, spines and discs. It keeps going while you look at other pages."
+msgstr "Скачать то, чего ещё нет: обложки, задние обложки, корешки и диски. Загрузка продолжится, пока вы просматриваете другие страницы."
+
+msgid "Get all missing art"
+msgstr "Скачать все недостающие обложки"
+
+msgid "Get legendary"
+msgstr "Получить Legendary"
+
+msgid "Other PC games"
+msgstr "Другие игры для ПК"
+
+msgid "Scan a folder of games"
+msgstr "Сканировать папку с играми"
+
+msgid "Show installed HoYoPlay games"
+msgstr "Показывать установленные игры HoYoPlay"
+
+msgid "Show Quiver Launcher's games"
+msgstr "Показывать игры Quiver Launcher"
+
+msgid "Show Epic Games"
+msgstr "Показывать Epic Games"
+
+msgid "Decomps, recomps, ports, any program"
+msgstr "Декомпиляции, рекомпиляции, порты и любые программы"
+
+msgid "Found games to tick, or one program"
+msgstr "Найденные игры для выбора или одна программа"
+
+msgid "Playnite, decomps, ports → Custom games"
+msgstr "Playnite, декомпиляции, порты → Свои игры"
+
+msgid "every console's games with that genre, on one shelf"
+msgstr "игры всех консолей этого жанра на одной полке"
+
+msgid "The games you played last, newest first. It shows after Home."
+msgstr "Игры, в которые вы играли последними, сначала новые. Показывается после «Главной»."
+
+msgid "The games you played longest, most first. It shows after Home."
+msgstr "Игры, в которые вы играли дольше всего, сначала самые долгие. Показывается после «Главной»."
+
+msgid "Every game whose Status is Playing. It shows after Home."
+msgstr "Все игры со статусом «Играю». Показывается после «Главной»."
+
+msgid "Every game whose Status is Finished. It shows after Home."
+msgstr "Все игры со статусом «Готово». Показывается после «Главной»."
+
+msgid "Games you haven't started yet, A to Z. It shows after Home."
+msgstr "Игры, которые вы ещё не запускали, по алфавиту. Показывается после «Главной»."
+
+msgid "A shelf for each genre with 4 games or more. It shows after Home."
+msgstr "Полка для каждого жанра с 4 играми и более. Показывается после «Главной»."
+
+msgid "Paste the id here"
+msgstr "Вставьте ID сюда"
+
+msgid "Find covers in Art Studio, console by console"
+msgstr "Найти обложки в «Арт-студии», по консолям"
+
+msgid "Its sign-in or key needs another look"
+msgstr "Нужно проверить вход или ключ"
+
+msgid "1. Open Twitch's developer console"
+msgstr "1. Откройте консоль разработчика Twitch"
+
+msgid "Appearance"
+msgstr "Внешний вид"
+
+msgid "Get your free key"
+msgstr "Получить бесплатный ключ"
+
+msgid "Linux games"
+msgstr "Игры для Linux"
+
+msgid "Retro TV look"
+msgstr "Вид ретро-ТВ"
+
+msgid "Search PC games"
+msgstr "Поиск игр для ПК"
+
+msgid "Search games"
+msgstr "Поиск игр"
+
+msgid "Your progress in TrustyShelf (optional)"
+msgstr "Ваш прогресс в TrustyShelf (необязательно)"
+
+msgid "Show removed emulators ({n})"
+msgstr "Показать удалённые эмуляторы ({n})"
+
+msgid "{n} found · Proton runs through umu-run"
+msgstr "Найдено: {n} · Proton запускается через umu-run"
+
+msgid "{n} found · umu-run not found: Proton runs on its own"
+msgstr "Найдено: {n} · umu-run не найден: Proton запускается самостоятельно"
+
+msgid "Opens the shelf when you sign in to your desktop (on a Steam Deck: Desktop Mode; in Game Mode start it from your Library)."
+msgstr "Открывает полку при входе в систему (на Steam Deck: в режиме рабочего стола; в игровом режиме запускайте её из библиотеки)."
+
+msgid "RetroArch, Dolphin, DuckStation, PCSX2 and PPSSPP"
+msgstr "RetroArch, Dolphin, DuckStation, PCSX2 и PPSSPP"
+
+msgid "Nothing hidden"
+msgstr "Ничего не скрыто"

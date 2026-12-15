@@ -29,9 +29,9 @@ function allRuTemplates() {
   return compileRuTemplates(RU, LEGACY.t).concat(compileRuExtraTemplates(EXTRAS));
 }
 
-test('locales/ru-extra-templates.json has 74 entries and all compile', () => {
+test('locales/ru-extra-templates.json has 100 entries and all compile', () => {
   assert.ok(Array.isArray(EXTRAS));
-  assert.equal(EXTRAS.length, 74);
+  assert.equal(EXTRAS.length, 100);
   const seen = new Set();
   for (const entry of EXTRAS) {
     assert.ok(Number.isInteger(entry.id) && entry.id >= 0, 'id ' + JSON.stringify(entry.id));
@@ -43,7 +43,7 @@ test('locales/ru-extra-templates.json has 74 entries and all compile', () => {
     seen.add(entry.id);
   }
   const compiled = compileRuExtraTemplates(EXTRAS);
-  assert.equal(compiled.length, 74);
+  assert.equal(compiled.length, 100);
   for (const [index, entry] of compiled.entries()) {
     assert.equal(entry.length, 3, 'extra ' + index);
     assert.equal(typeof entry[0], 'string');
@@ -111,7 +111,7 @@ test('the 631 legacy Russian templates stay first and unchanged', () => {
   const all = allRuTemplates();
   assert.equal(LEGACY.t.length, 631);
   assert.equal(legacy.length, 631);
-  assert.equal(all.length, 705);
+  assert.equal(all.length, 731);
   for (let id = 0; id < 631; id++) {
     assert.equal(legacy[id][0], LEGACY.t[id][0], 'legacy id ' + id + ' regex');
     assert.equal(legacy[id][2], LEGACY.t[id][2], 'legacy id ' + id + ' literal');
@@ -120,7 +120,7 @@ test('the 631 legacy Russian templates stay first and unchanged', () => {
   assert.deepEqual(all.slice(631), compileRuExtraTemplates(EXTRAS));
 });
 
-test('build writes ru t=705 with 74 extras and leaves pt t=631 unchanged', () => {
+test('build writes ru t=731 with 100 extras and leaves pt t=631 unchanged', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ts-i18n-ru-extra-'));
   try {
     fs.mkdirSync(path.join(root, 'locales'), { recursive: true });
@@ -146,18 +146,18 @@ test('build writes ru t=705 with 74 extras and leaves pt t=631 unchanged', () =>
     const ruJson = JSON.parse(
       fs.readFileSync(path.join(root, 'shared', 'i18n-data', 'ru.json'), 'utf8'),
     );
-    assert.equal(ruJson.t.length, 705);
+    assert.equal(ruJson.t.length, 731);
     const all = allRuTemplates();
     assert.deepEqual(ruJson.t, all);
     assert.equal(all.slice(0, 631).length, 631);
-    assert.equal(all.slice(631).length, 74);
+    assert.equal(all.slice(631).length, 100);
 
     const sandbox = { window: {} };
     vm.runInNewContext(
       fs.readFileSync(path.join(root, 'renderer', 'i18n-data-ru.js'), 'utf8'),
       sandbox,
     );
-    assert.equal(sandbox.window.__BS_I18N.ru.t.length, 705);
+    assert.equal(sandbox.window.__BS_I18N.ru.t.length, 731);
     vm.runInNewContext(
       fs.readFileSync(path.join(root, 'renderer', 'i18n-data-pt.js'), 'utf8'),
       sandbox,

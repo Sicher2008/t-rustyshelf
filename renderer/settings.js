@@ -533,7 +533,7 @@ function regroup(S){
   const rest=id=>{const s=secOf(id);if(!s)return [];const R=s.rows.filter(r=>r&&!used.has(r)&&r.t!=="head");R.forEach(r=>used.add(r));return R};
   const whole=id=>{const s=secOf(id);if(!s)return [];const R=s.rows.filter(r=>r&&!used.has(r));R.forEach(r=>used.add(r));return R}; // (a tab that becomes a page keeps its headings: the phone's pairing code is one)
   const more=(id,rows,lead)=>{rows=rows.filter(Boolean);if(!rows.length)return null;
-    return M("More options","more-"+id,"Everything else on this tab: settings you set once, or rarely need.",lead||"Settings you set once, or rarely need.",rows,{ns:true,keys:"more options advanced other",sub:()=>({text:rows.filter(shown).map(r=>r.label||"").filter(Boolean).slice(0,4).join(" · ")})})};
+    return M("More options","more-"+id,"Everything else on this tab: settings you set once, or rarely need.",lead||"Settings you set once, or rarely need.",rows,{ns:true,keys:"more options advanced other",sub:()=>({text:rows.filter(shown).map(r=>uiTxt(r.label||"")).filter(Boolean).slice(0,4).join(" · ")})})};
   const mus=r=>{if(r)r._mus=true;return r};
   const dynOf=(id,k)=>{const s=secOf(id);const L=s?s.rows.filter(r=>r&&r.t==="dyn"&&!used.has(r)):[];const r=L[k||0];if(r)used.add(r);return r||null};
   const out=[];
@@ -1305,7 +1305,7 @@ function linuxPcRows(){if(!onLinux()||!api.pcLinux)return[];lpcLoad();const L=lp
   rows.push(H("Windows games (Wine / Proton)"));
   rows.push(C("Run Windows games with","pc.runner",()=>[["","Best one found"],...(L.runners||[]).map(r=>[r.id,r.kind==="wine"?r.name+" (Wine)":r.name])],"",
     "Windows games (Epic's, the PC games folder's, the programs on the Custom shelf) run through this. Proton (GE-Proton, UMU-Proton) suits most games: it brings DXVK and VKD3D.",
-    {rescan:false,keys:"wine proton runner ge-proton umu windows exe compatibility",sub:()=>lpc==null?{text:"Looking…"}:!(L.runners||[]).length?{text:"No Wine or Proton found · install Wine or GE-Proton",cls:"warn"}:{text:`${L.runners.length} found${L.umu?" · Proton runs through umu-run":" · umu-run not found: Proton runs on its own"}`}}));
+    {rescan:false,keys:"wine proton runner ge-proton umu windows exe compatibility",sub:()=>lpc==null?{text:"Looking…"}:!(L.runners||[]).length?{text:"No Wine or Proton found · install Wine or GE-Proton",cls:"warn"}:{text:L.umu?__bsI18n.t("{n} found · Proton runs through umu-run",{n:L.runners.length}):__bsI18n.t("{n} found · umu-run not found: Proton runs on its own",{n:L.runners.length})}}));
   rows.push(F("Wine prefixes folder","pc.prefixDir","folder","Each Windows game gets a Wine prefix of its own (its own little Windows: saves, settings), a folder named after the game, in this folder. Empty: (T)rustyShelf's own Prefixes folder.",{ph:L.prefixDir||"",want:"dir",pickTitle:"Choose a folder for Wine prefixes",keys:"wine prefix prefixes folder"}));
   rows.push(H("Linux games"));
   rows.push(F("Game data folder","pc.homeDir","folder","Linux games get this folder as their home: their saves and settings go there, kept apart from yours. Empty: your own home folder.",{want:"dir",pickTitle:"Choose a folder for Linux games' saves and settings",keys:"home saves settings data native linux games folder"}));
@@ -1381,7 +1381,7 @@ function sw2BuildRows(){sw2Want();const c=sysCfg("sw2"),fx=sw2Fixed(),L=sw2b||[]
     rows.push(A(b.label,()=>sw2Rm?"Remove":on()?"✓ Always":"Always use",`Always start Switch 2 games in this emulator (with Remove an emulator on: take it off the list).\n${b.exe}`,()=>sw2Rm?twice("sw2r:"+b.exe,()=>removeOne(b),"Press again to remove it"):choose(b.exe),
       {ns:true,ask:"sw2r:"+b.exe,keys:"build fork emulator "+b.label,sub:()=>({text:`${day(b.date)}${b.nup?" · opens .nup":""}${first()?" · Play offers it first":""}`})}))});
   if(L.length)rows.push(A("Remove an emulator",()=>sw2Rm?"Done":"Choose…","Switches the list above to Remove: press an emulator twice to take it off the list. Nothing is deleted.",()=>{sw2Rm=!sw2Rm;play("tick",1);bump()},{ns:true,keys:"remove delete hide emulator fork"}));
-  if(arr("buildHidden").length)rows.push(A(`Show removed emulators (${arr("buildHidden").length})`,"Show","Puts every emulator you removed back on the list.",()=>{c.buildHidden=[];changed(null);sw2Reload();toast("Removed emulators are back on the list")},{ns:true}));
+  if(arr("buildHidden").length){const hiddenN=arr("buildHidden").length;rows.push(A(__bsI18n.t("Show removed emulators ({n})",{n:hiddenN}),"Show","Puts every emulator you removed back on the list.",()=>{c.buildHidden=[];changed(null);sw2Reload();toast("Removed emulators are back on the list")},{ns:true}));}
   rows.push({t:"head",text:"Folders of emulators"});
   rows.push(A("Add a folder of emulators","Browse…","A folder holding several emulators (your forks): every one inside it is listed. (T)rustyShelf looks four folders deep.",async()=>{const f=await pick({kind:"folder",title:"Choose a folder of Switch 2 emulators"}),d=typeof f==="string"?f:f&&f.path;if(!d)return;
     if(has(arr("buildDirs"),d))return toast("That folder is already in the list");c.buildDirs=[...arr("buildDirs"),d].slice(0,20);changed(null);sw2Reload();toast("Looking for emulators in "+folderName(d))}));
@@ -1798,7 +1798,7 @@ function wnRows(){updBtn();const sig=(upd&&upd.latest||"")+"|"+(info.version||""
     for(const s of order){rows.push(H(forMe(s)?s.h:s.h+" (not this device)"));for(const [h,more] of s.items)rows.push(infoRow(h,"",{text:""},{info:more||h}))}
     const n=secs.filter(forMe).reduce((a,s)=>a+s.items.length,0);
     R.push(M(`(T)rustyShelf ${v}`,"wn-"+v.replace(/[^\w]+/g,"-"),e.title,`${e.title}${e.date?" · "+e.date:""}. Select a change to read more about it.`,rows,
-      {keys:"version "+v,sub:()=>({text:[me?"This version":"",e.date||"",n?`${n} changes`:""].filter(Boolean).join(" · "),cls:me?"ok":""})}))}
+      {keys:"version "+v,sub:()=>{const ch=n?__bsI18n.tr(n+" changes"):"";return {text:[me?"This version":"",e.date||"",ch].filter(Boolean).join(" · "),cls:me?"ok":""}}}))}
   if(!R.length)R.push(infoRow("No notes yet","",{text:""}));
   return wnRowsKept=R}
 // (beta.7) Your preview videos: how many games of each console have a video, your own videos folders (add / remove),
