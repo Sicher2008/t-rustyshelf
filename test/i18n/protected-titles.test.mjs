@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 import gettextParser from 'gettext-parser';
-import { compileRuTemplates } from '../../scripts/i18n/import-legacy.mjs';
+import { compileRuTemplates, compileRuExtraTemplates } from '../../scripts/i18n/import-legacy.mjs';
 
 const require = createRequire(import.meta.url);
 const core = require('../../shared/i18n-core.js');
@@ -85,7 +85,7 @@ function formsOf(entry) {
   return Array.isArray(entry.msgstr) ? entry.msgstr : [entry.msgstr || ''];
 }
 
-test('renderer ru is exact-only, protected titles stay untouched in every language, pt templates still work', () => {
+test('renderer ru uses full-string templates only, protected titles stay untouched in every language, pt templates still work', () => {
   const compiled = compileRuTemplates({ 0: '<0> [[<0>|игра|игры|игр]]' }, [RU_PT_TEMPLATE]);
   const ruCatalog = {
     language: 'ru',
@@ -116,8 +116,9 @@ test('renderer ru is exact-only, protected titles stay untouched in every langua
   assert.equal(api.tr('Play'), 'Играть');
   assert.equal(api.tr('Letter'), 'Буква');
   assert.equal(api.tr('Game of the Year'), 'Игра года');
-  assert.equal(api.tr('1 games'), '1 games');
-  assert.equal(api.tr('5 games'), '5 games');
+  assert.equal(api.tr('1 games'), '1 игра');
+  assert.equal(api.tr('5 games'), '5 игр');
+  assert.equal(api.tr('There are 1 games here'), 'There are 1 games here');
   assert.equal(api.tr('Bonus Game of the Year'), 'Bonus Game of the Year');
   assert.equal(api.trExact('Play'), 'Играть');
   assert.equal(api.trExact('1 games'), '1 games');
@@ -126,10 +127,11 @@ test('renderer ru is exact-only, protected titles stay untouched in every langua
   assert.equal(api.tn('{n} change', '{n} changes', 2, { n: 2 }), '2 изменения');
   assert.equal(api.tn('{n} change', '{n} changes', 5, { n: 5 }), '5 изменений');
 
-  api.setProtectedTexts(['Puzzle', 'Game of the Year', '  Super   Mario   Odyssey  ', 42, '']);
+  api.setProtectedTexts(['Puzzle', 'Game of the Year', 'Half-Life 2: Episode One of Two', '  Super   Mario   Odyssey  ', 42, '']);
   assert.equal(api.tr('Puzzle'), 'Puzzle');
   assert.equal(api.trExact('Puzzle'), 'Puzzle');
   assert.equal(api.tr('Game of the Year'), 'Game of the Year');
+  assert.equal(api.tr('Half-Life 2: Episode One of Two'), 'Half-Life 2: Episode One of Two');
   assert.equal(api.tr('Super Mario Odyssey'), 'Super Mario Odyssey');
   assert.equal(api.tr('Super  Mario   Odyssey'), 'Super  Mario   Odyssey');
   assert.equal(api.tr('Letter'), 'Буква');
@@ -144,24 +146,32 @@ test('renderer ru is exact-only, protected titles stay untouched in every langua
   assert.equal(api.setLanguage('pt'), 'pt');
   assert.equal(api.tr('Letter'), 'Letter');
   assert.equal(api.tr('Puzzle'), 'Puzzle');
+  assert.equal(api.tr('Half-Life 2: Episode One of Two'), 'Half-Life 2: Episode One of Two');
   assert.equal(api.tr('Play'), 'Jogar');
   assert.equal(api.tr('1 game.'), '1 jogo.');
   assert.equal(api.tr('3 games.'), '3 jogos.');
   assert.equal(api.setLanguage('en'), 'en');
   assert.equal(api.tr('Letter'), 'Letter');
+  assert.equal(api.tr('Half-Life 2: Episode One of Two'), 'Half-Life 2: Episode One of Two');
   assert.equal(api.setLanguage('ru'), 'ru');
   assert.equal(api.tr('Letter'), 'Letter');
   assert.equal(api.tr('Puzzle'), 'Puzzle');
+  assert.equal(api.tr('Half-Life 2: Episode One of Two'), 'Half-Life 2: Episode One of Two');
   assert.equal(api.tr('Play'), 'Играть');
 });
 
-test('protected fixture titles never change under ru exact-only or pt legacy templates', () => {
+test('protected fixture titles never change under ru full-string templates or pt legacy templates', () => {
   const titles = [
     'Puzzle', 'Letter', 'Shuffle', 'Favorite', 'Favorited', '♥ Favorite', '♥ favorite',
     'Super Mario Odyssey', 'The Legend of Zelda: Breath of the Wild', 'Game of the Year',
     '1 games', '5 games', 'Half-Life 2: Episode One of Two', '  Padded   Title  ',
   ];
-  const compiled = compileRuTemplates({ 0: '<0> [[<0>|игра|игры|игр]]' }, [RU_PT_TEMPLATE]);
+  const compiled = compileRuTemplates({ 0: '<0> [[<0>|игра|игры|игр]]' }, [RU_PT_TEMPLATE]).concat(
+    compileRuExtraTemplates([
+      { id: 792, en: '<0> of <1>', ru: '<0> из <1>' },
+      { id: 900, en: 'Uninstall <0>', ru: 'Удалить <0>' },
+    ]),
+  );
   const ruCatalog = {
     language: 'ru',
     htmlLang: 'ru',
@@ -190,17 +200,26 @@ test('protected fixture titles never change under ru exact-only or pt legacy tem
     t: [PT_TEMPLATE],
   };
   const api = loadRenderer('ru', { ru: ruCatalog, pt: ptCatalog });
+  // The generic extra template would rewrite a title containing " of " if it were not protected.
+  assert.equal(api.tr('Alpha of Beta'), 'Alpha из Beta');
   api.setProtectedTexts(titles);
   for (const title of titles) {
     assert.equal(api.tr(title), title, 'ru changed protected title ' + JSON.stringify(title));
     assert.equal(api.trExact(title), title, 'ru trExact changed protected title ' + JSON.stringify(title));
   }
+  assert.equal(api.tr('Uninstall Game of the Year'), 'Удалить Game of the Year');
+  assert.equal(api.tr('Uninstall Half-Life 2: Episode One of Two'), 'Удалить Half-Life 2: Episode One of Two');
   api.setLanguage('pt');
   for (const title of titles) {
     assert.equal(api.tr(title), title, 'pt changed protected title ' + JSON.stringify(title));
   }
   assert.equal(api.tr('1 game.'), '1 jogo.');
   assert.equal(api.tr('3 games.'), '3 jogos.');
+  api.setLanguage('en');
+  api.setLanguage('ru');
+  for (const title of titles) {
+    assert.equal(api.tr(title), title, 'ru after live switch changed protected title ' + JSON.stringify(title));
+  }
 });
 
 test('ru/pt PO follow-up corrections, plural entries, source migrations and app title guard are in place', () => {
@@ -259,7 +278,7 @@ test('ru/pt PO follow-up corrections, plural entries, source migrations and app 
     'title guard must be set before shelves are prepared/rendered',
   );
   const i18n = fs.readFileSync(path.join(ROOT, 'renderer', 'i18n.js'), 'utf8');
-  for (const name of ['setProtectedTexts', 'addProtectedTitles', 'trExact', "exactOnly = LANG === 'ru'"]) {
+  for (const name of ['setProtectedTexts', 'addProtectedTitles', 'trExact', "fullOnly = LANG === 'ru'"]) {
     assert.ok(i18n.includes(name), 'renderer/i18n.js must expose/use ' + name);
   }
 });

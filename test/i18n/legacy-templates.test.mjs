@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-import { compileRuTemplates, parseLegacyTemplate } from '../../scripts/i18n/import-legacy.mjs';
+import { compileRuTemplates, compileRuExtraTemplates, parseLegacyTemplate } from '../../scripts/i18n/import-legacy.mjs';
 import { buildCatalogs, compileCatalog } from '../../scripts/i18n/build.mjs';
 import { buildWorklist, serializeWorklist } from '../../scripts/i18n/ru-template-worklist.mjs';
 
@@ -28,6 +28,18 @@ const RU_TEMPLATE = '<0> [[<0>|игра|игры|игр]]';
 const RU_OUT = [{ g: 0 }, ' ', { g: 0, o: ['игра', 'игры', 'игр'] }];
 const PT_RX = '([\\d.,]+) game(s|)\\.';
 const PT_PT_TEMPLATE = [PT_RX, [{ g: 0 }, ' ', { g: 1, a: '', b: 's', o: ['jogo', 'jogos'] }, '.'], 'game', 2];
+const RU_GUIDES_TEMPLATE = [
+  'Saved to your Guides folder: (.*)',
+  ['Сохранено в папке «Руководства»: ', { g: 0 }],
+  'Guides folder',
+  1,
+];
+const PT_GUIDES_TEMPLATE = [
+  'Saved to your Guides folder: (.*)',
+  ['Salvo na sua pasta Guias: ', { g: 0 }],
+  'Guides folder',
+  1,
+];
 
 const RU_PLURAL_MAP = { one: 0, few: 1, many: 2, other: 2 };
 const PT_PLURAL_MAP = { one: 0, many: 1, other: 1 };
@@ -185,7 +197,7 @@ function loadRenderer(language, catalogs, options = {}) {
   return sandbox.window.__bsI18n;
 }
 
-test('renderer ru uses exact PO lookups only while pt keeps legacy templates and live switching works', () => {
+test('renderer ru uses full-string legacy templates only while pt keeps templates and pieces', () => {
   const compiled = compiledRuFixture();
   const ruCatalog = {
     language: 'ru',
@@ -199,7 +211,7 @@ test('renderer ru uses exact PO lookups only while pt keeps legacy templates and
       Letter: 'Буква',
       'Game of the Year': 'Игра года',
     },
-    t: compiled,
+    t: compiled.concat([RU_GUIDES_TEMPLATE]),
   };
   const ptCatalog = {
     language: 'pt-BR',
@@ -207,17 +219,21 @@ test('renderer ru uses exact PO lookups only while pt keeps legacy templates and
     pluralMap: PT_PLURAL_MAP,
     messages: {},
     d: { Play: 'Jogar' },
-    t: [PT_PT_TEMPLATE],
+    t: [PT_PT_TEMPLATE, PT_GUIDES_TEMPLATE],
   };
   const api = loadRenderer('ru', { ru: ruCatalog, pt: ptCatalog });
   assert.equal(api.language, 'ru');
   assert.equal(api.tr('Play'), 'Играть');
   assert.equal(api.tr('Letter'), 'Буква');
   assert.equal(api.tr('Game of the Year'), 'Игра года');
-  // ru legacy templates, fragments and partial pieces are off.
-  assert.equal(api.tr('1 games'), '1 games');
-  assert.equal(api.tr('5 games'), '5 games');
+  // ru full-string legacy templates work again.
+  assert.equal(api.tr('1 games'), '1 игра');
+  assert.equal(api.tr('5 games'), '5 игр');
+  assert.equal(api.tr('Saved to your Guides folder: Mario'), 'Сохранено в папке «Руководства»: Mario');
+  // ru partial pieces and fragments stay off; trExact stays exact-only.
   assert.equal(api.trExact('1 games'), '1 games');
+  assert.equal(api.tr('There are 1 games here'), 'There are 1 games here');
+  assert.equal(api.tr('Note: Saved to your Guides folder: Mario'), 'Note: Saved to your Guides folder: Mario');
   assert.equal(api.tr('Bonus Game of the Year'), 'Bonus Game of the Year');
   // gettext runtime API still works for the migrated calls.
   assert.equal(api.tn('{n} change', '{n} changes', 1, { n: 1 }), '1 изменение');
@@ -228,12 +244,15 @@ test('renderer ru uses exact PO lookups only while pt keeps legacy templates and
   assert.equal(api.tr('Play'), 'Jogar');
   assert.equal(api.tr('1 game.'), '1 jogo.');
   assert.equal(api.tr('3 games.'), '3 jogos.');
+  // pt keeps the old partial pieces layer.
+  assert.equal(api.tr('Note: Saved to your Guides folder: Mario'), 'Note: Salvo na sua pasta Guias: Mario');
   assert.equal(api.setLanguage('ru'), 'ru');
-  assert.equal(api.tr('1 games'), '1 games');
+  assert.equal(api.tr('1 games'), '1 игра');
+  assert.equal(api.tr('There are 1 games here'), 'There are 1 games here');
   assert.equal(api.tr('Game of the Year'), 'Игра года');
 });
 
-test('renderer ru exact lookups work without shared core and still skip legacy templates', () => {
+test('renderer ru full-string templates work without shared core and still skip partial pieces', () => {
   const compiled = compiledRuFixture();
   const catalog = {
     language: 'ru',
@@ -245,7 +264,32 @@ test('renderer ru exact lookups work without shared core and still skip legacy t
   };
   const api = loadRenderer('ru', { ru: catalog }, { core: false });
   assert.equal(api.tr('Play'), 'Играть');
-  assert.equal(api.tr('1 games'), '1 games');
+  assert.equal(api.tr('1 games'), '1 игра');
+  assert.equal(api.tr('5 games'), '5 игр');
+  assert.equal(api.tr('There are 1 games here'), 'There are 1 games here');
+});
+
+test('ru extra full-string templates translate in the renderer and keep captured protected titles unchanged', () => {
+  const extras = compileRuExtraTemplates([
+    { id: 792, en: '<0> of <1>', ru: '<0> из <1>' },
+    { id: 900, en: 'Uninstall <0>', ru: 'Удалить <0>' },
+  ]);
+  const catalog = {
+    language: 'ru',
+    htmlLang: 'ru',
+    pluralMap: RU_PLURAL_MAP,
+    messages: {},
+    d: { Play: 'Играть' },
+    t: extras,
+  };
+  const api = loadRenderer('ru', { ru: catalog });
+  api.setProtectedTexts(['Game of the Year', 'Half-Life 2: Episode One of Two']);
+  assert.equal(api.tr('2 of 2'), '2 из 2');
+  assert.equal(api.tr('Uninstall Mario'), 'Удалить Mario');
+  assert.equal(api.tr('Uninstall Game of the Year'), 'Удалить Game of the Year');
+  assert.equal(api.tr('Game of the Year'), 'Game of the Year');
+  assert.equal(api.tr('Half-Life 2: Episode One of Two'), 'Half-Life 2: Episode One of Two');
+  assert.equal(api.tr('Uninstall Half-Life 2: Episode One of Two'), 'Удалить Half-Life 2: Episode One of Two');
 });
 
 test('buildCatalogs attaches ru t from locales/ru-templates.json to JSON and renderer', () => {

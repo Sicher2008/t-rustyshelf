@@ -5,8 +5,9 @@
 // sync IPC), the compiled catalog from window.__BS_I18N[lang] (scripts/i18n/build.mjs from locales/*.po). Runtime calls
 // (t/tp/tn/tnp/tr) go through shared/i18n-core.js and the current catalog; window.__bsI18n.setLanguage(lang) switches
 // the language live (no reload), rebuilding the catalog and re-translating/restoring the DOM from tracked source text.
-// The DOM scanner is the transitional bridge for static markup and the legacy pt templates (catalog.d = exact
-// dictionary, catalog.t = templates). English has no catalog: translation is a no-op, but the observer/wrappers and
+// The DOM scanner is the transitional bridge for static markup and the legacy templates (catalog.d = exact
+// dictionary, catalog.t = full-string templates; pt also uses partial pieces/fragments, ru does not). English has
+// no catalog: translation is a no-op, but the observer/wrappers and
 // the API stay installed so switching to another language and back restores every tracked node.
 (function () {
   'use strict';
@@ -69,7 +70,7 @@
   var protectedTexts = new Set();
   var hasDictionary = false;
   var isPt = false;
-  var exactOnly = false;
+  var fullOnly = false;
   var htmlLang = LANG === 'en' ? 'en' : LANG;
 
   // Source tracking: the app always writes English source strings (or already-translated strings from t() for the
@@ -96,23 +97,23 @@
     memo = new Map();
     exactMemo = new Map();
     isPt = LANG === 'pt';
-    exactOnly = LANG === 'ru';
+    fullOnly = LANG === 'ru';
     if (LANG !== 'en' && data) {
       var d = data.d && typeof data.d === 'object' ? data.d : {};
       Object.keys(d).forEach(function (k) { exact.set(k, d[k]); });
       exact.forEach(function (v, k) { var l = k.toLowerCase(); if (!lower.has(l)) lower.set(l, v); });
       exact.forEach(function (v) { done.add(v); });
-      // ru uses exact PO lookups only: its old template/piece/fragment layer is disabled so
-      // it cannot partially translate UI text or library game titles. pt keeps it.
-      if (!exactOnly && Array.isArray(data.t)) {
+      // Full-string legacy templates are active for pt and ru. ru (fullOnly) skips the
+      // partial piece/fragment layer below so it cannot rewrite library titles or substrings.
+      if (Array.isArray(data.t)) {
         data.t.forEach(function (t) {
           if (!Array.isArray(t) || typeof t[0] !== 'string' || !Array.isArray(t[1])) return;
           var lit = typeof t[2] === 'string' ? t[2] : '';
-          tpls.push({ full: new RegExp('^' + t[0] + '$'), fullI: new RegExp('^' + t[0] + '$', 'i'), litL: lit.toLowerCase(), part: new RegExp(t[0], 'g'), out: t[1], lit: lit });
+          tpls.push({ full: new RegExp('^' + t[0] + '$'), fullI: new RegExp('^' + t[0] + '$', 'i'), litL: lit.toLowerCase(), part: fullOnly ? null : new RegExp(t[0], 'g'), out: t[1], lit: lit });
         });
       }
-      // Fixed pieces of two words or more, for strings assembled from several fragments.
-      if (!exactOnly) {
+      // Fixed pieces of two words or more, for strings assembled from several fragments (pt only).
+      if (!fullOnly) {
         exact.forEach(function (v, k) { if (k.length >= 8 && /\s/.test(k) && /[A-Za-z]{3}/.test(k)) frags.push([k, v]); });
         frags.sort(function (a, b) { return b[0].length - a[0].length; });
       }
@@ -168,7 +169,7 @@
     addProtectedTitles(list);
   }
 
-  // Exact PO lookup only (no legacy templates, pieces or fragments). Used for ru and exposed as trExact.
+  // Exact PO lookup only (no legacy templates, pieces or fragments). Exposed as trExact.
   function trExact(text) {
     if (!text || typeof text !== 'string' || !hasDictionary) return text;
     var key = normalizeKey(text);
@@ -190,22 +191,30 @@
 
   function tr(text) {
     if (!text || typeof text !== 'string' || !hasDictionary) return text;
-    if (exactOnly) return trExact(text);
     var key = normalizeKey(text);
     if (!key || !/[A-Za-z]/.test(key) || protectedTexts.has(key) || done.has(key)) return text;
     var hit = memo.get(key);
     if (hit === undefined) {
       hit = exact.get(key);
       if (hit === undefined) {
+        var best = null, bestLen = -1;
         for (var i = 0; i < tpls.length; i++) {
           var t = tpls[i];
           if (key.indexOf(t.lit) < 0) continue;
           var m = t.full.exec(key);
-          if (m) { hit = fill(t.out, m); break; }
+          if (!m) continue;
+          if (!fullOnly) { hit = fill(t.out, m); break; }
+          // ru: prefer the most specific full-string match (longest literal prefilter) so a
+          // generic template like "<0> of <1>" cannot preempt a wrapper template and split a
+          // protected title across captured groups.
+          if (t.lit.length > bestLen) { best = { out: t.out, m: m }; bestLen = t.lit.length; }
         }
+        if (hit === undefined && best) hit = fill(best.out, best.m);
       }
       if (hit === undefined && key === key.toUpperCase() && /[A-Z]{3}/.test(key)) hit = caps(key);
-      if (hit === undefined) hit = pieces(key);
+      // ru translates full strings only: no partial template/global or fragment replacement.
+      if (hit === undefined && !fullOnly) hit = pieces(key);
+      if (hit === undefined) hit = null;
       if (memo.size > 20000) memo.clear();
       memo.set(key, hit);
       if (hit !== null) done.add(hit);
