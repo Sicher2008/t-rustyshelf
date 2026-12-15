@@ -1099,6 +1099,14 @@ function handle(name, fn) {
 }
 // (beta.9) the Paste buttons beside the key boxes (setup's Accounts page): the clipboard's text, one line, read only when
 // pressed (the page itself may not read the clipboard). Never logged.
+// Electron's Linux shell.openPath can leave its promise pending (the xdg-open child never reports back). Bound the
+// wait so an IPC handler always replies instead of making ipcRenderer.invoke fail with "reply was never sent".
+function openPathBounded(p) {
+  return Promise.race([
+    Promise.resolve().then(() => shell.openPath(String(p))).catch(e => String((e && e.message) || e || '')),
+    new Promise(resolve => setTimeout(() => resolve(''), 1500))
+  ]);
+}
 handle('clipboard:text', () => { const { clipboard } = require('electron'); return String(clipboard.readText() || '').split(/\r?\n/)[0].trim().slice(0, 512); });
 
 // ((T)rustyShelf) the 3D PC model isn't in the public source (renderer/models/*.glb is left out): the page uses it only when a copy is here
@@ -2564,7 +2572,7 @@ handle('reading:import', async ({ root }) => {
   } finally { readingCopy = null; }
 });
 handle('reading:importStop', () => { if (readingCopy) readingCopy.stop = true; return true; });
-handle('library:open', ({ kind }) => { const d = library.folder(kind); fs.mkdirSync(d, { recursive: true }); return shell.openPath(d); });
+handle('library:open', ({ kind }) => { const d = library.folder(kind); fs.mkdirSync(d, { recursive: true }); return openPathBounded(d); });
 handle('themes:list', () => {
   const ids = [...CONSOLES.map(c => c.id), 'pc', 'media'];
   const raw = themes.list(ids);
@@ -2645,11 +2653,11 @@ handle('customThemes:export', ({ id }) => { let desk; try { desk = app.getPath('
 handle('customThemes:import', ({ file }) => customThemes.importZip(file));
 // Make a theme's live preview of a picture or video just chosen (not saved yet): that one file let through bsfile
 handle('customThemes:previewUrl', ({ file }) => { const k = path.resolve(String(file || '')).toLowerCase(); if (!/\.(jpe?g|png|webp|svg|mp4|webm)$/i.test(k) || !pickedFiles.has(k) || !fs.existsSync(file)) return null; previewOk.add(k); return fileUrl(file); }); // (only a file just chosen in (T)rustyShelf's own picker)
-handle('customThemes:open', () => { customThemes.ensureExamples(); fs.mkdirSync(customThemes.root(), { recursive: true }); return shell.openPath(customThemes.root()); });
-handle('themes:open', ({ systemId }) => { fs.mkdirSync(themes.dir(systemId), { recursive: true }); return shell.openPath(themes.dir(systemId)); });
+handle('customThemes:open', () => { customThemes.ensureExamples(); fs.mkdirSync(customThemes.root(), { recursive: true }); return openPathBounded(customThemes.root()); });
+handle('themes:open', ({ systemId }) => { fs.mkdirSync(themes.dir(systemId), { recursive: true }); return openPathBounded(themes.dir(systemId)); });
 handle('dolphin:ipl', ({ systemId }) => dolphin.findIpl(emuPath((cfg.systems[systemId || 'gc'] || {}).emulator)));
 // (beta.10) Linux: Dolphin's folders there aren't the Windows ones these look in, so no stray ~/AppData folder is made
-handle('dolphin:iplFolder', async ({ systemId, region }) => { if (linux.isLinux) throw new Error('Not available on Linux yet.'); const d = dolphin.ensureIplFolder(emuPath((cfg.systems[systemId || 'gc'] || {}).emulator), region); await shell.openPath(d); return d; });
+handle('dolphin:iplFolder', async ({ systemId, region }) => { if (linux.isLinux) throw new Error('Not available on Linux yet.'); const d = dolphin.ensureIplFolder(emuPath((cfg.systems[systemId || 'gc'] || {}).emulator), region); await openPathBounded(d); return d; });
 let coversBusy = false, autoJob = null;
 // the screen's list of console ids: a real array of strings (a plain string would match by substring: "gcwii".includes("gc"))
 const idList = v => (Array.isArray(v) ? v : []).filter(x => typeof x === 'string');
@@ -2952,11 +2960,11 @@ handle('autostart:set', async ({ enabled }) => {
   log('Autostart shortcut created', lnk);
   return { enabled: true, how: 'shortcut' };
 });
-handle('app:openFolder', () => shell.openPath(paths.appRoot()));
+handle('app:openFolder', () => openPathBounded(paths.appRoot()));
 const songs = require('./main/songs');
 handle('songs:list', () => songs.list());
 handle('songs:read', ({ file }) => new Uint8Array(songs.read(file)));
-handle('songs:open', () => { fs.mkdirSync(songs.folder(), { recursive: true }); return shell.openPath(songs.folder()); });
+handle('songs:open', () => { fs.mkdirSync(songs.folder(), { recursive: true }); return openPathBounded(songs.folder()); });
 // (beta.14) Settings > Sound: sound packs, Kenney's free packs, real instruments and Your music (main/soundpacks.js)
 const soundpacks = require('./main/soundpacks');
 soundpacks.init(log);
@@ -2976,7 +2984,7 @@ handle('sounds:export', async ({ id }) => {
   const p = soundpacks.list().find(x => x.id === id); if (!p) throw new Error('That pack is gone.');
   const r = await dialog.showSaveDialog(alive() ? win : undefined, { title: 'Share a sound pack', defaultPath: path.join(app.getPath('documents'), p.name.replace(/[<>:"/\\|?*]/g, '_') + '.zip'), filters: [{ name: 'ZIP', extensions: ['zip'] }] });
   if (!r || r.canceled || !r.filePath) return null; soundpacks.exportZip(id, r.filePath); shell.showItemInFolder(r.filePath); return r.filePath; });
-handle('sounds:openFolder', ({ id }) => { const d = id && /^[a-z0-9-]{1,48}$/.test(id) ? path.join(soundpacks.packsDir(), id) : soundpacks.packsDir(); fs.mkdirSync(d, { recursive: true }); return shell.openPath(d); });
+handle('sounds:openFolder', ({ id }) => { const d = id && /^[a-z0-9-]{1,48}$/.test(id) ? path.join(soundpacks.packsDir(), id) : soundpacks.packsDir(); fs.mkdirSync(d, { recursive: true }); return openPathBounded(d); });
 handle('sounds:kenney', ({ id }) => soundpacks.kenneyStart(String(id || ''), (err, p) => sndSend('sounds:kenney', err ? { id, error: err.message === 'timeout' ? 'No download arrived. Press Download to try again.' : err.message } : { id, done: true, pack: p })));
 handle('sounds:kenneyStop', () => { soundpacks.kenneyStop(); return true; });
 handle('sounds:inst', () => soundpacks.instStatus());
@@ -2985,7 +2993,7 @@ handle('sounds:instRemove', () => soundpacks.instRemove());
 handle('sounds:instRead', ({ inst, midi }) => new Uint8Array(soundpacks.instRead(String(inst || ''), midi)));
 handle('music:list', () => soundpacks.musicList());
 handle('music:read', ({ file }) => new Uint8Array(soundpacks.musicRead(file)));
-handle('music:open', () => { fs.mkdirSync(soundpacks.musicDir(), { recursive: true }); return shell.openPath(soundpacks.musicDir()); });
+handle('music:open', () => { fs.mkdirSync(soundpacks.musicDir(), { recursive: true }); return openPathBounded(soundpacks.musicDir()); });
 // Add songs…: kind 'music' (Your music) or 'midi' (the Songs folder the Instrument plays); copies the picked files in
 handle('music:add', async ({ kind }) => {
   const midi = kind === 'midi', r = await openDialog(alive() ? win : undefined, { title: midi ? 'Choose MIDI files' : 'Choose songs', properties: ['openFile', 'multiSelections'], filters: [midi ? { name: 'MIDI', extensions: ['mid', 'midi'] } : { name: 'Music', extensions: ['mp3', 'ogg', 'flac', 'wav', 'mid', 'midi'] }] });
@@ -3273,7 +3281,7 @@ handle('bios:open', async ({ systemId }) => {
   if (!emu) throw new Error('Choose this console\'s emulator first.');
   const exe = emuPath(emu), k = emusetup.kindOf(exe), d = (k && emusetup.biosDirOf(k, exe)) || emusetup.sharedBiosDir();
   try { fs.mkdirSync(d, { recursive: true }); } catch {}
-  const e = await shell.openPath(d); if (e) throw new Error(e); return d;
+  const e = await openPathBounded(d); if (e) throw new Error(e); return d;
 });
 handle('emusetup:plan', async ({ systemId }) => {
   if (!setupOn()) return { ok: false, why: 'Windows only for now', changes: [] };
