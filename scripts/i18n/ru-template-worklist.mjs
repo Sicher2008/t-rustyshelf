@@ -243,15 +243,64 @@ function groupNotes(record) {
   return notes;
 }
 
+function numericOperands(condition) {
+  const out = [];
+  const re = /([A-Za-z0-9_$.()\[\]|&+\- ]+?)\s*(===|!==|==|!=|>=|<=|>|<)\s*1(?!\d)/g;
+  let match;
+  while ((match = re.exec(condition))) {
+    const operand = match[1].trim();
+    if (!operand) continue;
+    out.push(operand);
+    for (const part of operand.split(/&&|\|\|/).map(part => part.trim()).filter(Boolean)) {
+      if (part !== operand) out.push(part);
+    }
+  }
+  return out;
+}
+
+// The old pt out uses the ternary's own capture group as the suffix choice group.
+// The number to pluralize is a different group (the operand captured by the
+// template); find it so [[<g>|...]] points at the count, not at the suffix.
+function countGroupFor(record, suffixGroup) {
+  const expr = record.exprs[suffixGroup];
+  if (expr === null || expr === undefined) return null;
+  const choice = ternary(expr);
+  if (!choice) return null;
+  const operands = numericOperands(choice.cond);
+  for (const operand of operands) {
+    const exact = record.exprs.findIndex(value =>
+      value !== null && value !== undefined && value.trim() === operand);
+    if (exact >= 0) return exact;
+  }
+  for (const operand of operands) {
+    const contained = record.exprs.findIndex(value =>
+      value !== null && value !== undefined &&
+      ternary(value) === null &&
+      (value.includes(operand) || operand.includes(value)));
+    if (contained >= 0) return contained;
+  }
+  return null;
+}
+
 function pluralNotes(record) {
   const seen = new Set();
   const notes = [];
+  const exprs = Array.isArray(record.exprs) ? record.exprs : [];
   for (const piece of record.out) {
     if (!piece || typeof piece !== "object" || !piece.o) continue;
     const key = piece.g + "\u0000" + piece.a + "\u0000" + piece.b + "\u0000" + piece.o.join("\u0000");
     if (seen.has(key)) continue;
     seen.add(key);
-    notes.push({ g: piece.g, a: piece.a, b: piece.b, pt: piece.o });
+    const countGroup = exprs.length > 0 ? countGroupFor({ exprs }, piece.g) : null;
+    notes.push({
+      g: piece.g,
+      suffixGroup: piece.g,
+      countGroup,
+      usable: countGroup !== null,
+      a: piece.a,
+      b: piece.b,
+      pt: piece.o,
+    });
   }
   return notes;
 }
@@ -283,17 +332,27 @@ export function buildWorklist(options = {}) {
         enSource: "pt-fallback",
         pt: ptText,
         groups: [],
-        plurals: pluralNotes({ out: pt[1] }),
+        plurals: pluralNotes({ out: pt[1], exprs: [] }),
       };
     }
     recovered += 1;
+    const plurals = pluralNotes(record);
+    const suffixGroups = new Set(plurals.map(item => item.suffixGroup));
+    const countGroups = new Set(
+      plurals.map(item => item.countGroup).filter(group => group !== null),
+    );
+    const groups = groupNotes(record).map(group => {
+      if (suffixGroups.has(group.g)) group.pluralSuffix = true;
+      if (countGroups.has(group.g)) group.pluralCount = true;
+      return group;
+    });
     return {
       id,
       en: englishTemplate(record),
       enSource: "keys+tr",
       pt: ptText,
-      groups: groupNotes(record),
-      plurals: pluralNotes(record),
+      groups,
+      plurals,
     };
   });
   return {
@@ -303,8 +362,11 @@ export function buildWorklist(options = {}) {
     note:
       "English text uses <g> for legacy regex capture group g (0-based). " +
       "A Russian translation in locales/ru-templates.json uses the same tokens plus " +
-      "[[<g>|form1|form2|form3+]] for a plural selected by the numeric value of group g; " +
-      "prefer groups whose kind is count. pt is the existing tokenized Portuguese translation.",
+      "[[<g>|form1|form2|form3+]]. For a plural use plurals[].countGroup, never plurals[].g " +
+      "(that is the old pt suffix choice group and the compiler rejects it). " +
+      "If countGroup is null the choice is not count-based: do not use a plural token. " +
+      "Every meaningful plain <g> from the old pt template must still appear at least once " +
+      "(duplicates are allowed). pt is the existing tokenized Portuguese translation.",
     count: templates.length,
     recoveredFromOldSources: recovered,
     fallbackTemplates: fallback,

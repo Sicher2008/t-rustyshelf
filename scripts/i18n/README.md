@@ -144,12 +144,20 @@ and new `t/tp/tn/tnp` calls use the PO catalogs above.
   - `[[<g>|form1|form2|form3]]` — plural selected by the numeric value of
     group `g` (digits are stripped from the captured text and
     `Intl.PluralRules` + `pluralMap` picks the form). Russian needs at least
-    three non-empty forms; use a group whose worklist `kind` is `count`.
+    three non-empty forms. `g` must be the **count group** from the worklist
+    (`plurals[].countGroup`), never `plurals[].g`/`suffixGroup`: those are
+    the old two-form suffix choice groups (for example the `s` in
+    `game(s)`), and the compiler rejects them with the template id.
     The old pt two-form `{g,a,b,o}` pieces keep the `a`/`b` suffix logic
     unchanged, so pt/en behavior stays the same.
   - Everything else is literal text. Unknown syntax, an out-of-range group,
     an empty form or fewer than three plural forms makes `i18n:build` fail
     with the template id.
+- Every plain `<g>` replacement used by the old pt template must still occur
+  at least once in the Russian template (a plural token counts for its group).
+  A translation that drops such a group fails with the template id; repeating
+  a group is allowed (for example `<0> [[<0>|игра|игры|игр]]`). Suffix choice
+  groups may be dropped because the three-form plural token replaces them.
 - `scripts/i18n/build.mjs` compiles this file onto the old pt `rx`/`lit`
   (from `shared/i18n-pt.json`) and attaches the resulting `t` to both
   `shared/i18n-data/ru.json` and `renderer/i18n-data-ru.js`. The pt `t`
@@ -173,10 +181,21 @@ per active pt template id). Each entry has:
 - `pt` — the current tokenized Portuguese translation for reference;
 - `groups` — per-group notes: `count` (numeric expression), `choice`
   (English ternary `a`/`b`), `slot` (`{}` positional placeholder) or
-  `text`, plus the original expression where useful;
-- `plurals` — the old pt plural pieces (`g`, `a`, `b`, `pt`) when present;
+  `text`, plus the original expression where useful. Suffix choice groups
+  carry `pluralSuffix: true`; count groups used by plurals carry
+  `pluralCount: true`;
+- `plurals` — the old pt two-form pieces when present. Each entry has
+  `g` and `suffixGroup` (the old suffix choice group, unusable in
+  `[[...]]`), `countGroup` (the numeric group to use in
+  `[[<countGroup>|...]]`), `usable` (`countGroup !== null`), `a`, `b`
+  and `pt`. Some templates have more than one plural piece with different
+  count groups. If `countGroup` is `null` (there is one non-count choice,
+  id 120 `Guides`/`Magazines`), do not use a plural token for that choice;
 - `enSource` — `keys+tr` when the English source was recovered, otherwise
   `pt-fallback` and `en` is the tokenized Portuguese fallback.
+
+Use `plurals[].countGroup`, not `plurals[].g`: the old `g` is the suffix
+choice capture (e.g. id 10 has `suffixGroup: 1` and `countGroup: 0`).
 
 Do not edit `shared/i18n-pt.json` to add Russian: it remains the pt source of
 truth. Run `npm run i18n:build` and `npm test` after filling entries.

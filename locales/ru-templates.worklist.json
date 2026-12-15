@@ -2,7 +2,7 @@
   "format": 1,
   "generator": "scripts/i18n/ru-template-worklist.mjs",
   "source": "shared/i18n-pt.json (t) + scripts/i18n/keys.json + scripts/i18n/tr/*.txt",
-  "note": "English text uses <g> for legacy regex capture group g (0-based). A Russian translation in locales/ru-templates.json uses the same tokens plus [[<g>|form1|form2|form3+]] for a plural selected by the numeric value of group g; prefer groups whose kind is count. pt is the existing tokenized Portuguese translation.",
+  "note": "English text uses <g> for legacy regex capture group g (0-based). A Russian translation in locales/ru-templates.json uses the same tokens plus [[<g>|form1|form2|form3+]]. For a plural use plurals[].countGroup, never plurals[].g (that is the old pt suffix choice group and the compiler rejects it). If countGroup is null the choice is not count-based: do not use a plural token. Every meaningful plain <g> from the old pt template must still appear at least once (duplicates are allowed). pt is the existing tokenized Portuguese translation.",
   "count": 631,
   "recoveredFromOldSources": 631,
   "fallbackTemplates": 0,
@@ -171,19 +171,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "i.got"
+          "expr": "i.got",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "i.got===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -347,19 +352,24 @@
         {
           "g": 1,
           "kind": "count",
-          "expr": "L.length"
+          "expr": "L.length",
+          "pluralCount": true
         },
         {
           "g": 2,
           "kind": "choice",
           "expr": "L.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 2,
+          "suffixGroup": 2,
+          "countGroup": 1,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -392,14 +402,16 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "nc"
+          "expr": "nc",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "nc===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -412,6 +424,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -550,26 +565,32 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n>1?\"s\":\"\"",
           "a": "s",
-          "b": ""
+          "b": "",
+          "pluralSuffix": true
         },
         {
           "g": 2,
           "kind": "choice",
           "expr": "n>1?\"they turn\":\"it turns\"",
           "a": "they turn",
-          "b": "it turns"
+          "b": "it turns",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "s",
           "b": "",
           "pt": [
@@ -579,6 +600,9 @@
         },
         {
           "g": 2,
+          "suffixGroup": 2,
+          "countGroup": 0,
+          "usable": true,
           "a": "they turn",
           "b": "it turns",
           "pt": [
@@ -922,14 +946,16 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "list.length"
+          "expr": "list.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "list.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -940,6 +966,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -972,19 +1001,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "s.store"
+          "expr": "s.store",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "s.store===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -1027,19 +1061,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n2"
+          "expr": "n2",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n2===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -1058,19 +1097,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "c.ids.length"
+          "expr": "c.ids.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "c.ids.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -1258,14 +1302,16 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "r.repick"
+          "expr": "r.repick",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "r.repick===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -1276,6 +1322,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -1336,19 +1385,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "done"
+          "expr": "done",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "done===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -1367,31 +1421,38 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "s.n"
+          "expr": "s.n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "s.n>1?\"s\":\"\"",
           "a": "s",
-          "b": ""
+          "b": "",
+          "pluralSuffix": true
         },
         {
           "g": 2,
           "kind": "text",
-          "expr": "s.missing"
+          "expr": "s.missing",
+          "pluralCount": true
         },
         {
           "g": 3,
           "kind": "choice",
           "expr": "s.missing===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "s",
           "b": "",
           "pt": [
@@ -1401,6 +1462,9 @@
         },
         {
           "g": 3,
+          "suffixGroup": 3,
+          "countGroup": 2,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -1498,31 +1562,38 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "s.n"
+          "expr": "s.n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "s.n>1?\"s\":\"\"",
           "a": "s",
-          "b": ""
+          "b": "",
+          "pluralSuffix": true
         },
         {
           "g": 2,
           "kind": "text",
-          "expr": "s.missing"
+          "expr": "s.missing",
+          "pluralCount": true
         },
         {
           "g": 3,
           "kind": "choice",
           "expr": "s.missing===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "s",
           "b": "",
           "pt": [
@@ -1532,6 +1603,9 @@
         },
         {
           "g": 3,
+          "suffixGroup": 3,
+          "countGroup": 2,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -1564,19 +1638,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -1708,14 +1787,16 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "c.locked"
+          "expr": "c.locked",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "c.locked===1?\" has\":\"s have\"",
           "a": " has",
-          "b": "s have"
+          "b": "s have",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -1728,6 +1809,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": " has",
           "b": "s have",
           "pt": [
@@ -1779,19 +1863,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "info.manuals"
+          "expr": "info.manuals",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "info.manuals===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -1866,14 +1955,16 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "j.sets.full"
+          "expr": "j.sets.full",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "j.sets.full === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -1889,6 +1980,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -1940,19 +2034,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "r.length"
+          "expr": "r.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "r.length>1?\"s\":\"\"",
           "a": "s",
-          "b": ""
+          "b": "",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "s",
           "b": "",
           "pt": [
@@ -2070,19 +2169,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -2115,14 +2219,16 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -2133,6 +2239,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -2165,19 +2274,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n === 1 ? 'game' : 'games'",
           "a": "game",
-          "b": "games"
+          "b": "games",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "game",
           "b": "games",
           "pt": [
@@ -2196,19 +2310,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "left"
+          "expr": "left",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "left === 1 ? 'try' : 'tries'",
           "a": "try",
-          "b": "tries"
+          "b": "tries",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "try",
           "b": "tries",
           "pt": [
@@ -2340,31 +2459,38 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "c.count"
+          "expr": "c.count",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "c.count===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         },
         {
           "g": 2,
           "kind": "count",
-          "expr": "c.dirs.length"
+          "expr": "c.dirs.length",
+          "pluralCount": true
         },
         {
           "g": 3,
           "kind": "choice",
           "expr": "c.dirs.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -2374,6 +2500,9 @@
         },
         {
           "g": 3,
+          "suffixGroup": 3,
+          "countGroup": 2,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -2394,7 +2523,8 @@
           "kind": "choice",
           "expr": "j.kind===\"guide\"?\"Guides\":\"Magazines\"",
           "a": "Guides",
-          "b": "Magazines"
+          "b": "Magazines",
+          "pluralSuffix": true
         },
         {
           "g": 1,
@@ -2405,6 +2535,9 @@
       "plurals": [
         {
           "g": 0,
+          "suffixGroup": 0,
+          "countGroup": null,
+          "usable": false,
           "a": "Guides",
           "b": "Magazines",
           "pt": [
@@ -2555,19 +2688,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "tiny.length"
+          "expr": "tiny.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "tiny.length === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -2629,19 +2767,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "L.length"
+          "expr": "L.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "L.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -2679,14 +2822,16 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "list.length"
+          "expr": "list.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "list.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -2697,6 +2842,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -2819,19 +2967,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "dirs"
+          "expr": "dirs",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "dirs===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -2906,19 +3059,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -2970,19 +3128,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "missing"
+          "expr": "missing",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "missing===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -3015,14 +3178,16 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n === 1 ? 'game' : 'games'",
           "a": "game",
-          "b": "games"
+          "b": "games",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -3038,6 +3203,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "game",
           "b": "games",
           "pt": [
@@ -3070,19 +3238,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "x.unsure.length"
+          "expr": "x.unsure.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "x.unsure.length===1?\"\":\"es\"",
           "a": "",
-          "b": "es"
+          "b": "es",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "es",
           "pt": [
@@ -3101,19 +3274,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "tot.miss"
+          "expr": "tot.miss",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "tot.miss===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -3216,19 +3394,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -3322,19 +3505,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "b.done"
+          "expr": "b.done",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "b.done===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -3395,19 +3583,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "t.miss"
+          "expr": "t.miss",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "t.miss===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -3426,19 +3619,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "pick.length"
+          "expr": "pick.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "pick.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -3471,14 +3669,16 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "s.n"
+          "expr": "s.n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "s.n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -3489,6 +3689,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -3573,19 +3776,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "missing"
+          "expr": "missing",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "missing===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -3656,19 +3864,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "shrunk"
+          "expr": "shrunk",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "shrunk === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -3687,14 +3900,16 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "ss.length"
+          "expr": "ss.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "ss.length===1?\"\":\"S\"",
           "a": "",
-          "b": "S"
+          "b": "S",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -3705,6 +3920,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "S",
           "pt": [
@@ -3766,19 +3984,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "L.length"
+          "expr": "L.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "L.length===1?\"\":\"es\"",
           "a": "",
-          "b": "es"
+          "b": "es",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "es",
           "pt": [
@@ -3849,19 +4072,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "S.list.length"
+          "expr": "S.list.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "S.list.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4040,19 +4268,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "info.covers"
+          "expr": "info.covers",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "info.covers===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4158,19 +4391,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "d"
+          "expr": "d",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "d===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4231,19 +4469,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"f\":\"ves\"",
           "a": "f",
-          "b": "ves"
+          "b": "ves",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "f",
           "b": "ves",
           "pt": [
@@ -4394,19 +4637,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "miss"
+          "expr": "miss",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "miss===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4481,19 +4729,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "L.length"
+          "expr": "L.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "L.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4564,19 +4817,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4609,19 +4867,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4708,19 +4971,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n1-n0"
+          "expr": "n1-n0",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n1-n0===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4739,19 +5007,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4831,19 +5104,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "info.onlineManuals"
+          "expr": "info.onlineManuals",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "info.onlineManuals===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4881,19 +5159,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "miss"
+          "expr": "miss",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "miss===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4912,19 +5195,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "results.length"
+          "expr": "results.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "results.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -4971,19 +5259,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -5016,19 +5309,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "j.locked"
+          "expr": "j.locked",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "j.locked === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -5047,19 +5345,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "want - c.pages"
+          "expr": "want - c.pages",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "want - c.pages === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -5125,19 +5428,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "g"
+          "expr": "g",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "g===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -5170,19 +5478,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -5215,19 +5528,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "x.added.length"
+          "expr": "x.added.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "x.added.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -5347,19 +5665,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "sw2b.length"
+          "expr": "sw2b.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "sw2b.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -5378,19 +5701,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "t.got"
+          "expr": "t.got",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "t.got===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -5510,14 +5838,16 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -5528,6 +5858,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -5588,19 +5921,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "L.length"
+          "expr": "L.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "L.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -5619,14 +5957,16 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "s.n"
+          "expr": "s.n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "s.n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         },
         {
           "g": 2,
@@ -5637,6 +5977,9 @@
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -6219,19 +6562,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "netErr"
+          "expr": "netErr",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "netErr === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -6482,19 +6830,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "chosen.length"
+          "expr": "chosen.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "chosen.length>1?\"s\":\"\"",
           "a": "s",
-          "b": ""
+          "b": "",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "s",
           "b": "",
           "pt": [
@@ -6513,19 +6866,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "changed"
+          "expr": "changed",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "changed === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -6544,19 +6902,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "changed"
+          "expr": "changed",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "changed === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -6847,19 +7210,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "tiny"
+          "expr": "tiny",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "tiny === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -6906,19 +7274,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "changed"
+          "expr": "changed",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "changed === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -7021,19 +7394,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "n"
+          "expr": "n",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "n===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -7085,19 +7463,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "(sc.romDirs||[]).length"
+          "expr": "(sc.romDirs||[]).length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "(sc.romDirs||[]).length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -7219,19 +7602,24 @@
         {
           "g": 0,
           "kind": "count",
-          "expr": "r.games.length"
+          "expr": "r.games.length",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "r.games.length === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -7559,19 +7947,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "added"
+          "expr": "added",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "added===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -7590,19 +7983,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "c.low"
+          "expr": "c.low",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "c.low===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -7880,19 +8278,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "r.songs"
+          "expr": "r.songs",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "r.songs===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -8098,19 +8501,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "x.got?x.got.length:0"
+          "expr": "x.got?x.got.length:0",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "x.got&&x.got.length===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -8143,19 +8551,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "c.junk"
+          "expr": "c.junk",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "c.junk === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -8342,19 +8755,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "c.low"
+          "expr": "c.low",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "c.low===1?\"\":\"s\"",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -8776,19 +9194,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "row.stats.fav"
+          "expr": "row.stats.fav",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "row.stats.fav === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -9558,19 +9981,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "mv"
+          "expr": "mv",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "mv === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [
@@ -9992,19 +10420,24 @@
         {
           "g": 0,
           "kind": "text",
-          "expr": "u.shows"
+          "expr": "u.shows",
+          "pluralCount": true
         },
         {
           "g": 1,
           "kind": "choice",
           "expr": "u.shows === 1 ? '' : 's'",
           "a": "",
-          "b": "s"
+          "b": "s",
+          "pluralSuffix": true
         }
       ],
       "plurals": [
         {
           "g": 1,
+          "suffixGroup": 1,
+          "countGroup": 0,
+          "usable": true,
           "a": "",
           "b": "s",
           "pt": [

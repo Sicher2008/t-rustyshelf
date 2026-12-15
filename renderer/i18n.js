@@ -31,12 +31,28 @@
     if (msgidPlural === undefined || msgidPlural === null) return fallbackInterpolate(msgid, vars);
     return fallbackInterpolate(n === 1 ? msgid : msgidPlural, vars);
   }
-  function fallbackEngine(lang) {
+  function fallbackPickPlural(lang, pluralMap, forms, n) {
+    if (!forms || !forms.length) return '';
+    var map = pluralMap && typeof pluralMap === 'object' ? pluralMap :
+      (lang === 'ru' ? { one: 0, few: 1, many: 2, other: 2 } :
+        (lang === 'pt' ? { one: 0, many: 1, other: 1 } : { one: 0, other: 1 }));
+    var category = 'other';
+    try {
+      if (typeof Intl !== 'undefined' && typeof Intl.PluralRules === 'function') {
+        category = new Intl.PluralRules(lang === 'pt' ? 'pt-BR' : lang).select(n);
+      }
+    } catch (e) { /* keep other */ }
+    var index = Object.prototype.hasOwnProperty.call(map, category) ? Number(map[category]) : forms.length - 1;
+    if (!isFinite(index) || index < 0 || index >= forms.length) index = forms.length - 1;
+    return forms[index];
+  }
+  function fallbackEngine(lang, pluralMap) {
     return {
       t: function (msgid, vars) { return fallbackInterpolate(msgid, vars); },
       tp: function (context, msgid, vars) { return fallbackInterpolate(msgid, vars); },
       tn: function (msgid, msgidPlural, n, vars) { return fallbackPlural(msgid, msgidPlural, n, vars); },
       tnp: function (context, msgid, msgidPlural, n, vars) { return fallbackPlural(msgid, msgidPlural, n, vars); },
+      pickPlural: function (forms, n) { return fallbackPickPlural(lang, pluralMap, forms, n); },
       language: lang
     };
   }
@@ -68,7 +84,7 @@
     LANG = next;
     var data = LANG === 'en' ? null : (window.__BS_I18N && window.__BS_I18N[LANG] ? window.__BS_I18N[LANG] : null);
     if (core && typeof core.createI18n === 'function') engine = core.createI18n(data, LANG);
-    else engine = fallbackEngine(LANG);
+    else engine = fallbackEngine(LANG, data && data.pluralMap);
     exact = new Map();
     lower = new Map();
     done = new Set();

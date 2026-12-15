@@ -73,6 +73,33 @@ test('ru template compiler rejects bad ids, groups, syntax and plural forms with
   assert.throws(() => compileRuTemplates({}, null), /ru-templates/);
 });
 
+test('ru template compiler rejects suffix-group plurals and dropped required groups', () => {
+  assert.throws(
+    () => compileRuTemplates({ 0: '[[<1>|игры|игр|игр]] <0>' }, [RU_PT_TEMPLATE]),
+    err => {
+      assert.match(err.message, /template 0/);
+      assert.match(err.message, /suffix choice group/);
+      assert.match(err.message, /<1>/);
+      return true;
+    },
+  );
+  assert.throws(
+    () => compileRuTemplates({ 0: 'игр' }, [RU_PT_TEMPLATE]),
+    err => {
+      assert.match(err.message, /template 0/);
+      assert.match(err.message, /drops group <0>/);
+      return true;
+    },
+  );
+  assert.throws(
+    () => compileRuTemplates({ 0: '<1>' }, [RU_PT_TEMPLATE]),
+    /drops group <0>/,
+  );
+  // The brief's example repeats group 0: one plain substitution and one plural selector.
+  const duplicated = compileRuTemplates({ 0: RU_TEMPLATE }, [RU_PT_TEMPLATE]);
+  assert.deepEqual(duplicated[0][1], RU_OUT);
+});
+
 test('ru legacy plural picks 1/2/5/11/21/22/25 through Intl.PluralRules', () => {
   const compiled = compiledRuFixture();
   const catalog = compileCatalog(po('msgid "Play"\nmsgstr "Играть"\n'), 'ru', { legacy: compiled });
@@ -128,7 +155,7 @@ test('main-process facade tr applies ru legacy plurals and follows setLanguage',
   assert.equal(facade.tr('25 games'), '25 игр');
 });
 
-function loadRenderer(language, catalogs) {
+function loadRenderer(language, catalogs, options = {}) {
   const documentElement = {
     tagName: 'HTML',
     nodeType: 1,
@@ -148,7 +175,7 @@ function loadRenderer(language, catalogs) {
     MutationObserver: class { observe() {} disconnect() {} },
   };
   sandbox.window = sandbox;
-  sandbox.window.BSI18nCore = core;
+  if (options.core !== false) sandbox.window.BSI18nCore = core;
   sandbox.window.__BS_I18N = catalogs;
   sandbox.window.bsLocale = language;
   vm.createContext(sandbox);
@@ -196,6 +223,30 @@ test('renderer tr shares ru legacy plurals and live language switching keeps pt 
   assert.equal(api.tr('3 games.'), '3 jogos.');
   assert.equal(api.setLanguage('ru'), 'ru');
   assert.equal(api.tr('5 games'), '5 игр');
+});
+
+test('renderer fallback plural handles ru forms when shared core is unavailable', () => {
+  const compiled = compiledRuFixture();
+  const catalog = {
+    language: 'ru',
+    htmlLang: 'ru',
+    pluralMap: RU_PLURAL_MAP,
+    messages: {},
+    d: {},
+    t: compiled,
+  };
+  const api = loadRenderer('ru', { ru: catalog }, { core: false });
+  const expected = new Map([
+    [1, '1 игра'],
+    [2, '2 игры'],
+    [5, '5 игр'],
+    [21, '21 игра'],
+    [22, '22 игры'],
+    [25, '25 игр'],
+  ]);
+  for (const [n, text] of expected) {
+    assert.equal(api.tr(n + ' games'), text, 'fallback n=' + n);
+  }
 });
 
 test('buildCatalogs attaches ru t from locales/ru-templates.json to JSON and renderer', () => {
@@ -270,4 +321,39 @@ test('ru template worklist is deterministic and covers every active pt legacy te
   });
   assert.ok(first.templates.some(entry => entry.plurals.length > 0));
   assert.ok(first.templates.some(entry => entry.groups.some(group => group.kind === 'count')));
+
+  const pluralPieces = [];
+  for (const entry of first.templates) {
+    for (const plural of entry.plurals) pluralPieces.push({ entry, plural });
+  }
+  assert.equal(pluralPieces.length, 87);
+  let withCount = 0;
+  for (const { entry, plural } of pluralPieces) {
+    assert.equal(typeof plural.g, 'number');
+    assert.equal(plural.suffixGroup, plural.g, 'id ' + entry.id);
+    assert.equal(typeof plural.usable, 'boolean');
+    const suffixGroup = entry.groups.find(group => group.g === plural.suffixGroup);
+    assert.ok(suffixGroup, 'id ' + entry.id + ' suffix group is missing');
+    assert.equal(suffixGroup.pluralSuffix, true, 'id ' + entry.id);
+    if (plural.countGroup === null) {
+      assert.equal(plural.usable, false, 'id ' + entry.id);
+      assert.equal(entry.id, 120);
+      continue;
+    }
+    withCount += 1;
+    assert.equal(plural.usable, true, 'id ' + entry.id);
+    assert.notEqual(plural.countGroup, plural.suffixGroup, 'id ' + entry.id);
+    const countGroup = entry.groups.find(group => group.g === plural.countGroup);
+    assert.ok(countGroup, 'id ' + entry.id + ' count group ' + plural.countGroup + ' is missing');
+    assert.equal(countGroup.pluralCount, true, 'id ' + entry.id);
+  }
+  assert.equal(withCount, 86);
+  // Examples from the review: id 10 counts on group 0, suffix on group 1;
+  // id 22 (nc) is a text expression but still the numeric count group; id 120
+  // is a Guides/Magazines choice with no numeric group at all.
+  assert.equal(first.templates[10].plurals[0].countGroup, 0);
+  assert.equal(first.templates[10].plurals[0].suffixGroup, 1);
+  assert.equal(first.templates[22].plurals[0].countGroup, 0);
+  assert.equal(first.templates[120].plurals[0].countGroup, null);
+  assert.equal(first.templates[120].plurals[0].usable, false);
 });

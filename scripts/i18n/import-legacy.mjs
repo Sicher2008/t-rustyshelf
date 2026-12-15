@@ -186,6 +186,31 @@ export function compileRuTemplates(entries, ptTemplates) {
       throw templateError(id, 'legacy pt template is malformed');
     }
     const pieces = parseLegacyTemplate(value, id, countRegexGroups(pt[0]));
+    const suffixGroups = new Set();
+    const requiredGroups = new Set();
+    for (const piece of Array.isArray(pt[1]) ? pt[1] : []) {
+      if (!piece || typeof piece !== 'object') continue;
+      if (Array.isArray(piece.o)) suffixGroups.add(piece.g);
+      else if (Number.isInteger(piece.g)) requiredGroups.add(piece.g);
+    }
+    const usedGroups = new Set();
+    for (const piece of pieces) {
+      if (!piece || typeof piece !== 'object') continue;
+      if (Array.isArray(piece.o) && suffixGroups.has(piece.g)) {
+        throw templateError(
+          id,
+          'plural token [[<' + piece.g + '>|...]] uses group <' + piece.g +
+            '>, which is a two-form suffix choice group in the old pt template; ' +
+            'use the numeric count group instead',
+        );
+      }
+      usedGroups.add(piece.g);
+    }
+    for (const group of [...requiredGroups].sort((left, right) => left - right)) {
+      if (!usedGroups.has(group)) {
+        throw templateError(id, 'translation drops group <' + group + '> used by the old pt template');
+      }
+    }
     const entry = pt.slice();
     entry[1] = pieces;
     compiled.push(entry);
